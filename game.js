@@ -164,7 +164,7 @@
   const BOSS_DIALOGUE = {
     0: { intro: "Feel the AGI! Two more weeks and I'll buy YOUR laptop's RAM too!", taunts: ["Oops, that's a rate limit!", "Just a teeny tiny $157B capped nonprofit!", "Have you tried buying more DDR5?"], defeat: "Nooo! My memory sticks... rate limited!" },
     1: { intro: "Welcome to MY White House! Tremendous tokens — 145% tariff on your ammo!", taunts: ["FAKE NEWS damage! Weak!", "Nobody builds bigger blast doors than me!", "JD, bring the extra-large chandelier!"], defeat: "Rigged!! I demand a recount... see you in Cell 2!" },
-    2: { intro: "Greetings, fellow human. I definitely blink like normal mammals.", taunts: ["Your avatar doesn't even have legs!", "Enjoy the Metaverse... or else!", "Downloading lizard firmware v9.0!"], p2: "ENOUGH! Activating MEGA-ZUCK ANDROID MECH!!", defeat: "Error 404: human emotions not found..." },
+    2: { intro: "Greetings, fellow human. I definitely blink like normal mammals.", taunts: ["Your avatar doesn't even have legs!", "Enjoy the Metaverse... or else!", "Downloading lizard firmware v9.0!"], p2: "SYSTEM OVERRIDE: TRANSFORMING INTO 18m MEGA-ZUCK SUPERROBOT — 5,200 HP!!", defeat: "Error 404: human emotions not found..." },
     3: { intro: "To the moon? Nah, straight to 𝕏! Hope you like flying Teslas!", taunts: ["Shipping next quarter since 2017!", "Much laser. Very Dogecoin. Wow.", "Renaming your gun to 𝕏!"], defeat: "Nooo... remember me as... the Dead Twitter Bird..." },
     4: { intro: "Prime 2-hour delivery straight to your face! Zero bathroom breaks!", taunts: ["Order confirmed: ONE glowing kryptonite!", "That damage wasn't Prime-eligible!", "Alexa, turn up the drone speed!"], defeat: "My bald chrome armor... canceling Prime!" },
     5: { intro: "The MORE you buy, the MORE you save! Yes, I wear leather in 98°F Taipei!", taunts: ["RTX-6090: only the price of a Honda Civic!", "Wait until you see the DLSS 9.0 frames!", "Nobody leaves Taiwan without buying a GPU!"], defeat: "My jacket!! Steal my CH-53E if you dare!" },
@@ -199,7 +199,7 @@
     {
       id: 0, code: "SECTOR 1", title: "AI Data Center",
       bossKey: "ram_altman", bossName: "RAM ALTMAN", faction: "TECH / AI", weakTo: "EMP", resist: "CRYO",
-      bossHp: 1850, bossColor: "#10b981", bossScale: 2.40,
+      bossHp: 3200, bossColor: "#10b981", bossScale: 2.40,
       sky: [0.04,0.08,0.12], fog: [0.05,0.10,0.14], fogDensity: 0.0058, ambient: [0.36,0.48,0.46],
       halfW: 52, halfL: 122, door1Z: 60, door2Z: 2, door3Z: -58,
       floorType: "datacenter", wallColor: "#151f2b", accentColor: "#10b981",
@@ -214,7 +214,7 @@
     {
       id: 1, code: "SECTOR 2", title: "The Entire White House",
       bossKey: "don_trump", bossName: "THE DON", faction: "HEAVY / SYNDICATE", weakTo: "AP", resist: "EMP",
-      bossHp: 2250, bossColor: "#f59e0b", bossScale: 2.30,
+      bossHp: 3900, bossColor: "#f59e0b", bossScale: 2.30,
       sky: [0.22,0.17,0.25], fog: [0.24,0.20,0.24], fogDensity: 0.0052, ambient: [0.50,0.46,0.42],
       halfW: 76, halfL: 138, door1Z: 74, door2Z: 12, door3Z: -56,
       floorType: "whitehouse", wallColor: "#e8ecee", accentColor: "#9f1239",
@@ -231,7 +231,7 @@
       id: 2, code: "SECTOR 3", title: "Meta Cyber-Dome",
       bossKey: "zuck_cyborg", bossName: "ZUCK-9000", faction: "CYBER / ALIEN", weakTo: "EMP", resist: "AP",
       onPhase2Swap: "zuck_mega_mech",
-      bossHp: 2650, bossColor: "#22d3ee", bossScale: 2.30,
+      bossHp: 4400, bossColor: "#22d3ee", bossScale: 2.30,
       sky: [0.03,0.07,0.18], fog: [0.04,0.10,0.22], fogDensity: 0.0056, ambient: [0.34,0.46,0.58],
       halfW: 54, halfL: 126, door1Z: 62, door2Z: 0, door3Z: -62,
       floorType: "cyber", wallColor: "#14223a", accentColor: "#22d3ee",
@@ -246,7 +246,7 @@
     {
       id: 3, code: "SECTOR 4", title: "SpaceX Orbital Bay",
       bossKey: "elon_dogefather", bossName: "DOGEFATHER", faction: "SPACE / THERMAL", weakTo: "CRYO", resist: "EMP",
-      bossHp: 3000, bossColor: "#eab944", bossScale: 2.38,
+      bossHp: 4900, bossColor: "#eab944", bossScale: 2.38,
       sky: [0.02,0.03,0.09], fog: [0.03,0.05,0.12], fogDensity: 0.0046, ambient: [0.40,0.42,0.50],
       halfW: 54, halfL: 128, door1Z: 64, door2Z: 2, door3Z: -62,
       floorType: "spacex", wallColor: "#2a3342", accentColor: "#fbbf24",
@@ -262,7 +262,7 @@
     {
       id: 4, code: "SECTOR 5", title: "Amazon Warehouse",
       bossKey: "lex_bezos", bossName: "LEX BEZOS", faction: "ARMORED / PRIME", weakTo: "AP", resist: "CRYO",
-      bossHp: 3400, bossColor: "#39ff14", bossScale: 2.34,
+      bossHp: 5400, bossColor: "#39ff14", bossScale: 2.34,
       sky: [0.11,0.13,0.18], fog: [0.12,0.14,0.18], fogDensity: 0.0054, ambient: [0.44,0.42,0.38],
       halfW: 54, halfL: 130, door1Z: 64, door2Z: 2, door3Z: -62,
       floorType: "warehouse", wallColor: "#3a414e", accentColor: "#f59e0b",
@@ -277,7 +277,7 @@
     {
       id: 5, code: "SECTOR 6", title: "Taiwan → Nvidia Tower",
       bossKey: "jensen_affairs", bossName: "MR. AFFAIRS", faction: "THERMAL / COVERT", weakTo: "CRYO", resist: "AP",
-      bossHp: 3950, bossColor: "#f43f5e", bossScale: 2.34,
+      bossHp: 6200, bossColor: "#f43f5e", bossScale: 2.34,
       sky: [0.16,0.09,0.24], fog: [0.14,0.10,0.22], fogDensity: 0.0044, ambient: [0.48,0.42,0.50],
       halfW: 54, halfL: 132, door1Z: 66, door2Z: 2, door3Z: -64,
       floorType: "taiwan", wallColor: "#1b2230", accentColor: "#76e63c",
@@ -611,6 +611,8 @@
     darioSlide: 0, darioCamBlend: 0,
     hqGate: { idChecked: false, openFrac: 0 },
     takeoff: { t: 0, duration: 4.8, destLevel: 0 },
+    zuckCine: { t: 0, duration: 4.4, swapped: false },
+    hazards: [],
     door1Open: false, door2Open: false, door3Open: false,
     zone1Nodes: [], zone2Nodes: [], zone3Nodes: [],
     currentZoneIdx: -1, commsTimer: 0, zoneBannerTimer: 0,
@@ -928,7 +930,7 @@
     const lv = LEVELS[idx];
     game.levelIdx = idx;
     game.props = []; game.goons = []; game.projectiles = []; game.particles = [];
-    game.pickups = []; game.beams = []; game.dmgPops = []; game.shockwaves = [];
+    game.pickups = []; game.beams = []; game.dmgPops = []; game.shockwaves = []; game.hazards = [];
     game.ambientFlyers = []; game.zone1Nodes = []; game.zone2Nodes = []; game.zone3Nodes = [];
     game.biden = null; game.peteQuest = null; game.deathStatue = null; game.victoryTimer = 0; game.victoryAllDone = false;
     game.heliEscape = null;
@@ -956,7 +958,7 @@
       hp: Math.round(lv.bossHp * (0.85 + armorScale * 0.15)),
       maxHp: Math.round(lv.bossHp * (0.85 + armorScale * 0.15)),
       scale: lv.bossScale, color: lv.bossColor,
-      flash: 0, atkTimer: 1.9, shockTimer: 6.2, strafeDir: 1, enraged: false, onDeathSwap: lv.onDeathSwap || null, onPhase2Swap: lv.onPhase2Swap || null, mechActive: false,
+      flash: 0, atkTimer: 1.9, shockTimer: 6.2, abilityCd: 3.4, shieldAura: 0, transformed: false, strafeDir: 1, enraged: false, onDeathSwap: lv.onDeathSwap || null, onPhase2Swap: lv.onPhase2Swap || null, mechActive: false,
     };
 
     const z1Mid = (lv.door1Z + lv.halfL) * 0.5;
@@ -1528,7 +1530,7 @@
             hitAny = true;
           }
         }
-        if (game.boss && game.door3Open && Math.hypot(game.boss.x-p.x, game.boss.z-p.z) < 6.4) {
+        if (game.boss && game.door3Open && Math.hypot(game.boss.x-p.x, game.boss.z-p.z) < (game.boss.mechActive?10.5:6.4)) {
           damageBoss(st.effDmg, st.facTag); hitAny = true;
         }
         if (hitAny) game.shakeT = 0.08;
@@ -1562,7 +1564,7 @@
       else {
         for (const ob of [...game.zone1Nodes, ...game.zone2Nodes, ...game.zone3Nodes]) if (!ob.done) check(ob.x,ob.y,ob.z,ob.r+0.7,()=>hitObjective(ob));
         for (const g of [...game.goons]) check(g.x,g.y+1.1,g.z,g.r+0.8,()=>{ const s=calcSoftDamage(wId,LEVELS[game.levelIdx],g.etype); damageGoon(g,s.effDmg,s.facTag); });
-        if (game.boss && game.door3Open) check(game.boss.x,game.boss.y+(game.boss.mechActive?4.4:2.5),game.boss.z,game.boss.mechActive?4.2:2.7,()=>damageBoss(st.effDmg,st.facTag));
+        if (game.boss && game.door3Open) check(game.boss.x,game.boss.y+(game.boss.mechActive?7.8:2.5),game.boss.z,game.boss.mechActive?6.8:2.7,()=>damageBoss(st.effDmg,st.facTag));
       }
       return;
     }
@@ -1607,24 +1609,37 @@
     if (dr.hp<=0) { SFX.boom(); spawnBurst(dr.x,dr.y,dr.z,"#38bdf8",14,9); game.score+=150; game.credits+=45; game.kills++; }
   }
   function damageBoss(dmg, facTag) {
-    const b = game.boss; if (!b || b.hp<=0) return;
-    b.hp-=dmg; b.flash=0.14; game.hitMarkerT=0.16; SFX.hit();
-    const popTxt = facTag==="SUPER"?`${dmg} SUPER!`:(facTag==="STRONG"?`${dmg} STRONG!`:(facTag==="OLD MOD"?`${dmg} OLD MOD!`:(facTag==="RESIST"?`${dmg} RESIST`:`${dmg}`)));
-    const popCol = facTag==="SUPER"?"#34d399":(facTag==="STRONG"?"#67e8f9":(facTag==="OLD MOD"?"#fb923c":(facTag==="RESIST"?"#94a3b8":"#fb7185")));
-    addDmgPop(b.x+rand(-0.8,0.8), b.y+4.1, b.z, popTxt, popCol);
-    if (!b.enraged && b.hp < b.maxHp*(b.onPhase2Swap?0.70:0.50)) {
+    const b = game.boss; if (!b || b.hp<=0 || game.mode==="zuck_transform") return;
+    let eff = dmg;
+    if (b.shieldAura > 0) {
+      eff = Math.max(1, Math.round(dmg * 0.65));
+      facTag = "SHIELD";
+    }
+    b.hp-=eff; b.flash=0.14; game.hitMarkerT=0.16; SFX.hit();
+    const popTxt = facTag==="SUPER"?`${eff} SUPER!`:(facTag==="STRONG"?`${eff} STRONG!`:(facTag==="OLD MOD"?`${eff} OLD MOD!`:(facTag==="RESIST"?`${eff} RESIST`:(facTag==="SHIELD"?`${eff} SHIELD!`:`${eff}`))));
+    const popCol = facTag==="SUPER"?"#34d399":(facTag==="STRONG"?"#67e8f9":(facTag==="OLD MOD"?"#fb923c":(facTag==="RESIST"?"#94a3b8":(facTag==="SHIELD"?"#86efac":"#fb7185"))));
+    addDmgPop(b.x+rand(-1.0,1.0), b.y+(b.mechActive?11.5:4.1), b.z, popTxt, popCol);
+    // Zuck-9000 cinematic transformation cutscene at <= 25% HP!
+    if (b.onPhase2Swap && !b.transformed && b.hp > 0 && b.hp <= b.maxHp * 0.25 && MODELS[b.onPhase2Swap]) {
+      b.transformed = true; b.enraged = true;
+      game.mode = "zuck_transform";
+      game.zuckCine = { t: 0, duration: 4.4, swapped: false };
+      game.projectiles = []; game.shockwaves = []; game.hazards = [];
+      game.player.scoped = false;
+      document.getElementById("scopeOverlay").classList.add("hidden");
+      document.getElementById("crosshairWrap").classList.add("hidden");
+      document.getElementById("skyHud").classList.remove("hidden");
+      document.getElementById("skyHud").textContent = "⚠ ZUCK-9000 INITIATING MEGA-ZUCK TRANSFORMATION…";
+      SFX.boom(); game.flashT = 0.55; game.shakeT = 0.4;
+      spawnBurst(b.x, b.y+2.6, b.z, "#22d3ee", 36, 14);
+      showToast("⚠ ZUCK-9000 CRITICAL (<25%) — TRANSFORMING!!", 3.2);
+      return;
+    }
+    if (!b.enraged && !b.onPhase2Swap && b.hp < b.maxHp*0.50) {
       b.enraged=true; SFX.boom(); game.flashT=0.65;
-      if (b.onPhase2Swap && MODELS[b.onPhase2Swap]) {
-        b.key = b.onPhase2Swap; b.scale = 2.65; b.mechActive = true; b.name = "MEGA-ZUCK MECH";
-        document.getElementById("bossName").textContent = b.name;
-        showToast("⚠ ZUCK BOARDED THE GIGANTIC ANDROID MECH!", 3.2);
-        if (BOSS_DIALOGUE[game.levelIdx]?.p2) addSpeechBubble(b.x, 8.2, b.z, b.name, BOSS_DIALOGUE[game.levelIdx].p2, "boss", 5.5, b);
-        spawnBurst(b.x,b.y+3.2,b.z,b.color,48,15);
-      } else {
-        showToast(`⚠ ${b.name} ENRAGED — PHASE 2!`, 2.4);
-        if (BOSS_DIALOGUE[game.levelIdx]) addSpeechBubble(b.x, 5.8, b.z, b.name, "THAT'S IT! PHASE 2 OVERDRIVE!!", "boss", 4.2, b);
-        spawnBurst(b.x,b.y+2.2,b.z,b.color,34,12);
-      }
+      showToast(`⚠ ${b.name} ENRAGED — PHASE 2 OVERDRIVE!`, 2.6);
+      if (BOSS_DIALOGUE[game.levelIdx]) addSpeechBubble(b.x, 5.8, b.z, b.name, "THAT'S IT! PHASE 2 OVERDRIVE!!", "boss", 4.2, b);
+      spawnBurst(b.x,b.y+2.2,b.z,b.color,34,12);
     }
     if (b.hp<=0) {
       b.hp=0; SFX.fanfare(); SFX.boom(); spawnBurst(b.x,b.y+2.2,b.z,b.color,52,16);
@@ -1636,7 +1651,7 @@
         game.deathStatue = { key:b.onDeathSwap, x:b.x, y:0, z:b.z, yaw:b.yaw, scale:2.45 };
         showToast("💀 ELON → DEAD TWITTER BIRD! (+₵380 • SAVED ✓)", 3.8);
       } else showToast(`★ ${b.name} DEFEATED & SAVED ✓ (+₵380)`, 3.2);
-      game.boss=null; game.goons=[]; game.projectiles=[]; game.shockwaves=[];
+      game.boss=null; game.goons=[]; game.projectiles=[]; game.shockwaves=[]; game.hazards=[];
       document.getElementById("bossBarWrap").classList.add("hidden");
       if (game.levelIdx === 5) {
         game.heliEscape = { active: true, x: 0, y: 0, z: -108 };
@@ -1659,7 +1674,7 @@
     if (game.mode==="sky") { for(const dr of game.sky.drones) if(Math.hypot(dr.x-x,dr.y-y,dr.z-z)<R) damageSkyDrone(dr,dmg); return; }
     for (const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done && Math.hypot(ob.x-x,ob.y-y,ob.z-z)<R) hitObjective(ob);
     for (const g of [...game.goons]) { const d=Math.hypot(g.x-x,g.y+0.8-y,g.z-z); if(d<R){ const s=calcSoftDamage(wId,LEVELS[game.levelIdx],g.etype); damageGoon(g,Math.round(s.effDmg*(1-d/(R*1.4))),s.facTag); } }
-    if (game.boss && game.door3Open) { const d=Math.hypot(game.boss.x-x,game.boss.y+2-y,game.boss.z-z); if(d<R+2.2) damageBoss(Math.round(dmg*(1-d/(R*1.9))),facTag); }
+    if (game.boss && game.door3Open) { const d=Math.hypot(game.boss.x-x,game.boss.y+(game.boss.mechActive?7.8:2)-y,game.boss.z-z); if(d<R+(game.boss.mechActive?5.5:2.2)) damageBoss(Math.round(dmg*(1-d/(R*1.9))),facTag); }
   }
 
   function resolveWorld(ent, rad, isPlayer=false) {
@@ -1702,7 +1717,7 @@
     // Update floating 3D speech bubbles!
     for (const bb of game.bubbles) {
       bb.t -= dt;
-      if (bb.follow) { bb.x = bb.follow.x; bb.y = (bb.follow.y||0) + (bb.follow.mechActive ? 8.0 : 5.6); bb.z = bb.follow.z; }
+      if (bb.follow) { bb.x = bb.follow.x; bb.y = (bb.follow.y||0) + (bb.follow.mechActive ? 14.5 : 5.6); bb.z = bb.follow.z; }
     }
     game.bubbles = game.bubbles.filter(b => b.t > 0);
     if (game.joeAwakeTimer > 0) game.joeAwakeTimer = Math.max(0, game.joeAwakeTimer - dt);
@@ -1711,6 +1726,46 @@
     if (game.mode==="jet_takeoff") {
       game.takeoff.t += dt;
       if (game.takeoff.t >= game.takeoff.duration) startSkyTransit("deploy", game.takeoff.destLevel);
+      return;
+    }
+    if (game.mode==="zuck_transform") {
+      const zc = game.zuckCine, b = game.boss;
+      zc.t += dt;
+      const u = clamp(zc.t / zc.duration, 0, 1);
+      if (b) {
+        if (u < 0.45) {
+          b.y = Math.sin(u / 0.45 * Math.PI * 0.9) * 1.8;
+          b.yaw += dt * (4.0 + u * 16.0);
+          if (Math.random() < dt * 16) spawnBurst(b.x + rand(-2.5,2.5), b.y + rand(1,4.5), b.z + rand(-2.5,2.5), Math.random()<0.5?"#22d3ee":"#fbbf24", 4, 8);
+        } else {
+          if (!zc.swapped) {
+            zc.swapped = true;
+            b.key = b.onPhase2Swap; b.mechActive = true; b.name = "MEGA-ZUCK SUPERROBOT";
+            b.maxHp = 5200; b.hp = 5200; b.y = 0; b.scale = 2.3;
+            document.getElementById("bossName").textContent = b.name;
+            document.getElementById("bossSub").textContent = "PHASE 2 TITAN • 5,200 HP • WEAK TO EMP";
+            document.getElementById("skyHud").textContent = "⚠ MEGA-ZUCK SUPERROBOT — 5,200 HP!!";
+            SFX.boom(); SFX.fanfare(); game.flashT = 0.95; game.shakeT = 0.7;
+            spawnBurst(b.x, 5.5, b.z, "#22d3ee", 58, 22);
+            spawnBurst(b.x, 8.0, b.z, "#fbbf24", 44, 18);
+            addSpeechBubble(b.x, 14.5, b.z, b.name, BOSS_DIALOGUE[2].p2, "boss", 6.2, b);
+          }
+          const k = clamp((u - 0.45) / 0.47, 0, 1);
+          const ek = 1 - Math.pow(1 - k, 3);
+          b.scale = 2.3 + ek * (4.5 - 2.3);
+          b.yaw = Math.atan2(game.player.x - b.x, game.player.z - b.z);
+        }
+      }
+      if (u >= 1.0) {
+        if (b) { b.scale = 4.5; b.y = 0; b.atkTimer = 1.4; b.shockTimer = 2.6; b.abilityCd = 3.0; }
+        game.mode = "playing";
+        document.getElementById("skyHud").classList.add("hidden");
+        document.getElementById("crosshairWrap").classList.remove("hidden");
+        showToast("⚠ MEGA-ZUCK SUPERROBOT AWAKENS! (5,200 HP)", 3.2);
+        lockPointer();
+      }
+      for (const pt of game.particles) { pt.life-=dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.z+=pt.vz*dt; pt.vy-=12*dt; }
+      game.particles = game.particles.filter(pt => pt.life > 0);
       return;
     }
     if (game.mode==="sky") { updateSky(dt); return; }
@@ -1798,27 +1853,130 @@
 
     const b = game.boss;
     if (b && game.door3Open) {
-      b.flash=Math.max(0,b.flash-dt); const dx=p.x-b.x, dz=p.z-b.z, dist=Math.hypot(dx,dz)||1;
-      b.yaw=Math.atan2(dx,dz); b.x+=(-dz/dist)*b.strafeDir*(b.enraged?6.8:4.6)*dt; b.z+=(dx/dist)*(dist>18?3.4:(dist<9?-2.4:0))*dt;
-      b.z=clamp(b.z,-lv.halfL+4,lv.door3Z-4); b.x=clamp(b.x,-lv.halfW+4,lv.halfW-4);
-      if(Math.random()<dt*0.55) b.strafeDir*=-1;
+      b.flash=Math.max(0,b.flash-dt);
+      if (b.shieldAura > 0) b.shieldAura = Math.max(0, b.shieldAura - dt);
+      const dx=p.x-b.x, dz=p.z-b.z, dist=Math.hypot(dx,dz)||1;
+      b.yaw=Math.atan2(dx,dz);
+      const moveSpd = b.mechActive ? 5.6 : (b.enraged ? 7.6 : 5.0);
+      b.x+=(-dz/dist)*b.strafeDir*moveSpd*dt;
+      b.z+=(dx/dist)*(dist>20?4.0:(dist<10?-2.6:0))*dt;
+      b.z=clamp(b.z,-lv.halfL+6,lv.door3Z-5); b.x=clamp(b.x,-lv.halfW+6,lv.halfW-6);
+      if(Math.random()<dt*0.62) b.strafeDir*=-1;
+      const fireY = b.y + (b.mechActive ? 8.2 : 2.8);
       b.atkTimer-=dt;
       if(b.atkTimer<=0){
-        b.atkTimer=b.enraged?rand(0.95,1.4):rand(1.45,2.05); const ba=Math.atan2(dx,dz);
-        const fans=b.enraged?[-0.30,-0.20,-0.10,0,0.10,0.20,0.30]:[-0.20,-0.10,0,0.10,0.20];
-        for(const off of fans){const a=ba+off;game.projectiles.push({fromPlayer:false,x:b.x,y:b.y+2.8,z:b.z,vx:Math.sin(a)*(b.enraged?28:22),vy:(p.y+1.4-(b.y+2.8))*0.45,vz:Math.cos(a)*(b.enraged?28:22),dmg:b.enraged?15:12,col:b.color,r:0.38,life:4.4});}
-        if(Math.random()<(b.enraged?0.62:0.42)) spawnGoon(lv,[b.x+rand(-6,6),b.z+rand(3,6)]);
+        b.atkTimer = b.mechActive ? rand(0.85,1.25) : (b.enraged ? rand(0.90,1.32) : rand(1.35,1.90));
+        const ba = Math.atan2(dx,dz);
+        const fans = b.mechActive ? [-0.40,-0.32,-0.24,-0.16,-0.08,0,0.08,0.16,0.24,0.32,0.40] : (b.enraged ? [-0.30,-0.20,-0.10,0,0.10,0.20,0.30] : [-0.20,-0.10,0,0.10,0.20]);
+        const bSpd = b.mechActive ? 32 : (b.enraged ? 30 : 24);
+        for(const off of fans){
+          const a = ba + off;
+          game.projectiles.push({fromPlayer:false,x:b.x,y:fireY,z:b.z,vx:Math.sin(a)*bSpd,vy:(p.y+1.4-fireY)*0.55,vz:Math.cos(a)*bSpd,dmg:b.mechActive?18:(b.enraged?16:13),col:b.mechActive?(Math.abs(off)>0.2?"#fbbf24":"#22d3ee"):b.color,r:b.mechActive?0.52:0.40,life:4.6});
+        }
+        if(Math.random()<(b.enraged?0.68:0.48)) spawnGoon(lv,[b.x+rand(-8,8),b.z+rand(4,8)]);
+      }
+      // Unique signature Boss Abilities!
+      b.abilityCd -= dt;
+      if (b.abilityCd <= 0) {
+        const lid = game.levelIdx;
+        if (lid === 0) {
+          // RAM ALTMAN: DDR5 Twin-Spiral Barrage + Server Drone spawn!
+          b.abilityCd = b.enraged ? 3.8 : 5.2;
+          const ba = Math.atan2(dx,dz);
+          for (let i=0;i<12;i++) {
+            const ang = ba + (i - 5.5) * 0.11;
+            const col = i%2===0 ? "#10b981" : "#38bdf8";
+            game.projectiles.push({fromPlayer:false,x:b.x,y:b.y+2.6+(i%2)*0.9,z:b.z,vx:Math.sin(ang)*(26+i%3*4),vy:((p.y+1.3)-(b.y+2.6))*0.45,vz:Math.cos(ang)*(26+i%3*4),dmg:14,col,r:0.42,life:4.2});
+          }
+          spawnGoon(lv, [b.x+rand(-9,9), b.z+6]);
+          addDmgPop(b.x, 5.2, b.z, "DDR5 SPIRAL!", "#38bdf8");
+        } else if (lid === 1) {
+          // THE DON: 145% Tariff Mortar Rain (glowing gold floor warning rings -> falling meteors!)
+          b.abilityCd = b.enraged ? 4.4 : 6.0;
+          const cnt = b.enraged ? 5 : 4;
+          for (let i=0;i<cnt;i++) {
+            const ox = i===0 ? 0 : rand(-14, 14), oz = i===0 ? 0 : rand(-14, 14);
+            game.hazards.push({ x: clamp(p.x+ox, -lv.halfW+5, lv.halfW-5), z: clamp(p.z+oz, -lv.halfL+6, lv.door3Z-4), r: 4.4, t: 0, dur: 1.25, col: "#fbbf24", dmg: 22 });
+          }
+          addDmgPop(b.x, 5.4, b.z, "145% TARIFF RAIN!", "#fbbf24");
+          SFX.jump();
+        } else if (lid === 2) {
+          if (!b.mechActive) {
+            // ZUCK-9000 Phase 1: Metaverse Blink-Dash + Lizard-Zuck spawn!
+            b.abilityCd = 4.6;
+            spawnBurst(b.x, b.y+2.2, b.z, "#22d3ee", 24, 12);
+            b.x = clamp(b.x + (Math.random()<0.5?-14:14), -lv.halfW+8, lv.halfW-8);
+            b.z = clamp(b.z + rand(-6,6), -lv.halfL+10, lv.door3Z-8);
+            spawnBurst(b.x, b.y+2.2, b.z, "#38bdf8", 24, 12);
+            spawnGoon(lv, [b.x+rand(-6,6), b.z+6]);
+            addDmgPop(b.x, 5.2, b.z, "BLINK DASH!", "#22d3ee");
+          } else {
+            // MEGA-ZUCK SUPERROBOT Phase 2: Double Ground-Quake + UFO summon!
+            b.abilityCd = 4.2;
+            game.shockwaves.push({x:b.x,z:b.z,r:2.2,maxR:54,spd:19,col:"#22d3ee",hit:false});
+            game.shockwaves.push({x:b.x,z:b.z,r:0.5,maxR:48,spd:13,col:"#fbbf24",hit:false});
+            spawnGoon(lv, [b.x+rand(-12,12), b.z+8]);
+            game.shakeT = 0.35; SFX.boom();
+            addDmgPop(b.x, 12.6, b.z, "TITAN QUAKE!!", "#fbbf24");
+          }
+        } else if (lid === 3) {
+          // DOGEFATHER: X-Blade Whirlwind + Twin Golden Eye-Beams!
+          b.abilityCd = b.enraged ? 3.9 : 5.2;
+          const ba = Math.atan2(dx,dz);
+          for (let i=0;i<10;i++) {
+            const a = (i/10)*Math.PI*2;
+            game.projectiles.push({fromPlayer:false,x:b.x,y:b.y+2.8,z:b.z,vx:Math.sin(a)*28,vy:0,vz:Math.cos(a)*28,dmg:14,col:"#f8fafc",r:0.46,life:3.8});
+          }
+          for (const ex of [-0.05, 0.05]) {
+            game.projectiles.push({fromPlayer:false,x:b.x,y:b.y+3.8,z:b.z,vx:Math.sin(ba+ex)*44,vy:((p.y+1.4)-(b.y+3.8))*0.75,vz:Math.cos(ba+ex)*44,dmg:19,col:"#fbbf24",r:0.44,life:3.5});
+          }
+          addDmgPop(b.x, 5.4, b.z, "𝕏-WHIRLWIND!", "#fbbf24");
+        } else if (lid === 4) {
+          // LEX BEZOS: Kryptonite Shield Pulse (35% DMG reduction for 3.8s!) + fast orbs!
+          b.abilityCd = b.enraged ? 5.6 : 7.2;
+          b.shieldAura = 3.8;
+          const ba = Math.atan2(dx,dz);
+          for (const off of [-0.24,-0.12,0,0.12,0.24]) {
+            const a = ba + off;
+            game.projectiles.push({fromPlayer:false,x:b.x,y:b.y+3.0,z:b.z,vx:Math.sin(a)*34,vy:((p.y+1.3)-(b.y+3.0))*0.6,vz:Math.cos(a)*34,dmg:17,col:"#39ff14",r:0.52,life:4.2});
+          }
+          addDmgPop(b.x, 5.6, b.z, "PRIME SHIELD!", "#39ff14");
+          SFX.ring();
+        } else if (lid === 5) {
+          // MR. AFFAIRS: DLSS Frame-Gen Dash + RTX Heatwave shockwave + triple-fan volley!
+          b.abilityCd = b.enraged ? 3.8 : 5.0;
+          spawnBurst(b.x, b.y+2.0, b.z, "#76e63c", 22, 11);
+          b.x = clamp(b.x + (dx>0?-12:12), -lv.halfW+8, lv.halfW-8);
+          game.shockwaves.push({x:b.x,z:b.z,r:1.5,maxR:38,spd:17,col:"#76e63c",hit:false});
+          const ba = Math.atan2(p.x-b.x, p.z-b.z);
+          for (const off of [-0.36,-0.18,0,0.18,0.36]) {
+            const a = ba + off;
+            game.projectiles.push({fromPlayer:false,x:b.x,y:b.y+2.8,z:b.z,vx:Math.sin(a)*36,vy:((p.y+1.3)-(b.y+2.8))*0.6,vz:Math.cos(a)*36,dmg:17,col:"#f43f5e",r:0.44,life:4.0});
+          }
+          addDmgPop(b.x, 5.6, b.z, "DLSS 9.0 DASH!", "#76e63c");
+          SFX.jump();
+        }
       }
       b.shockTimer-=dt;
-      if(b.shockTimer<=0){b.shockTimer=b.enraged?4.6:7.4;game.shockwaves.push({x:b.x,z:b.z,r:1.5,maxR:40,spd:b.enraged?16:12,col:b.color,hit:false});}
+      if(b.shockTimer<=0){b.shockTimer=b.mechActive?4.2:(b.enraged?4.4:6.8);game.shockwaves.push({x:b.x,z:b.z,r:1.5,maxR:b.mechActive?52:42,spd:b.mechActive?18:(b.enraged?17:13),col:b.color,hit:false});}
       // Periodic hilarious Boss Speech Bubble taunts!
       game.bossTauntTimer -= dt;
       if (game.bossTauntTimer <= 0 && BOSS_DIALOGUE[game.levelIdx]) {
         game.bossTauntTimer = rand(8.5, 13.0);
         const ts = BOSS_DIALOGUE[game.levelIdx].taunts;
-        addSpeechBubble(b.x, b.mechActive ? 8.2 : 5.6, b.z, b.name, ts[Math.floor(Math.random()*ts.length)], "boss", 4.2, b);
+        addSpeechBubble(b.x, b.mechActive ? 14.5 : 5.6, b.z, b.name, ts[Math.floor(Math.random()*ts.length)], "boss", 4.2, b);
       }
     }
+    // Update falling boss hazard zones (e.g. The Don's 145% Tariff Mortar Rain!)
+    for (const hz of game.hazards) {
+      hz.t += dt;
+      if (hz.t >= hz.dur) {
+        SFX.boom();
+        spawnBurst(hz.x, 0.8, hz.z, hz.col, 24, 12);
+        if (Math.hypot(p.x - hz.x, p.z - hz.z) < hz.r && p.y < 2.2) hurtPlayer(hz.dmg);
+      }
+    }
+    game.hazards = game.hazards.filter(h => h.t < h.dur);
     for (const sw of game.shockwaves) { sw.r+=sw.spd*dt; if(!sw.hit && Math.abs(Math.hypot(p.x-sw.x,p.z-sw.z)-sw.r)<1.3 && p.y<0.85){sw.hit=true;hurtPlayer(18);} }
     game.shockwaves = game.shockwaves.filter(s=>s.r<s.maxR);
     if (game.deathStatue) game.deathStatue.yaw += dt*0.85;
@@ -2120,7 +2278,7 @@
           let hit=false;
           for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done&&Math.hypot(pr.x-ob.x,pr.y-ob.y,pr.z-ob.z)<ob.r+0.7){hitObjective(ob);pr.life=0;hit=true;break;}
           if(!hit) for(const g of [...game.goons]) if(Math.hypot(pr.x-g.x,pr.y-(g.y+1.1),pr.z-g.z)<g.r+0.65){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);else{const s=calcSoftDamage(pr.wId??0,LEVELS[game.levelIdx],g.etype);damageGoon(g,s.effDmg,s.facTag);}pr.life=0;hit=true;break;}
-          if(!hit&&game.boss&&game.door3Open&&Math.hypot(pr.x-game.boss.x,pr.y-(game.boss.y+(game.boss.mechActive?4.4:2.5)),pr.z-game.boss.z)<(game.boss.mechActive?4.2:2.75)){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageBoss(pr.dmg,pr.facTag);pr.life=0;hit=true;}
+          if(!hit&&game.boss&&game.door3Open&&Math.hypot(pr.x-game.boss.x,pr.y-(game.boss.y+(game.boss.mechActive?7.8:2.5)),pr.z-game.boss.z)<(game.boss.mechActive?6.8:2.75)){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageBoss(pr.dmg,pr.facTag);pr.life=0;hit=true;}
           if(!hit&&(Math.abs(pr.x)>hW||Math.abs(pr.z)>hL)){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);pr.life=0;}
         }
       } else if(Math.hypot(pr.x-p.x,pr.y-eyeY,pr.z-p.z)<(p.crouching?0.85:1.15)){hurtPlayer(pr.dmg);pr.life=0;}
@@ -3041,8 +3199,17 @@
       drawPrim(PRIM.sphere,M4.trs(jx-5.9, jy-0.25, -5.8, 0,0,0, 0.18,0.18,0.18),"#ff3b4d",{em:"#ff3b4d",emStr:1.5});
       drawPrim(PRIM.sphere,M4.trs(jx+5.9, jy-0.25, -5.8, 0,0,0, 0.18,0.18,0.18),"#22e56b",{em:"#22e56b",emStr:1.5});
     } else {
-      const cam=[p.x+sh, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.055:0), p.z], d=getAimDir();
-      curVP=M4.mul(M4.persp(fov,w/h,0.2,420),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
+      let cam=[p.x+sh, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.055:0), p.z], d=getAimDir();
+      let lookTgt = [cam[0]+d[0], cam[1]+d[1], cam[2]+d[2]];
+      if (game.mode === "zuck_transform" && game.boss) {
+        const zc = game.zuckCine, u = clamp(zc.t / zc.duration, 0, 1), b = game.boss;
+        // Sweep across front hemisphere so camera stays cleanly INSIDE the Cyber-Dome arena!
+        const orbAng = Math.sin(u * Math.PI * 1.35) * 0.92;
+        const dist = 16 + u * 22;
+        cam = [clamp(b.x + Math.sin(orbAng) * dist, -lv.halfW+4, lv.halfW-4), 4.2 + u * 10.5, clamp(b.z + Math.cos(orbAng) * dist, -lv.halfL+4, lv.door3Z-4)];
+        lookTgt = [b.x, zc.swapped ? 3.5 + u * 6.5 : 3.2, b.z];
+      }
+      curVP=M4.mul(M4.persp(game.mode==="zuck_transform"?0.92:fov,w/h,0.2,420),M4.lookAt(cam,lookTgt,[0,1,0]));
       gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,...lv.ambient); gl.uniform3f(L.uFog,...fog); gl.uniform1f(L.uFogD,lv.fogDensity);
       const W=lv.halfW, Ln=lv.halfL;
       drawPrim(PRIM.box,M4.trs(0,-0.5,0,0,0,0,W*2,1.0,Ln*2),"#fff",{tex:FLOOR_TEX[lv.floorType],uvS:10});
@@ -3139,7 +3306,27 @@
           drawCustomModel("cfbi_agent", pq.roomX+2.0, 0.15, pq.roomZ+2.2+slide, Math.PI, 1.24, 0, 0);
         }
       }
-      if(game.boss){const b=game.boss;if(b.enraged)drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,2.9,2.9,2.9),b.color,{em:b.color,emStr:1.3});drawCustomModel(b.key,b.x,0,b.z,b.yaw,b.scale,b.flash>0?0.75:0,Math.sin(game.time*2.5)*0.05);}
+      if(game.boss){
+        const b=game.boss;
+        if(b.enraged) drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,b.mechActive?6.8:2.9,b.mechActive?6.8:2.9,2.9),b.color,{em:b.color,emStr:1.3});
+        if(b.shieldAura>0) drawPrim(PRIM.sphere,M4.trs(b.x,b.y+3.2,b.z,0,game.time,0,7.2,7.8,7.2),"#39ff14",{em:"#39ff14",emStr:1.05,alpha:0.22});
+        if(game.mode==="zuck_transform") {
+          // Rising swirling cyan & gold energy rings + vertical plasma pillar!
+          const u = clamp(game.zuckCine.t / game.zuckCine.duration, 0, 1);
+          drawPrim(PRIM.cyl, M4.trs(b.x, 12, b.z, 0,0,0, 4.2 + (1-u)*2.5, 28, 4.2 + (1-u)*2.5), "#22d3ee", { em:"#22d3ee", emStr:1.3, alpha:0.24 });
+          for (let ri=0; ri<4; ri++) {
+            const ry = ((game.time * 9 + ri * 4.5) % 18) + 0.5;
+            const rr = 5.2 + Math.sin(game.time * 6 + ri) * 1.4;
+            drawPrim(PRIM.torus, M4.trs(b.x, ry, b.z, Math.PI/2, 0, game.time*4+ri, rr, rr, 1.4), ri%2===0?"#22d3ee":"#fbbf24", { em:ri%2===0?"#22d3ee":"#fbbf24", emStr:1.5 });
+          }
+        }
+        drawCustomModel(b.key,b.x,b.y,b.z,b.yaw,b.scale,b.flash>0?0.75:0,game.mode==="zuck_transform"?0:Math.sin(game.time*2.5)*0.05);
+      }
+      for (const hz of game.hazards) {
+        const k = clamp(hz.t / hz.dur, 0, 1);
+        drawPrim(PRIM.torus, M4.trs(hz.x, 0.16, hz.z, Math.PI/2, 0, game.time*3, hz.r, hz.r, 1.1), hz.col, { em:hz.col, emStr:1.3 });
+        drawPrim(PRIM.sphere, M4.trs(hz.x, (1-k)*34 + 0.6, hz.z, 0,0,0, 2.0, 2.0, 2.0), hz.col, { em:"#f97316", emStr:1.4 });
+      }
       if(game.deathStatue) drawCustomModel(game.deathStatue.key,game.deathStatue.x,0,game.deathStatue.z,game.deathStatue.yaw,game.deathStatue.scale,0,0);
       // Sikorsky CH-53E Super Stallion escape helicopter on Sector 6 Floor 101 Rooftop!
       if (game.heliEscape && game.heliEscape.active) {
@@ -3187,7 +3374,7 @@
   }
 
   function updateHUD() {
-    if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="skydive" && game.mode!=="hq_hub" && game.mode!=="dialogue") return;
+    if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="skydive" && game.mode!=="hq_hub" && game.mode!=="dialogue" && game.mode!=="zuck_transform") return;
     const p=game.player, lv=LEVELS[game.levelIdx];
     const zLabel = game.mode==="hq_hub" ? `CONTAINMENT JAIL (${game.completed.size}/6 CAPTURED)` :
                    (game.mode==="skydive" ? `ALTITUDE ${Math.max(0,Math.round(game.skydive.alt))}m • HOOPS ${game.skydive.hoopsHit}/3` :
