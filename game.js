@@ -502,7 +502,7 @@
     zone1Nodes: [], zone2Nodes: [], zone3Nodes: [],
     currentZoneIdx: -1, commsTimer: 0, zoneBannerTimer: 0,
     spottedAlert: false, stealthBroken: false, spyBackupTimer: 0,
-    biden: null, boss: null, deathStatue: null, victoryTimer: 0, victoryAllDone: false,
+    biden: null, peteQuest: null, boss: null, deathStatue: null, victoryTimer: 0, victoryAllDone: false,
     heliEscape: null,
     skydive: { alt: 130, x: 0, z: 0, hoops: [], hoopsHit: 0 },
     shockwaves: [], goons: [], props: [], projectiles: [], particles: [], pickups: [], beams: [], dmgPops: [], ambientFlyers: [],
@@ -747,7 +747,7 @@
     game.props = []; game.goons = []; game.projectiles = []; game.particles = [];
     game.pickups = []; game.beams = []; game.dmgPops = []; game.shockwaves = [];
     game.ambientFlyers = []; game.zone1Nodes = []; game.zone2Nodes = []; game.zone3Nodes = [];
-    game.biden = null; game.deathStatue = null; game.victoryTimer = 0; game.victoryAllDone = false;
+    game.biden = null; game.peteQuest = null; game.deathStatue = null; game.victoryTimer = 0; game.victoryAllDone = false;
     game.heliEscape = null;
     game.door1Open = false; game.door2Open = false; game.door3Open = false;
     game.spottedAlert = false; game.stealthBroken = false; game.spyBackupTimer = 0;
@@ -830,6 +830,19 @@
       game.props.push({ x:0, y:0.08, z:-94, w:11.5, h:0.08, d:11.5, col:"#1d4ed8", solid:false, kind:"cyl" });
       game.props.push({ x:0, y:0.09, z:-94, w:7.2, h:0.08, d:7.2, col:"#fbbf24", met:0.85, solid:false, kind:"cyl" });
       game.props.push({ x:0, y:1.05, z:-88, w:6.8, h:2.1, d:2.4, col:"#5c341d", solid:true });
+      // Side Mini-Quest: Palm Beach Pete's Florida VIP Sunroom (Zone 3 right side!) + Key in Zone 2!
+      const px = 28, pz = -30;
+      game.peteQuest = {
+        keyX: 22, keyZ: 38, hasKey: false,
+        roomX: px, roomZ: pz,
+        unlocked: false, raidTimer: 0, escorted: false,
+        cfbiSpawned: false,
+      };
+      // Pastel Florida palm tree + beach chair + sunroom floor mat
+      game.props.push({ x:px, y:0.08, z:pz, w:10, h:0.14, d:10, col:"#fde68a", solid:false });
+      game.props.push({ x:px+3.2, y:2.6, z:pz-2.5, w:0.55, h:5.2, d:0.55, col:"#8c5832", solid:true, kind:"cyl" });
+      game.props.push({ x:px+3.2, y:5.2, z:pz-2.5, w:3.4, h:1.4, d:3.4, col:"#22c55e", solid:false, kind:"sphere" });
+      game.props.push({ x:px-2.6, y:0.6, z:pz-1.8, w:2.2, h:0.45, d:3.4, col:"#38bdf8", solid:true });
     } else if (lv.floorType === "cyber") {
       // VR kiosks, neon arches, giant hovering UFO atrium!
       for (const sx of [-26,26]) for (const sz of [100,78,44,18,-18,-42,-78,-100]) {
@@ -1261,13 +1274,37 @@
     if (game.heliEscape && game.heliEscape.active && Math.hypot(p.x-game.heliEscape.x, p.z-game.heliEscape.z)<6.2) {
       game.nearInteract = { kind:"heli" };
     }
+    if (game.peteQuest) {
+      const pq = game.peteQuest;
+      if (!pq.hasKey && Math.hypot(p.x-pq.keyX, p.z-pq.keyZ) < 2.8) {
+        pq.hasKey = true; SFX.pickup();
+        showToast("🔑 FOUND PALM BEACH KEY! Check the VIP Sunroom!", 2.8);
+        showComms("DARIO: \"Ooh, a shiny Florida resort key! Check the glowing VIP Sunroom on the right side of the State Dining Room!\"", 6.2);
+      }
+      if (!pq.unlocked && Math.hypot(p.x-pq.roomX, p.z-(pq.roomZ+5.4)) < 5.2) {
+        game.nearInteract = { kind:"pete_door" };
+      }
+      if (pq.unlocked && !pq.escorted) {
+        pq.raidTimer += dt;
+        if (pq.raidTimer > 1.4 && !pq.cfbiSpawned) {
+          pq.cfbiSpawned = true; SFX.hurt(); game.flashT = 0.35;
+          showToast("🚨 CFBI! FREEZE! ACCOMPLICE OF THE DON!", 3.4);
+          showComms("CFBI: \"Hands up, Palm Beach Pete! You're coming to C.L.A.U.D.E. HQ Jail right next to The Don!\"", 7.0);
+        }
+        if (pq.raidTimer > 5.6) {
+          pq.escorted = true;
+          showToast("✓ PETE & CFBI HEADED TO HQ JAIL! (+₵260)", 2.8);
+        }
+      }
+    }
     const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
     for (const ob of activeNodes) if (!ob.done && ob.y<3.5 && Math.hypot(ob.x-p.x,ob.z-p.z)<5.0) { game.nearInteract=ob; break; }
     if (!game.nearInteract && game.biden && !game.biden.saved && game.door2Open && Math.hypot(p.x, p.z - (game.biden.z + 10)) < 5.0) game.nearInteract={kind:"pulley"};
     const prEl=document.getElementById("interactPrompt");
     if (game.nearInteract) {
       prEl.textContent = game.nearInteract.kind==="heli" ? "[E] STEAL JENSEN'S HELICOPTER → RETURN AS HERO!" :
-                         (game.nearInteract.kind==="pulley" ? "[E] FREE JOE BIDEN (LOWER CAGE)" : "[E] HACK SECURITY NODE");
+                         (game.nearInteract.kind==="pete_door" ? (game.peteQuest.hasKey ? "[E] UNLOCK PALM BEACH VIP SUNROOM" : "🔒 NEED PALM BEACH KEY (CHECK EAST WING)") :
+                         (game.nearInteract.kind==="pulley" ? "[E] FREE JOE BIDEN (LOWER CAGE)" : "[E] HACK SECURITY NODE"));
       prEl.classList.remove("hidden");
     } else prEl.classList.add("hidden");
 
@@ -1686,6 +1723,10 @@
           const mk = (i===3 && MODELS.elon_dead_bird) ? "elon_dead_bird" : lvCell.bossKey;
           drawCustomModel(mk, cx, 0.16, cz, Math.PI/2, 1.35, 0, 0);
         }
+        // Palm Beach Pete shares Cell #2 with THE DON once busted by the CFBI!
+        if (i === 1 && game.trophies.has("PALM BEACH PETE") && MODELS.palm_beach_pete) {
+          drawCustomModel("palm_beach_pete", cx, 0.16, cz + 1.85, Math.PI/2 - 0.25, 1.15, 0, 0);
+        }
       }
 
       // RIGHT WING: Cozy Joe Biden Nap Lounge (once rescued!)
@@ -1759,6 +1800,25 @@
       for(const af of game.ambientFlyers){const x=Math.cos(af.ang)*af.r,z=Math.sin(af.ang)*af.r-14,yaw=-af.ang;if(af.kind==="tesla"){drawPrim(PRIM.box,M4.trs(x,af.y,z,0,yaw,0,2.0,0.68,4.0),"#e2e8f0",{met:0.9});drawPrim(PRIM.box,M4.trs(x,af.y-0.42,z,0,yaw,0,1.4,0.16,2.2),"#22d3ee",{em:"#22d3ee",emStr:1.1});}else{drawPrim(PRIM.cyl,M4.trs(x,af.y,z,0,game.time*2,0,4.4,0.5,4.4),"#94a3b8",{met:0.9});drawPrim(PRIM.sphere,M4.trs(x,af.y+0.55,z,0,0,0,1.9,1.0,1.9),"#22d3ee",{em:"#22d3ee",emStr:0.9});}}
       for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done){const bob=Math.sin(game.time*4+ob.x)*0.2;drawPrim(PRIM.sphere,M4.trs(ob.x,ob.y+bob,ob.z,0,0,0,ob.r*1.1,ob.r*1.1,ob.r*1.1),ob.col,{em:ob.col,emStr:1.3});drawPrim(PRIM.torus,M4.trs(ob.x,ob.y+bob,ob.z,0,game.time*2.2,0,ob.r*0.95,ob.r*0.95,ob.r*0.95),"#fff",{em:ob.col,emStr:1.0});}
       if(game.biden) drawBidenChandelier();
+      // Palm Beach Pete & CFBI Raid Mini-Quest rendering in White House!
+      if (game.peteQuest) {
+        const pq = game.peteQuest;
+        if (!pq.hasKey) {
+          drawPrim(PRIM.torus, M4.trs(pq.keyX, 1.15+Math.sin(game.time*4)*0.2, pq.keyZ, 0, game.time*3, 0, 0.72, 0.72, 0.72), "#fbbf24", { em:"#fbbf24", emStr:1.5 });
+        }
+        if (!pq.unlocked) {
+          drawPrim(PRIM.box, M4.trs(pq.roomX, 2.5, pq.roomZ+5.0, 0,0,0, 9.6, 5.0, 0.4), "#1e293b", { met:0.8 });
+          drawPrim(PRIM.box, M4.trs(pq.roomX, 2.5, pq.roomZ+5.25, 0,0,0, 6.0, 0.4, 0.2), "#fbbf24", { em:"#fbbf24", emStr:1.2 });
+        }
+        if (!pq.escorted && MODELS.palm_beach_pete) {
+          drawCustomModel("palm_beach_pete", pq.roomX, 0.15, pq.roomZ, Math.atan2(p.x-pq.roomX, p.z-pq.roomZ), 1.24, 0, 0);
+        }
+        if (pq.cfbiSpawned && !pq.escorted && MODELS.cfbi_agent) {
+          const slide = Math.max(0, 1.0 - (pq.raidTimer - 1.4) * 1.4) * 5.0;
+          drawCustomModel("cfbi_agent", pq.roomX-2.0, 0.15, pq.roomZ+2.2+slide, Math.PI, 1.24, 0, 0);
+          drawCustomModel("cfbi_agent", pq.roomX+2.0, 0.15, pq.roomZ+2.2+slide, Math.PI, 1.24, 0, 0);
+        }
+      }
       if(game.boss){const b=game.boss;if(b.enraged)drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,2.9,2.9,2.9),b.color,{em:b.color,emStr:1.3});drawCustomModel(b.key,b.x,0,b.z,b.yaw,b.scale,b.flash>0?0.75:0,Math.sin(game.time*2.5)*0.05);}
       if(game.deathStatue) drawCustomModel(game.deathStatue.key,game.deathStatue.x,0,game.deathStatue.z,game.deathStatue.yaw,game.deathStatue.scale,0,0);
       // Jensen's Helicopter on Sector 6 Floor 101 Rooftop Penthouse!
@@ -1859,6 +1919,7 @@
         hqTags.push({ x:-17.5, y:4.2, z:18-i*8.2, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
       }
       if (game.trophies.has("JOE BIDEN SAVED")) hqTags.push({ x:19, y:2.2, z:4, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
+      if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-17.5, y:3.1, z:18-1*8.2+1.85, name:"PALM BEACH PETE", sub:"\"Let me out, I'm just a chill dude from Florida!\"", col:"#fbbf24" });
       for (const t of hqTags) {
         const s = M4.project(curVP, t.x, t.y, t.z, window.innerWidth, window.innerHeight); if (!s) continue;
         const tag = document.createElement("div"); tag.className="g-tag";
@@ -1916,7 +1977,7 @@
     document.getElementById("invBatCnt").textContent=String(game.player.batteries);
     document.getElementById("invShdCnt").textContent=String(game.player.shields);
     const tr=document.getElementById("invTrophies"); tr.innerHTML="";
-    for(const name of [...LEVELS.map(l=>l.bossName),"JOE BIDEN SAVED"]){const sp=document.createElement("span"),u=game.trophies.has(name);sp.className="trophy-pill"+(u?" unlocked":"");sp.textContent=(u?"★ ":"○ ")+name;tr.appendChild(sp);}
+    for(const name of [...LEVELS.map(l=>l.bossName),"JOE BIDEN SAVED","PALM BEACH PETE"]){const sp=document.createElement("span"),u=game.trophies.has(name);sp.className="trophy-pill"+(u?" unlocked":"");sp.textContent=(u?"★ ":"○ ")+name;tr.appendChild(sp);}
     document.getElementById("invModal").classList.remove("hidden");
   }
   function closeInventory() { document.getElementById("invModal").classList.add("hidden"); game.mode=game.prevMode||"playing"; lockPointer(); }
@@ -1972,6 +2033,12 @@
           SFX.fanfare(); enterHqHub();
           showToast("★ HERO OF C.L.A.U.D.E.! ALL 6 IN THE JAIL ROOM!", 4.2);
           showComms("DARIO: \"You stole Jensen's helicopter AND put the entire Mutant Sinister 6 behind laser bars! Legend status achieved!\"", 8.5);
+        } else if(game.nearInteract.kind==="pete_door"){
+          if(game.peteQuest.hasKey){
+            game.peteQuest.unlocked=true; SFX.fanfare(); game.credits+=260; game.trophies.add("PALM BEACH PETE");
+            showToast("OH NO! \"HI, I'M PALM BEACH PETE!\"", 3.4);
+            showComms("PALM BEACH PETE: \"Oh no! Hi, my name is Palm Beach Pete — I'm just a chill dude from Florida playing tennis!\"", 5.8);
+          } else showToast("🔒 FIND THE GOLDEN KEY IN THE EAST WING!", 1.8);
         } else if(game.nearInteract.kind==="pulley"){for(const ob of game.zone3Nodes)hitObjective(ob);}
         else hitObjective(game.nearInteract);
       } else if(game.mode==="playing"||game.mode==="sky")openInventory();
