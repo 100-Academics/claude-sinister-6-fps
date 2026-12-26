@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Language" content="en" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V7.0</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V7.1</title>
   <style>
     :root {
       --bg: #060a10;
@@ -136,11 +136,12 @@
     .sb-dario::after { border-top-color: #fffaf2; }
     .sb-dario::before { border-top-color: #d97757; }
     .sb-dario .sb-speaker { color: #c2410c; }
-    /* Compact interactive controls bar docked at bottom during in-world Dario conversation */
+    /* Compact interactive controls bar docked cleanly above bottom margin during Dario dialogue */
     #darioFocusControls {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
-      z-index: 21; display: flex; gap: 9px; align-items: center; flex-wrap: wrap;
-      padding: 10px 14px; border-color: rgba(217,119,87,0.75);
+      z-index: 25; display: flex; gap: 9px; align-items: center; flex-wrap: wrap;
+      padding: 10px 16px; border-color: rgba(217,119,87,0.85);
+      background: rgba(10, 17, 28, 0.96);
     }
 
     /* 6-Slot Hotbar (Slot 1 Knife, 2–4 Guns, 5–6 Empty/Items) */
@@ -269,10 +270,10 @@
   <div id="speechBubbleLayer"></div>
   <div id="dmgFloatLayer"></div>
   <div id="darioFocusControls" class="hud-panel hidden">
-    <span id="darioProg" style="font-size:11px;font-weight:800;color:var(--gold);font-family:ui-monospace,monospace;">1 / 10</span>
+    <span id="darioProg" style="font-size:11px;font-weight:800;color:var(--gold);font-family:ui-monospace,monospace;">1 / 5</span>
     <button id="btnDarioNext" class="btn btn-primary btn-sm">Next ▸</button>
-    <button id="btnDarioArmory" class="btn btn-gold btn-sm">⚙ Armory</button>
-    <button id="btnDarioClose" class="btn btn-secondary btn-sm">Bye [E]</button>
+    <button id="btnDarioArmory" class="btn btn-gold btn-sm">⚙ Open Armory</button>
+    <button id="btnDarioClose" class="btn btn-secondary btn-sm">Done</button>
   </div>
 
   <div id="scopeOverlay" class="hidden">
@@ -298,7 +299,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V7.0 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V7.1 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>

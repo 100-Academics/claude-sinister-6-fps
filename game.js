@@ -1173,6 +1173,8 @@
 
     game.mode = "playing"; hideModals();
     document.getElementById("hud").classList.remove("hidden");
+    document.getElementById("weaponBar").classList.remove("hidden");
+    document.getElementById("controlsHint").classList.remove("hidden");
     document.getElementById("crosshairWrap").classList.remove("hidden");
     document.getElementById("scopeOverlay").classList.add("hidden");
     document.getElementById("skyHud").classList.add("hidden");
@@ -1208,6 +1210,8 @@
     game.player.onGround = true; game.player.crouching = false; game.player.eyeH = 1.72;
     game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens;
     document.getElementById("hud").classList.remove("hidden");
+    document.getElementById("weaponBar").classList.remove("hidden");
+    document.getElementById("controlsHint").classList.remove("hidden");
     document.getElementById("crosshairWrap").classList.remove("hidden");
     document.getElementById("scopeOverlay").classList.add("hidden");
     document.getElementById("skyHud").classList.add("hidden");
@@ -1234,6 +1238,8 @@
     game.player.x=0; game.player.y=0; game.player.z=0; game.player.yaw=0; game.player.pitch=0;
     hideModals();
     document.getElementById("hud").classList.remove("hidden");
+    document.getElementById("weaponBar").classList.remove("hidden");
+    document.getElementById("controlsHint").classList.remove("hidden");
     document.getElementById("crosshairWrap").classList.remove("hidden");
     document.getElementById("scopeOverlay").classList.add("hidden");
     document.getElementById("interactPrompt").classList.add("hidden");
@@ -1371,8 +1377,11 @@
     SFX.fire(wId); renderWeaponBar();
 
     if (st.w.rail) {
-      const len = 160;
-      game.beams.push({ x0:eye[0]+dir[0]*0.6, y0:eye[1]-0.1+dir[1]*0.6, z0:eye[2]+dir[2]*0.6, x1:eye[0]+dir[0]*len, y1:eye[1]+dir[1]*len, z1:eye[2]+dir[2]*len, col:ELEM_META[st.mod.elem].col, life:0.25 });
+      const maxLen = 160;
+      const len = game.mode === "playing" ? rayDistToBarrier(eye[0], eye[1], eye[2], dir[0], dir[1], dir[2], maxLen) : maxLen;
+      const ex = eye[0]+dir[0]*len, ey = eye[1]+dir[1]*len, ez = eye[2]+dir[2]*len;
+      game.beams.push({ x0:eye[0]+dir[0]*0.6, y0:eye[1]-0.1+dir[1]*0.6, z0:eye[2]+dir[2]*0.6, x1:ex, y1:ey, z1:ez, col:ELEM_META[st.mod.elem].col, life:0.25 });
+      if (len < maxLen - 0.1 && game.mode === "playing") spawnBurst(ex, ey, ez, ELEM_META[st.mod.elem].col, 6, 5);
       const check = (tx,ty,tz,r,fn) => { const vx=tx-eye[0],vy=ty-eye[1],vz=tz-eye[2],pr=vx*dir[0]+vy*dir[1]+vz*dir[2]; if(pr>=0&&pr<=len&&Math.hypot(vx-dir[0]*pr,vy-dir[1]*pr,vz-dir[2]*pr)<=r) fn(); };
       if (game.mode==="sky") { for(const dr of game.sky.drones) check(dr.x,dr.y,dr.z,2.3,()=>damageSkyDrone(dr,st.effDmg)); }
       else {
@@ -1750,6 +1759,23 @@
       if (Math.abs(p.x - (-22)) < 1.1 && (p.z < -6 || p.z > 18)) {
         p.x = (p.x < -22 ? -23.1 : -20.9);
       }
+      // CEO Dario Office enclosed walls (x=[30,57], z=[-42,-12], doorway open West side z in [-23,-15])
+      if (Math.abs(p.x - 30) < 0.9 && p.z > -42 && p.z < -12 && (p.z < -23 || p.z > -15)) {
+        p.x = (p.x < 30 ? 29.1 : 30.9);
+      }
+      if (Math.abs(p.z - (-12)) < 0.9 && p.x > 30 && p.x < 57.5) {
+        p.z = (p.z < -12 ? -12.9 : -11.1);
+      }
+      // Armory Room enclosed steel walls (x=[30,57], z=[-10,11], doorway open West side z in [-4,5])
+      if (Math.abs(p.x - 30) < 0.9 && p.z > -10 && p.z < 11 && (p.z < -4 || p.z > 5)) {
+        p.x = (p.x < 30 ? 29.1 : 30.9);
+      }
+      if (Math.abs(p.z - (-10)) < 0.9 && p.x > 30 && p.x < 57.5) {
+        p.z = (p.z < -10 ? -10.9 : -9.1);
+      }
+      if (Math.abs(p.z - 11) < 0.9 && p.x > 30 && p.x < 57.5) {
+        p.z = (p.z < 11 ? 10.1 : 11.9);
+      }
       // Bedroom enclosure walls (x=[34,54], z=[35,53], doorway open on West side z in [41,47])
       if (Math.abs(p.x - 34) < 0.85 && p.z > 35 && p.z < 53 && (p.z < 41 || p.z > 47)) {
         p.x = (p.x < 34 ? 33.15 : 34.85);
@@ -1817,11 +1843,44 @@
     }
   }
 
+  // Solid Wall & Closed Blast Door Hit Checks (stops shooting through walls/doors!)
+  function pointHitsBarrier(x, y, z, prevZ = z) {
+    const lv = LEVELS[game.levelIdx];
+    if (Math.abs(x) >= lv.halfW - 0.3 || Math.abs(z) >= lv.halfL - 0.3) return true;
+    // Closed Blast Doors (cross or inside door thickness slab!)
+    if (!game.door1Open && y < 8.6 && (Math.abs(z - lv.door1Z) < 0.85 || (prevZ > lv.door1Z && z <= lv.door1Z) || (prevZ < lv.door1Z && z >= lv.door1Z))) return true;
+    if (!game.door2Open && y < 8.6 && (Math.abs(z - lv.door2Z) < 0.85 || (prevZ > lv.door2Z && z <= lv.door2Z) || (prevZ < lv.door2Z && z >= lv.door2Z))) return true;
+    if (!game.door3Open && y < 8.6 && (Math.abs(z - lv.door3Z) < 0.85 || (prevZ > lv.door3Z && z <= lv.door3Z) || (prevZ < lv.door3Z && z >= lv.door3Z))) return true;
+    // Solid architectural props (walls, racks, columns, desks, booths)
+    for (const pr of game.props) {
+      if (!pr.solid) continue;
+      const hx = pr.w * 0.5 + 0.15, hy = pr.h * 0.5 + 0.1, hz = pr.d * 0.5 + 0.15;
+      if (Math.abs(x - pr.x) < hx && Math.abs(y - pr.y) < hy && Math.abs(z - pr.z) < hz) return true;
+    }
+    return false;
+  }
+  function rayDistToBarrier(ox, oy, oz, dx, dy, dz, maxLen) {
+    const step = 1.0;
+    let pz = oz;
+    for (let t = 1.0; t <= maxLen; t += step) {
+      const rx = ox + dx * t, ry = oy + dy * t, rz = oz + dz * t;
+      if (pointHitsBarrier(rx, ry, rz, pz)) return t;
+      pz = rz;
+    }
+    return maxLen;
+  }
+
   function updateProjectilesAndFx(dt, hW, hL) {
     const p=game.player, eyeY=game.mode==="sky"?p.y:p.y+p.eyeH*0.85;
     for(const pr of game.projectiles){
+      const prevZ = pr.z;
       pr.life-=dt; if(pr.grenade) pr.vy-=22*dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt; pr.z+=pr.vz*dt;
       if(pr.grenade&&pr.y<0.3&&game.mode==="playing"){if(!pr.bounced){pr.bounced=true;pr.y=0.3;pr.vy=Math.abs(pr.vy)*0.55;}else{pr.life=0;explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);continue;}}
+      // Stop ALL bullets (player & enemy!) cleanly against closed Blast Doors & solid walls!
+      if (game.mode === "playing" && pointHitsBarrier(pr.x, pr.y, pr.z, prevZ)) {
+        spawnBurst(pr.x, pr.y, pr.z, pr.col, 4, 4);
+        pr.life = 0; continue;
+      }
       if(pr.fromPlayer){
         if(game.mode==="sky"){for(const dr of game.sky.drones) if(Math.hypot(pr.x-dr.x,pr.y-dr.y,pr.z-dr.z)<2.0){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageSkyDrone(dr,pr.dmg);pr.life=0;break;}}
         else {
@@ -2100,7 +2159,7 @@
       if (game.mode === "dialogue") {
         // Smooth in-world focus zoom right across CEO Dario's executive desk!
         const b = game.darioCamBlend;
-        const fc = [42.0, 2.35, -18.8], ft = [42.0, 2.05, -26.0];
+        const fc = [42.0, 2.65, -18.4], ft = [42.0, 2.25, -25.4];
         cam = [cam[0]+(fc[0]-cam[0])*b, cam[1]+(fc[1]-cam[1])*b, cam[2]+(fc[2]-cam[2])*b];
         lookTgt = [lookTgt[0]+(ft[0]-lookTgt[0])*b, lookTgt[1]+(ft[1]-lookTgt[1])*b, lookTgt[2]+(ft[2]-lookTgt[2])*b];
       }
@@ -2254,54 +2313,132 @@
           drawPrim(PRIM.box, M4.trs(ox, 0.55, oz+1.45, 0,0,0, 1.0, 1.1, 1.0), "#1e293b");
         }
       }
-      // Armory / Gunsmith Vault (x=30..56, z=-10..+11) — Detailed crates & illuminated rack!
-      drawPrim(PRIM.box,M4.trs(42,0.06,2,0,0,0,22,0.12,18),"#223144",{rough:0.6});
-      drawPrim(PRIM.box,M4.trs(52,2.6,2,0,0,0,1.6,5.2,13.5),"#253548",{met:0.8});
-      for (let wi=0; wi<WEAPON_DEFS.length; wi++) {
-        drawPrim(PRIM.box,M4.trs(50.9,2.8,-2.5+wi*2.2,0,0,0,0.45,0.44,1.35),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:1.05});
+      // =========================================================================
+      // FALLOUT 4-INSPIRED ENCLOSED TACTICAL ARMORY ROOM (x=30..57, z=-10..+11)
+      // Corrugated steel walls, warm tan pegboard weapon panels, 3D gun silhouettes,
+      // overhead track spotlights, dual heavy floor weapon stands & gunsmith bench!
+      // =========================================================================
+      drawPrim(PRIM.box,M4.trs(43.5,0.06,0.5,0,0,0,27,0.12,21),"#343a40",{rough:0.72}); // Industrial floor
+      for (const px of [37, 45, 52]) drawPrim(PRIM.box,M4.trs(px,0.13,0.5,0,0,0,5.2,0.03,7.2),"#4b453d",{rough:0.88}); // Plywood floor mats
+      // Solid enclosed corrugated steel walls (North z=-10, South z=11, East x=56.5, West x=30 w/ doorway z in [-4,5])
+      for (const [wx,wz,sx,sz] of [
+        [43.5,-10,27,0.9], [43.5,11,27,0.9], [56.5,0.5,0.9,21],
+        [30,-7,0.9,6.2], [30,8,0.9,6.2],
+      ]) {
+        drawPrim(PRIM.box,M4.trs(wx,4.8,wz,0,0,0,sx,9.6,sz),"#3f4750",{met:0.65,rough:0.55});
+        drawPrim(PRIM.box,M4.trs(wx,0.35,wz,0,0,0,sx+0.12,0.7,sz+0.12),"#252a30",{met:0.75}); // Steel kickplate
+        drawPrim(PRIM.box,M4.trs(wx,9.3,wz,0,0,0,sx+0.12,0.55,sz+0.12),"#2b3138",{met:0.75}); // Steel beam
       }
-      drawPrim(PRIM.box,M4.trs(42,0.72,2,0,0,0,5.2,1.44,2.4),"#1c2a3a",{met:0.75});
-      drawPrim(PRIM.box,M4.trs(42,1.48,2,0,0,0,4.8,0.12,2.0),"#fbbf24",{em:"#fbbf24",emStr:0.9});
-      for (const [cx, cz, cc] of [[36,-3.5,"#4d596b"],[36,7.5,"#3f5443"]]) {
-        drawPrim(PRIM.box,M4.trs(cx,0.65,cz,0,0,0,2.2,1.3,1.8),cc,{met:0.6});
-        drawPrim(PRIM.box,M4.trs(cx,1.34,cz,0,0,0,2.3,0.16,1.9),"#1e293b",{met:0.8});
-        drawPrim(PRIM.box,M4.trs(cx,0.65,cz+0.92,0,0,0,0.65,0.22,0.08),"#fbbf24",{met:0.9});
+      drawPrim(PRIM.box,M4.trs(30,7.9,0.5,0,0,0,1.0,3.4,9.6),"#3f4750",{met:0.65}); // Door header
+      drawPrim(PRIM.box,M4.trs(29.45,6.35,0.5,0,0,0,0.16,0.28,9.0),"#fbbf24",{em:"#f59e0b",emStr:1.0}); // Armory lintel glow
+      // Steel ceiling rafters + Overhead black track-light rail with 5 glowing warm spotlight cans!
+      for (const rz of [-5.5, 0.5, 6.5]) drawPrim(PRIM.box,M4.trs(43.5,9.3,rz,0,0,0,26.5,0.45,0.65),"#22262b",{met:0.8});
+      drawPrim(PRIM.box,M4.trs(51.8,8.55,0.5,0,0,0,0.35,0.22,16.5),"#11161c",{met:0.88});
+      for (let si=-2; si<=2; si++) {
+        drawPrim(PRIM.cyl,M4.trs(51.8,8.18,0.5+si*3.6,0,0,0.38,0.55,0.68,0.55),"#1c2026",{met:0.85});
+        drawPrim(PRIM.sphere,M4.trs(52.05,7.92,0.5+si*3.6,0,0,0,0.36,0.26,0.36),"#fde68a",{em:"#fbbf24",emStr:1.35});
+      }
+      // 3 PAIRS (6) WARM TAN PEGBOARD WEAPON DISPLAY PANELS mounted along East steel wall!
+      const mountGun = (gx, gy, gz, style, col) => {
+        // Detailed multi-part 3D silhouette mounted flush onto pegboard!
+        if (style === "sniper") {
+          drawPrim(PRIM.box,M4.trs(gx,gy,gz-1.05,0,0,0,0.14,0.36,0.95),"#22262b",{met:0.6}); // Stock
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.05,gz-0.1,0,0,0,0.16,0.28,1.15),"#334155",{met:0.8}); // Receiver
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.08,gz+1.05,0,0,0,0.08,0.10,1.45),"#111827",{met:0.9}); // Long barrel
+          drawPrim(PRIM.cyl,M4.trs(gx,gy+0.28,gz-0.05,Math.PI/2,0,0,0.14,0.95,0.14),"#0f172a",{met:0.9}); // Scope
+          drawPrim(PRIM.box,M4.trs(gx,gy-0.22,gz-0.15,0,0,0,0.12,0.32,0.24),"#475569",{met:0.8}); // Mag
+        } else if (style === "rifle") {
+          drawPrim(PRIM.box,M4.trs(gx,gy,gz-0.85,0,0,0,0.14,0.30,0.72),"#2b3138",{met:0.6}); // Stock
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.04,gz-0.05,0,0,0,0.16,0.30,0.95),"#1f2937",{met:0.8}); // Body
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.08,gz+0.78,0,0,0,0.09,0.11,0.85),"#0f172a",{met:0.9}); // Barrel
+          drawPrim(PRIM.box,M4.trs(gx,gy-0.26,gz+0.12,0.2,0,0,0.11,0.44,0.20),"#334155",{met:0.8}); // Curved mag
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.24,gz+0.02,0,0,0,0.09,0.14,0.28),col,{em:col,emStr:0.8}); // Optic
+        } else if (style === "shotgun") {
+          drawPrim(PRIM.box,M4.trs(gx,gy-0.04,gz-0.90,0.18,0,0,0.14,0.26,0.82),"#5c3a21",{rough:0.55}); // Wood stock
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.06,gz-0.05,0,0,0,0.17,0.26,0.98),"#1e293b",{met:0.85}); // Receiver
+          drawPrim(PRIM.box,M4.trs(gx,gy+0.12,gz+0.88,0,0,0,0.11,0.13,1.15),"#0f172a",{met:0.9}); // Twin barrel
+          drawPrim(PRIM.box,M4.trs(gx,gy-0.06,gz+0.36,0,0,0,0.16,0.16,0.52),"#7c4a21",{rough:0.55}); // Pump forend
+        } else {
+          // Tactical Knife / Sidearm display!
+          drawPrim(PRIM.box,M4.trs(gx,gy,gz-0.55,0,0,0,0.12,0.20,0.62),"#1f2937",{rough:0.6}); // Grip
+          drawPrim(PRIM.box,M4.trs(gx,gy,gz-0.20,0,0,0,0.14,0.46,0.08),"#d4af37",{met:0.9}); // Crossguard
+          drawPrim(PRIM.box,M4.trs(gx,gy,gz+0.42,0,0,0,0.06,0.22,1.18),"#dce6f2",{met:0.95}); // Blade
+        }
+      };
+      const boardSpec = [
+        [-5.2, 5.6, "knife",   "#e2e8f0"], [-5.2, 2.7, "rifle",   "#fbbf24"],
+        [ 0.5, 5.6, "sniper",  "#67e8f9"], [ 0.5, 2.7, "rifle",   "#fbbf24"],
+        [ 6.2, 5.6, "shotgun", "#34d399"], [ 6.2, 2.7, "shotgun", "#34d399"],
+      ];
+      for (const [bz, by, bst, bcol] of boardSpec) {
+        drawPrim(PRIM.box,M4.trs(55.78,by,bz,0,0,0,0.16,2.25,4.8),"#5c4a38",{rough:0.7}); // Riveted brown frame
+        drawPrim(PRIM.box,M4.trs(55.66,by,bz,0,0,0,0.10,1.95,4.45),"#a98d68",{rough:0.85}); // Warm tan pegboard!
+        mountGun(55.44, by, bz, bst, bcol);
+      }
+      // Two heavy dark-steel A-frame floor weapon stands flanking the entrance!
+      for (const sz of [-5.8, 6.8]) {
+        drawPrim(PRIM.box,M4.trs(39.0,0.14,sz,0,0,0,2.8,0.22,1.6),"#1e242b",{met:0.85}); // Base runners
+        for (const ox of [-0.9, 0.9]) drawPrim(PRIM.box,M4.trs(39.0+ox,1.25,sz,0,0,0,0.20,2.2,0.24),"#272d34",{met:0.85});
+        drawPrim(PRIM.box,M4.trs(39.0,2.15,sz,0,0,0,2.4,0.22,0.34),"#11161c",{met:0.9}); // Heavy weapon resting cradle
+        drawPrim(PRIM.cyl,M4.trs(39.0,2.38,sz,0,0,Math.PI/2,0.26,3.2,0.26),"#3f4b52",{met:0.88}); // Heavy launcher barrel
+        drawPrim(PRIM.box,M4.trs(39.0,2.42,sz+0.18,0,0,0,1.2,0.28,0.22),"#fbbf24",{em:"#f59e0b",emStr:0.75});
+      }
+      // Detailed Industrial Gunsmith Workbench + Vice + Toolbox + Upgrade Console!
+      drawPrim(PRIM.box,M4.trs(46.2,1.42,0.5,0,0,0,2.4,0.18,7.4),"#6b4f34",{rough:0.65}); // Butcher-block top
+      drawPrim(PRIM.box,M4.trs(46.2,0.42,0.5,0,0,0,2.1,0.14,7.0),"#2b3138",{met:0.8}); // Lower steel shelf
+      for (const lx of [-1.05, 1.05]) for (const lz of [-3.4, 3.4]) drawPrim(PRIM.box,M4.trs(46.2+lx,0.72,0.5+lz,0,0,0,0.20,1.42,0.20),"#1e242b",{met:0.88});
+      drawPrim(PRIM.box,M4.trs(46.2,1.62,0.5,0,0,0,1.6,0.16,2.2),"#fbbf24",{em:"#fbbf24",emStr:0.95}); // Glowing gunsmith pad
+      drawPrim(PRIM.box,M4.trs(46.2,1.76,-2.4,0,0,0,1.2,0.52,1.6),"#b91c1c",{met:0.65}); // Red steel toolbox!
+      drawPrim(PRIM.box,M4.trs(46.2,1.74, 2.8,0,0,0,0.65,0.48,0.75),"#334155",{met:0.85}); // Steel vice
+      // Tactical ammo crates with metal corner straps & brass latches
+      for (const [cx, cz, cc] of [[36.5,-7.6,"#4d596b"],[36.5,8.6,"#3f5443"],[48.5,-8.0,"#4a5343"]]) {
+        drawPrim(PRIM.box,M4.trs(cx,0.65,cz,0,0,0,2.4,1.3,1.8),cc,{met:0.6});
+        drawPrim(PRIM.box,M4.trs(cx,1.34,cz,0,0,0,2.52,0.16,1.92),"#1e293b",{met:0.8});
+        drawPrim(PRIM.box,M4.trs(cx,0.65,cz+0.92,0,0,0,0.68,0.24,0.08),"#d4af37",{met:0.9});
       }
 
-      // LUXURY EXECUTIVE CORNER OFFICE: CEO DARIO AMODEI (x=30..56, z=-42..-12)
-      drawPrim(PRIM.box, M4.trs(43, 0.06, -27, 0,0,0, 26, 0.12, 28), "#7a593a", { rough:0.62 }); // Warm hardwood!
+      // FULLY ENCLOSED LUXURY EXECUTIVE CORNER OFFICE: CEO DARIO AMODEI (x=30..57, z=-42..-12)
+      drawPrim(PRIM.box, M4.trs(43.5, 0.06, -27, 0,0,0, 27, 0.12, 30), "#7a593a", { rough:0.62 }); // Warm hardwood!
       drawPrim(PRIM.box, M4.trs(42, 0.14, -25.5, 0,0,0, 14.5, 0.04, 13.5), "#1e3a5f", { rough:0.88 }); // Executive navy rug
-      drawPrim(PRIM.box, M4.trs(42, 0.15, -25.5, 0,0,0, 13.5, 0.04, 12.5), "#274a75", { rough:0.88 }); // Inner border
+      drawPrim(PRIM.box, M4.trs(42, 0.15, -25.5, 0,0,0, 13.5, 0.04, 12.5), "#274a75", { rough:0.88 });
       drawPrim(PRIM.box, M4.trs(42, 0.16, -25.5, 0,0,0, 11.8, 0.04, 10.8), "#1f3d63", { rough:0.88 });
-      // Cream plaster accent walls + VERTICAL WALNUT SLAT wall behind Dario!
-      drawPrim(PRIM.box, M4.trs(43, 5.5, -41.5, 0,0,0, 26, 11.0, 0.8), "#ded2c0", { rough:0.78 });
+      // Solid cream plaster walls enclosing ALL 4 SIDES (South z=-12, East x=56.5, North z=-41.5, West x=30 w/ doorway z in [-23,-15]!)
+      drawPrim(PRIM.box, M4.trs(43.5, 5.5, -41.5, 0,0,0, 27, 11.0, 0.8), "#ded2c0", { rough:0.78 }); // North wall
+      drawPrim(PRIM.box, M4.trs(43.5, 5.5, -12.0, 0,0,0, 27, 11.0, 0.8), "#ded2c0", { rough:0.78 }); // South wall!
+      drawPrim(PRIM.box, M4.trs(56.5, 5.5, -26.8, 0,0,0, 0.8, 11.0, 30), "#ded2c0", { rough:0.78 }); // East wall!
+      drawPrim(PRIM.box, M4.trs(30, 5.5, -13.6, 0,0,0, 0.8, 11.0, 3.6), "#ded2c0", { rough:0.78 }); // West wall south jamb
+      drawPrim(PRIM.box, M4.trs(30, 5.5, -32.2, 0,0,0, 0.8, 11.0, 18.8), "#ded2c0", { rough:0.78 }); // West wall north segment (behind glass!)
+      drawPrim(PRIM.box, M4.trs(30, 8.6, -19.0, 0,0,0, 0.9, 4.8, 8.8), "#ded2c0", { rough:0.78 }); // Door header above open entrance
+      // Warm walnut baseboard molding along interior walls
+      drawPrim(PRIM.box, M4.trs(43.5, 0.25, -12.5, 0,0,0, 26.6, 0.5, 0.25), "#4a301e", { rough:0.5 });
+      drawPrim(PRIM.box, M4.trs(56.0, 0.25, -26.8, 0,0,0, 0.25, 0.5, 29.4), "#4a301e", { rough:0.5 });
+      // VERTICAL WALNUT SLAT accent wall behind Dario!
       for (let sx = 32; sx <= 54; sx += 1.6) {
         drawPrim(PRIM.box, M4.trs(sx, 5.5, -40.8, 0,0,0, 0.55, 10.6, 0.35), "#5c3d24", { rough:0.55 });
       }
       // Framed C.L.A.U.D.E. golden sun horizon painting above Dario!
-      drawPrim(PRIM.box, M4.trs(42, 5.6, -40.4, 0,0,0, 7.6, 3.8, 0.28), "#2c1e12", { rough:0.5 });
-      drawPrim(PRIM.box, M4.trs(42, 5.6, -40.25, 0,0,0, 6.8, 3.0, 0.14), "#1e3a5f", { rough:0.6 });
-      drawPrim(PRIM.box, M4.trs(42, 4.9, -40.18, 0,0,0, 6.8, 1.3, 0.10), "#d97757", { em:"#d97757", emStr:0.45 });
-      drawPrim(PRIM.sphere, M4.trs(42, 5.8, -40.15, 0,0,0, 1.5, 1.5, 0.2), "#fde68a", { em:"#fbbf24", emStr:0.8 });
-      // Glass front wall with crisp dark steel mullions & doorway!
-      drawPrim(PRIM.box, M4.trs(30, 3.0, -34, 0,0,0, 0.22, 6.0, 14), "#93c5fd", { em:"#38bdf8", emStr:0.25, alpha:0.15 });
-      for (const mz of [-40, -35.5, -31, -27]) drawPrim(PRIM.box, M4.trs(30, 3.0, mz, 0,0,0, 0.42, 6.0, 0.42), "#334155", { met:0.85 });
-      drawPrim(PRIM.box, M4.trs(30, 6.1, -27, 0,0,0, 0.65, 0.55, 29), "#334155", { met:0.8 });
+      drawPrim(PRIM.box, M4.trs(42, 5.8, -40.4, 0,0,0, 7.6, 3.8, 0.28), "#2c1e12", { rough:0.5 });
+      drawPrim(PRIM.box, M4.trs(42, 5.8, -40.25, 0,0,0, 6.8, 3.0, 0.14), "#1e3a5f", { rough:0.6 });
+      drawPrim(PRIM.box, M4.trs(42, 5.1, -40.18, 0,0,0, 6.8, 1.3, 0.10), "#d97757", { em:"#d97757", emStr:0.45 });
+      drawPrim(PRIM.sphere, M4.trs(42, 6.0, -40.15, 0,0,0, 1.5, 1.5, 0.2), "#fde68a", { em:"#fbbf24", emStr:0.8 });
+      // Sleek glass viewing window mullions on upper West partition
+      drawPrim(PRIM.box, M4.trs(29.52, 4.0, -32.2, 0,0,0, 0.14, 4.4, 16.0), "#93c5fd", { em:"#38bdf8", emStr:0.22, alpha:0.18 });
+      for (const mz of [-40, -35.5, -31, -26.5]) drawPrim(PRIM.box, M4.trs(29.48, 4.0, mz, 0,0,0, 0.28, 4.6, 0.32), "#334155", { met:0.85 });
       // Warm glowing ceiling chandelier bars above Dario's desk
       for (const lx of [38, 46]) drawPrim(PRIM.box, M4.trs(lx, 10.6, -26, 0,0,0, 1.2, 0.24, 9.5), "#fef3c7", { em:"#fde68a", emStr:1.0 });
-      // SCULPTED L-SHAPED EXECUTIVE WALNUT DESK + Pedestals + Monitors + Lamp + Coffee Mug!
-      drawPrim(PRIM.box, M4.trs(42, 1.38, -23.0, 0,0,0, 6.8, 0.22, 2.3), "#4a301e", { rough:0.42 }); // Main top
-      drawPrim(PRIM.box, M4.trs(42, 1.50, -23.0, 0,0,0, 6.4, 0.05, 1.9), "#1f2937", { rough:0.7 }); // Leather blotter
-      drawPrim(PRIM.box, M4.trs(39.4, 0.68, -23.0, 0,0,0, 1.4, 1.36, 2.1), "#3a2415", { rough:0.48 }); // Left drawer pedestal
-      drawPrim(PRIM.box, M4.trs(44.6, 0.68, -23.0, 0,0,0, 1.4, 1.36, 2.1), "#3a2415", { rough:0.48 }); // Right drawer pedestal
-      drawPrim(PRIM.box, M4.trs(44.8, 1.38, -25.2, 0,0,0, 2.0, 0.22, 3.8), "#4a301e", { rough:0.42 }); // L-return!
-      drawPrim(PRIM.box, M4.trs(42, 0.92, -22.0, 0,0,0, 4.2, 0.92, 0.25), "#5c3d24", { rough:0.45 }); // Modesty panel
-      drawPrim(PRIM.box, M4.trs(40.6, 1.95, -22.8, 0,-0.25,0, 1.65, 0.95, 0.10), "#0f172a", { met:0.75 }); // Monitor 1 frame
-      drawPrim(PRIM.box, M4.trs(40.6, 1.95, -22.88, 0,-0.25,0, 1.48, 0.78, 0.04), "#38bdf8", { em:"#38bdf8", emStr:0.95 });
-      drawPrim(PRIM.box, M4.trs(43.2, 1.72, -23.1, 0,0.2,0, 1.2, 0.10, 0.9), "#cbd5e1", { met:0.85 }); // Silver laptop
-      drawPrim(PRIM.cyl, M4.trs(39.3, 1.78, -23.4, 0,0,0, 0.18, 0.55, 0.18), "#d4af37", { met:0.88 }); // Desk lamp stem
-      drawPrim(PRIM.cyl, M4.trs(39.3, 2.18, -23.4, 0,0,0, 0.78, 0.50, 0.78), "#fde68a", { em:"#fbbf24", emStr:1.15 }); // Warm shade
-      drawPrim(PRIM.cyl, M4.trs(44.2, 1.62, -22.4, 0,0,0, 0.24, 0.30, 0.24), "#f8fafc", { rough:0.3 }); // Coffee mug!
+      // SCULPTED L-SHAPED EXECUTIVE WALNUT DESK (monitor shifted left so it never blocks Dario!)
+      drawPrim(PRIM.box, M4.trs(42, 1.38, -23.0, 0,0,0, 6.8, 0.22, 2.3), "#4a301e", { rough:0.42 });
+      drawPrim(PRIM.box, M4.trs(42, 1.50, -23.0, 0,0,0, 6.4, 0.05, 1.9), "#1f2937", { rough:0.7 });
+      drawPrim(PRIM.box, M4.trs(39.4, 0.68, -23.0, 0,0,0, 1.4, 1.36, 2.1), "#3a2415", { rough:0.48 });
+      drawPrim(PRIM.box, M4.trs(44.6, 0.68, -23.0, 0,0,0, 1.4, 1.36, 2.1), "#3a2415", { rough:0.48 });
+      drawPrim(PRIM.box, M4.trs(44.8, 1.38, -25.2, 0,0,0, 2.0, 0.22, 3.8), "#4a301e", { rough:0.42 });
+      drawPrim(PRIM.box, M4.trs(42, 0.92, -22.0, 0,0,0, 4.2, 0.92, 0.25), "#5c3d24", { rough:0.45 });
+      drawPrim(PRIM.box, M4.trs(39.7, 1.95, -22.9, 0,-0.35,0, 1.55, 0.90, 0.10), "#0f172a", { met:0.75 }); // Shifted left!
+      drawPrim(PRIM.box, M4.trs(39.7, 1.95, -22.98, 0,-0.35,0, 1.38, 0.74, 0.04), "#38bdf8", { em:"#38bdf8", emStr:0.95 });
+      drawPrim(PRIM.box, M4.trs(43.5, 1.62, -23.1, 0,0.2,0, 1.15, 0.08, 0.85), "#cbd5e1", { met:0.85 }); // Flat laptop
+      drawPrim(PRIM.cyl, M4.trs(38.9, 1.78, -23.4, 0,0,0, 0.18, 0.55, 0.18), "#d4af37", { met:0.88 });
+      drawPrim(PRIM.cyl, M4.trs(38.9, 2.18, -23.4, 0,0,0, 0.78, 0.50, 0.78), "#fde68a", { em:"#fbbf24", emStr:1.15 });
+      drawPrim(PRIM.cyl, M4.trs(44.5, 1.62, -22.4, 0,0,0, 0.24, 0.30, 0.24), "#f8fafc", { rough:0.3 });
       // High-back leather CEO chair behind desk
       drawPrim(PRIM.box, M4.trs(42, 0.85, -26.8, 0,0,0, 1.6, 0.28, 1.5), "#261812", { rough:0.55 });
       drawPrim(PRIM.box, M4.trs(42, 1.85, -27.5, 0,0,0, 1.6, 1.9, 0.32), "#261812", { rough:0.55 });
@@ -2313,7 +2450,6 @@
         drawPrim(PRIM.cyl, M4.trs(plx, 0.8, plz, 0,0,0, 1.6, 1.6, 1.6), "#d6d3d1", { rough:0.6 });
         drawPrim(PRIM.sphere, M4.trs(plx, 2.6, plz, 0,0,0, 2.5, 2.9, 2.5), "#166534", { rough:0.85 });
       }
-      // Detailed CEO bookshelf with colorful hardback books!
       drawPrim(PRIM.box, M4.trs(36.0, 2.6, -40.2, 0,0,0, 5.2, 5.2, 1.1), "#3e2718", { rough:0.5 });
       for (let sh = 0; sh < 4; sh++) {
         drawPrim(PRIM.box, M4.trs(36.0, 0.9+sh*1.15, -39.7, 0,0,0, 4.6, 0.14, 0.8), "#5c3d24", { rough:0.5 });
@@ -2665,7 +2801,7 @@
   }
 
   function updateHUD() {
-    if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="skydive" && game.mode!=="hq_hub") return;
+    if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="skydive" && game.mode!=="hq_hub" && game.mode!=="dialogue") return;
     const p=game.player, lv=LEVELS[game.levelIdx];
     const zLabel = game.mode==="hq_hub" ? `CONTAINMENT JAIL (${game.completed.size}/6 CAPTURED)` :
                    (game.mode==="skydive" ? `ALTITUDE ${Math.max(0,Math.round(game.skydive.alt))}m • HOOPS ${game.skydive.hoopsHit}/3` :
@@ -2674,7 +2810,7 @@
     const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
     const nextNode = activeNodes.find(n=>!n.done);
     const distStr = nextNode ? ` → ${Math.round(Math.hypot(nextNode.x-p.x,nextNode.z-p.z))}m` : (game.boss && game.door3Open ? ` → ${Math.round(Math.hypot(game.boss.x-p.x,game.boss.z-p.z))}m` : "");
-    const objStr = game.mode==="hq_hub" ? (!game.metDario ? `Meet CEO Dario in East Glass Office → ${Math.round(Math.hypot(42-p.x,-26-p.z))}m` : "Visit Dario/Armory [E], Jail (West), Bedroom (SE), or Stairs → Jet!") :
+    const objStr = game.mode==="hq_hub" ? (!game.metDario ? `Meet CEO Dario in East Office → ${Math.round(Math.hypot(42-p.x,-26-p.z))}m` : "Next: Armory [E] → Stairs to Hangar 01 → Fight Sinister 6!") :
       (game.mode==="skydive" ? "Steer [WASD] through 3 hoops → GPU Pile!" :
       (game.mode==="sky" ? (game.sky.nextMode==="deploy" ? `Flying to ${LEVELS[game.sky.destLevel].title}…` : "Return to HQ & Jail!") :
       (game.heliEscape && game.heliEscape.active ? "STEAL JENSEN'S HELICOPTER [E]!" :
@@ -2838,14 +2974,19 @@
     game.mode = "dialogue"; game.metDario = true; game.darioSlide = 0; game.darioCamBlend = 0;
     unlockPointer();
     document.getElementById("interactPrompt").classList.add("hidden");
+    document.getElementById("weaponBar").classList.add("hidden");
+    document.getElementById("controlsHint").classList.add("hidden");
     document.getElementById("darioFocusControls").classList.remove("hidden");
     document.getElementById("darioProg").textContent = `1 / ${DARIO_OFFICE_LINES.length}`;
+    document.getElementById("btnDarioNext").textContent = "Next ▸";
     addSpeechBubble(42.0, 3.65, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[0], "dario", 999);
     saveProgress();
   }
   function closeDarioFocus() {
     game.bubbles = game.bubbles.filter(b => b.kind !== "dario");
     document.getElementById("darioFocusControls").classList.add("hidden");
+    document.getElementById("weaponBar").classList.remove("hidden");
+    document.getElementById("controlsHint").classList.remove("hidden");
     game.mode = "hq_hub"; lockPointer();
   }
 
@@ -3062,8 +3203,15 @@
     document.getElementById(id).addEventListener("click", ()=>{game.packSlots[pi]=kind;SFX.hit();saveProgress();renderWeaponBar();openInventory();});
   }
   document.getElementById("btnDarioNext").addEventListener("click", ()=>{
-    game.darioSlide = (game.darioSlide + 1) % DARIO_OFFICE_LINES.length;
+    if (game.darioSlide >= DARIO_OFFICE_LINES.length - 1) {
+      // Briefing complete! Move directly to the next step (Armory before fighting Sinister 6!)
+      closeDarioFocus();
+      showToast("NEXT STEP: VISIT THE ARMORY NEXT DOOR [E], THEN HANGAR 01!", 4.2);
+      return;
+    }
+    game.darioSlide++;
     document.getElementById("darioProg").textContent = `${game.darioSlide+1} / ${DARIO_OFFICE_LINES.length}`;
+    document.getElementById("btnDarioNext").textContent = (game.darioSlide >= DARIO_OFFICE_LINES.length - 1) ? "Next: Armory ▸" : "Next ▸";
     addSpeechBubble(42.0, 3.65, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[game.darioSlide], "dario", 999);
     SFX.hit();
   });
