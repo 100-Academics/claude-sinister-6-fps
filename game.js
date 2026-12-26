@@ -410,12 +410,22 @@
       g.fillStyle = "#08121f"; g.fillRect(0, 0, 512, 256);
       g.strokeStyle = "#38bdf8"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
       g.fillStyle = "#d97757"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = "900 58px Segoe UI, Arial, sans-serif";
-      g.fillText("C.L.A.U.D.E.", 256, 86);
-      g.fillStyle = "#38bdf8"; g.font = "900 36px Segoe UI, Arial, sans-serif";
-      g.fillText("HQ • COMMAND & JAIL", 256, 152);
+      g.font = "900 54px Segoe UI, Arial, sans-serif";
+      g.fillText("C.L.A.U.D.E. HQ", 256, 84);
+      g.fillStyle = "#38bdf8"; g.font = "900 32px Segoe UI, Arial, sans-serif";
+      g.fillText("SUB-LEVEL 4B • COMMAND & JAIL", 256, 152);
       g.fillStyle = "#fbbf24"; g.font = "700 18px ui-monospace, monospace";
-      g.fillText("ZERO RATE LIMITS • EST. 2026", 256, 206);
+      g.fillText("▲ STAIRS UP TO HANGAR 01 ▲", 256, 206);
+    } else if (kind === "hangar_01") {
+      g.fillStyle = "#0e1722"; g.fillRect(0, 0, 512, 256);
+      g.strokeStyle = "#fbbf24"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
+      g.fillStyle = "#fbbf24"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "900 58px Segoe UI, Arial, sans-serif";
+      g.fillText("HANGAR 01", 256, 86);
+      g.fillStyle = "#f8fafc"; g.font = "800 30px Segoe UI, Arial, sans-serif";
+      g.fillText("STEALTH AIRBASE & TOWER", 256, 152);
+      g.fillStyle = "#34d399"; g.font = "700 18px ui-monospace, monospace";
+      g.fillText("AUTHORIZED C.L.A.U.D.E. PILOTS ONLY", 256, 206);
     } else {
       g.fillStyle = "#7f1d1d"; g.fillRect(0, 0, 512, 256);
       g.strokeStyle = "#fbbf24"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
@@ -431,7 +441,7 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     return tx;
   }
-  const SIGN_TEX = { taiwan_china: makeSignTex("taiwan_china"), nvidia_tower: makeSignTex("nvidia_tower"), stealth_zone: makeSignTex("stealth_zone"), claude_hq: makeSignTex("claude_hq") };
+  const SIGN_TEX = { taiwan_china: makeSignTex("taiwan_china"), nvidia_tower: makeSignTex("nvidia_tower"), stealth_zone: makeSignTex("stealth_zone"), claude_hq: makeSignTex("claude_hq"), hangar_01: makeSignTex("hangar_01") };
 
   const MODELS = {};
   function loadModels() {
@@ -1004,7 +1014,7 @@
   // -------------------------------------------------------------------------
   function enterHqHub() {
     hideModals(); game.mode = "hq_hub"; game.player.scoped = false;
-    game.player.x = 0; game.player.y = 0; game.player.z = 22; game.player.vy = 0; game.player.yaw = 0; game.player.pitch = 0;
+    game.player.x = 0; game.player.y = 0; game.player.z = 36; game.player.vy = 0; game.player.yaw = 0; game.player.pitch = 0;
     game.player.onGround = true; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens;
     document.getElementById("hud").classList.remove("hidden");
     document.getElementById("crosshairWrap").classList.remove("hidden");
@@ -1012,12 +1022,12 @@
     document.getElementById("skyHud").classList.add("hidden");
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("interactPrompt").classList.add("hidden");
-    document.getElementById("lvlTitle").textContent = "C.L.A.U.D.E. HQ & JAIL";
-    document.getElementById("zoneText").textContent = `CONTAINMENT WING (${game.completed.size}/6 LOCKED UP)`;
+    document.getElementById("lvlTitle").textContent = "C.L.A.U.D.E. HQ & AIRBASE";
+    document.getElementById("zoneText").textContent = `SUB-LEVEL 4B (${game.completed.size}/6 LOCKED UP)`;
     document.getElementById("commsBox").style.opacity = "0";
     renderWeaponBar();
-    showToast("C.L.A.U.D.E. HQ — CHECK JAIL CELLS OR BOARD PLANE!", 2.8);
-    showComms("DARIO: \"Welcome to HQ! Left wing holds the Sinister 6 Containment Jail. Talk to me [E] for the Gunsmith, or board the Stealth Jet [E] on the runway to take off!\"", 7.0);
+    showToast("C.L.A.U.D.E. HQ — EXPLORE OFFICES, JAIL & HANGAR UPSTAIRS!", 3.0);
+    showComms("DARIO: \"Welcome to our underground agency! Offices on the right, Containment Jail on the left, security guards on patrol — and take the stairs straight up to Hangar 01 & the Control Tower!\"", 7.5);
   }
 
   function startSkyTransit(nextMode, destLevel = game.selectedSector) {
@@ -1417,19 +1427,29 @@
     if (game.keys.ArrowLeft) p.yaw += 2.2*dt; if (game.keys.ArrowRight) p.yaw -= 2.2*dt;
     if (game.keys.ArrowUp) p.pitch = clamp(p.pitch+1.5*dt, -0.9, 0.9); if (game.keys.ArrowDown) p.pitch = clamp(p.pitch-1.5*dt, -0.9, 0.9);
     const sprinting = !!(game.keys.ControlLeft || game.keys.ControlRight);
-    const spd = sprinting ? 19.0 : 12.2;
+    const spd = sprinting ? 21.0 : 13.4;
     let mx=0, mz=0; const fx=-Math.sin(p.yaw), fz=-Math.cos(p.yaw), rx=Math.cos(p.yaw), rz=-Math.sin(p.yaw);
     if (game.keys.KeyW){mx+=fx;mz+=fz;} if (game.keys.KeyS){mx-=fx;mz-=fz;} if (game.keys.KeyD){mx+=rx;mz+=rz;} if (game.keys.KeyA){mx-=rx;mz-=rz;}
     const ml = Math.hypot(mx,mz); if (ml>0){p.x+=mx/ml*spd*dt; p.z+=mz/ml*spd*dt; p.bobT+=dt*10;}
-    p.x = clamp(p.x, -26, 26); p.z = clamp(p.z, -34, 30); p.y = 0; p.eyeH = 1.72;
+    if (p.z < -20 && p.z > -44) {
+      if (Math.abs(p.x) <= 7.5) p.y = clamp((-20 - p.z) / 24 * 12, 0, 12);
+      else p.z = (p.y < 6 ? -20 : -44);
+    } else if (p.z <= -44) {
+      p.y = 12; p.x = clamp(p.x, -44, 44); p.z = clamp(p.z, -98, -44);
+    } else {
+      p.y = 0; p.x = clamp(p.x, -34, 34); p.z = clamp(p.z, -20, 44);
+    }
+    p.eyeH = 1.72;
     game.nearInteract = null;
-    if (Math.hypot(p.x, p.z - 4) < 5.0) game.nearInteract = { kind:"dario" };
-    else if (Math.hypot(p.x, p.z - (-23)) < 6.8) game.nearInteract = { kind:"plane" };
+    if (p.y < 3 && Math.hypot(p.x, p.z - 4) < 5.2) game.nearInteract = { kind:"dario" };
+    else if (p.y > 9 && Math.hypot(p.x, p.z - (-66)) < 7.8) game.nearInteract = { kind:"plane" };
+    else if (p.y < 3 && Math.hypot(p.x - (-7.5), p.z - 14) < 3.6) game.nearInteract = { kind:"elev_up" };
+    else if (p.y > 9 && Math.hypot(p.x - (-10), p.z - (-50)) < 4.0) game.nearInteract = { kind:"elev_dn" };
     const prEl = document.getElementById("interactPrompt");
     if (game.nearInteract) {
-      prEl.textContent = game.nearInteract.kind==="plane"
-        ? `[E] BOARD STEALTH JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!`
-        : "[E] TALK TO DARIO • OPEN HQ GUNSMITH & ARMORY";
+      prEl.textContent = game.nearInteract.kind==="plane" ? `[E] BOARD STEALTH JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!` :
+                         (game.nearInteract.kind==="elev_up" ? "[E] ELEVATOR UP TO HANGAR 01" :
+                         (game.nearInteract.kind==="elev_dn" ? "[E] ELEVATOR DOWN TO UNDERGROUND AGENCY" : "[E] TALK TO DARIO • OPEN HQ GUNSMITH & ARMORY"));
       prEl.classList.remove("hidden");
     } else prEl.classList.add("hidden");
   }
@@ -1693,61 +1713,112 @@
     const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ControlLeft||game.keys.ControlRight)&&game.mode==="playing"?1.12:1.02);
 
     if (game.mode === "hq_hub") {
-      gl.clearColor(0.05,0.09,0.16,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const upTop = p.y > 6;
+      const bgH = upTop ? [0.12,0.18,0.32] : [0.04,0.08,0.15];
+      gl.clearColor(bgH[0],bgH[1],bgH[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       const cam=[p.x, p.y+p.eyeH+Math.sin(p.bobT)*0.04, p.z], d=getAimDir();
-      curVP=M4.mul(M4.persp(1.02,w/h,0.2,180),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
-      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.46,0.48,0.56); gl.uniform3f(L.uFog,0.05,0.09,0.16); gl.uniform1f(L.uFogD,0.012);
-      drawPrim(PRIM.box,M4.trs(0,-0.5,0,0,0,0,58,1,78),"#fff",{tex:FLOOR_TEX.datacenter,uvS:10});
-      // Outer Hangar walls, runway center stripes & giant glowing C.L.A.U.D.E. HQ marquee sign!
-      for(const [wx,wz,sx,sz] of [[0,-38,58,1.2],[0,38,58,1.2],[-28,0,1.2,78],[28,0,1.2,78]]) drawPrim(PRIM.box,M4.trs(wx,4.2,wz,0,0,0,sx,8.4,sz),"#132030",{rough:0.7});
-      drawPrim(PRIM.box,M4.trs(0,9.4,-36.5,0,0,0,18,8.4,0.6),"#fff",{tex:SIGN_TEX.claude_hq});
-      drawPrim(PRIM.box,M4.trs(0,6.6,2.2,0,0,0,11,5.2,0.35),"#fff",{tex:SIGN_TEX.claude_hq});
-      // Right-wing HQ Armory Gun Rack Display!
-      drawPrim(PRIM.box,M4.trs(20,1.6,-8,0,0,0,1.4,3.2,8.5),"#1c2a3a",{met:0.8});
-      for (let wi=0; wi<6; wi++) {
-        drawPrim(PRIM.box,M4.trs(19.1,1.6,-11.2+wi*1.25,0,0,0,0.4,0.35,0.95),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:0.9});
-      }
-      for(let rz=-32; rz<14; rz+=6) drawPrim(PRIM.box,M4.trs(0,0.03,rz,0,0,0,1.2,0.06,3.2),"#38bdf8",{em:"#38bdf8",emStr:0.8});
+      curVP=M4.mul(M4.persp(1.02,w/h,0.2,280),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
+      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,upTop?0.52:0.46,upTop?0.54:0.48,upTop?0.64:0.56); gl.uniform3f(L.uFog,...bgH); gl.uniform1f(L.uFogD,upTop?0.005:0.010);
 
-      // LEFT WING: SINISTER 6 CONTAINMENT JAIL (6 High-Tech Laser-Barred Cells!)
+      // SUB-LEVEL 4B: UNDERGROUND AGENCY (y = 0, 72x68)
+      drawPrim(PRIM.box,M4.trs(0,-0.5,12,0,0,0,72,1,68),"#fff",{tex:FLOOR_TEX.datacenter,uvS:12});
+      for(const [wx,wz,sx,sz] of [[-36,12,1.2,68],[36,12,1.2,68],[0,46,72,1.2],[-22,-22,28,1.2],[22,-22,28,1.2]]) {
+        drawPrim(PRIM.box,M4.trs(wx,5.0,wz,0,0,0,sx,10,sz),"#122031",{rough:0.7});
+      }
+      for (const gx of [-5.5, 5.5]) drawPrim(PRIM.box,M4.trs(gx,2.2,28,0,0,0,0.8,4.4,1.2),"#334155",{met:0.85});
+      drawPrim(PRIM.box,M4.trs(0,4.5,28,0,0,0,12,0.5,1.2),"#38bdf8",{em:"#38bdf8",emStr:1.1});
+      drawPrim(PRIM.box,M4.trs(0,7.2,-21,0,0,0,13,6.0,0.4),"#fff",{tex:SIGN_TEX.claude_hq});
+      drawPrim(PRIM.box,M4.trs(-7.5,0.12,14,0,0,0,3.2,0.24,3.2),"#22d3ee",{em:"#22d3ee",emStr:0.9});
+      drawPrim(PRIM.box,M4.trs(-7.5,2.6,14,0,0,0,0.4,5.2,0.4),"#38bdf8",{em:"#38bdf8",emStr:0.7});
+
+      // LEFT WING: SINISTER 6 CONTAINMENT JAIL (6 Laser-Barred Cells!)
       for (let i=0; i<6; i++) {
-        const cx = -21, cz = 18 - i * 8.2, lvCell = LEVELS[i], caught = game.completed.has(i);
-        drawPrim(PRIM.box, M4.trs(cx, 0.08, cz, 0,0,0, 7.2, 0.16, 6.2), caught?"#0c2a22":"#22101a", { em:caught?"#10b981":"#f43f5e", emStr:0.25 });
-        drawPrim(PRIM.box, M4.trs(cx-3.4, 2.6, cz, 0,0,0, 0.5, 5.2, 6.2), "#1e293b", { met:0.7 });
-        drawPrim(PRIM.box, M4.trs(cx, 5.1, cz, 0,0,0, 7.2, 0.4, 6.2), "#1e293b", { met:0.7 });
-        // Laser containment bars facing the walkway!
+        const cx = -27, cz = 22 - i * 8.2, lvCell = LEVELS[i], caught = game.completed.has(i);
+        drawPrim(PRIM.box, M4.trs(cx, 0.08, cz, 0,0,0, 7.6, 0.16, 6.4), caught?"#0c2a22":"#22101a", { em:caught?"#10b981":"#f43f5e", emStr:0.25 });
+        drawPrim(PRIM.box, M4.trs(cx-3.6, 2.8, cz, 0,0,0, 0.5, 5.6, 6.4), "#1e293b", { met:0.7 });
+        drawPrim(PRIM.box, M4.trs(cx, 5.5, cz, 0,0,0, 7.6, 0.4, 6.4), "#1e293b", { met:0.7 });
         for (const bz of [-2.4,-1.2,0,1.2,2.4]) {
-          drawPrim(PRIM.cyl, M4.trs(cx+3.4, 2.55, cz+bz, 0,0,0, 0.10, 5.0, 0.10), caught?"#22d3ee":"#f43f5e", { em:caught?"#22d3ee":"#f43f5e", emStr:1.25 });
+          drawPrim(PRIM.cyl, M4.trs(cx+3.6, 2.7, cz+bz, 0,0,0, 0.10, 5.3, 0.10), caught?"#22d3ee":"#f43f5e", { em:caught?"#22d3ee":"#f43f5e", emStr:1.25 });
         }
         if (caught) {
           const mk = (i===3 && MODELS.elon_dead_bird) ? "elon_dead_bird" : lvCell.bossKey;
-          drawCustomModel(mk, cx, 0.16, cz, Math.PI/2, 1.35, 0, 0);
+          drawCustomModel(mk, cx, 0.16, cz, Math.PI/2, i===2 && MODELS.zuck_mega_mech ? 1.10 : 1.32, 0, 0);
         }
-        // Palm Beach Pete shares Cell #2 with THE DON once busted by the CFBI!
         if (i === 1 && game.trophies.has("PALM BEACH PETE") && MODELS.palm_beach_pete) {
           drawCustomModel("palm_beach_pete", cx, 0.16, cz + 1.85, Math.PI/2 - 0.25, 1.15, 0, 0);
         }
       }
 
-      // RIGHT WING: Cozy Joe Biden Nap Lounge (once rescued!)
+      // RIGHT WING: INTELLIGENCE OFFICES, DESKS, MONITORS & DIVIDER WALLS!
+      for (const oz of [16, 4, -8]) {
+        drawPrim(PRIM.box, M4.trs(22, 1.6, oz+5.2, 0,0,0, 14, 3.2, 0.35), "#233447", { met:0.5 });
+        drawPrim(PRIM.box, M4.trs(23, 0.65, oz, 0,0,0, 4.4, 1.3, 2.0), "#1c2a3a", { met:0.4 });
+        drawPrim(PRIM.box, M4.trs(23, 1.65, oz-0.5, 0,0,0, 1.8, 0.9, 0.14), "#38bdf8", { em:"#38bdf8", emStr:1.0 });
+        drawPrim(PRIM.box, M4.trs(23, 0.55, oz+1.4, 0,0,0, 0.9, 1.1, 0.9), "#334155");
+      }
+      drawPrim(PRIM.box,M4.trs(26,1.8,-17,0,0,0,8.5,3.6,1.2),"#1c2a3a",{met:0.8});
+      for (let wi=0; wi<6; wi++) drawPrim(PRIM.box,M4.trs(22.6+wi*1.3,1.8,-16.2,0,0,0,0.45,0.4,0.95),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:0.95});
       if (game.trophies.has("JOE BIDEN SAVED") && MODELS.joe_biden_pj) {
-        drawPrim(PRIM.box, M4.trs(19, 0.25, 4, 0,0,0, 5.5, 0.5, 5.5), "#1e3a5f", { em:"#38bdf8", emStr:0.2 });
-        drawCustomModel("joe_biden_pj", 19, 0.85, 4, -0.6, 1.25, 0, 0, -1.46);
+        drawPrim(PRIM.box, M4.trs(20, 0.25, 32, 0,0,0, 5.5, 0.5, 5.5), "#1e3a5f", { em:"#38bdf8", emStr:0.2 });
+        drawCustomModel("joe_biden_pj", 20, 0.85, 32, -0.6, 1.25, 0, 0, -1.46);
       }
 
-      // CENTER: 3D Director Dario Amodei & Holo-Desk
-      drawPrim(PRIM.box, M4.trs(0, 0.6, 5.4, 0,0,0, 3.6, 1.2, 1.4), "#162436", { met:0.75 });
-      drawPrim(PRIM.box, M4.trs(0, 1.25, 5.4, 0,0,0, 3.2, 0.08, 1.1), "#38bdf8", { em:"#38bdf8", emStr:0.9 });
+      // CENTER: Dario Amodei & Holo-Desk
+      drawPrim(PRIM.box, M4.trs(0, 0.6, 5.4, 0,0,0, 3.8, 1.2, 1.4), "#162436", { met:0.75 });
+      drawPrim(PRIM.box, M4.trs(0, 1.25, 5.4, 0,0,0, 3.4, 0.08, 1.1), "#38bdf8", { em:"#38bdf8", emStr:0.9 });
       drawCustomModel("dario_amodei", 0, 0, 3.2, Math.atan2(p.x, p.z-3.2), 1.35, 0, 0);
 
-      // FAR END: C.L.A.U.D.E. STEALTH JET on Runway!
-      const jz = -24;
-      drawPrim(PRIM.box, M4.trs(0, 2.2, jz, 0,0,0, 2.8, 1.5, 9.6), "#1c2636", { met:0.9 });
-      drawPrim(PRIM.box, M4.trs(0, 2.0, jz+1.0, 0,0,0, 13.5, 0.35, 3.8), "#263348", { met:0.88 });
-      drawPrim(PRIM.box, M4.trs(0, 2.9, jz-1.2, 0,0,0, 1.6, 0.9, 3.4), "#38bdf8", { em:"#38bdf8", emStr:0.85 });
-      drawPrim(PRIM.torus, M4.trs(0, 2.2, jz+4.9, 0,0,game.time*5, 0.9, 0.9, 0.9), "#22d3ee", { em:"#22d3ee", emStr:1.4 });
-      drawPrim(PRIM.box, M4.trs(-6.7, 2.1, jz+1.0, 0,0,0, 0.45, 0.45, 0.45), "#f43f5e", { em:"#f43f5e", emStr:1.5 });
-      drawPrim(PRIM.box, M4.trs(6.7,  2.1, jz+1.0, 0,0,0, 0.45, 0.45, 0.45), "#34d399", { em:"#34d399", emStr:1.5 });
+      // SOLDIERS & SECURITY GUARDS ON PATROL (Underground + Hangar!)
+      if (MODELS.cfbi_agent) {
+        const gpat = Math.sin(game.time * 0.9) * 14;
+        drawCustomModel("cfbi_agent", -18, 0, gpat, Math.PI*(Math.cos(game.time*0.9)>0?0:1), 1.20, 0, 0);
+        drawCustomModel("cfbi_agent", -7.5, 0, 29, 0, 1.20, 0, 0);
+        drawCustomModel("cfbi_agent",  7.5, 0, 29, 0, 1.20, 0, 0);
+        drawCustomModel("cfbi_agent",  14,  0, -12, Math.PI*0.7, 1.20, 0, 0);
+        drawCustomModel("cfbi_agent", -12, 12, -62, 0, 1.22, 0, 0);
+        drawCustomModel("cfbi_agent",  12, 12, -62, 0, 1.22, 0, 0);
+      }
+
+      // GRAND WALKABLE STAIRCASE (z = -20 -> -44, y = 0 -> 12)
+      for (let st=0; st<18; st++) {
+        const sy = (st + 0.5) * (12 / 18), sz = -20 - (st + 0.5) * (24 / 18);
+        drawPrim(PRIM.box, M4.trs(0, sy - 0.35, sz, 0,0,0, 14.4, 0.7, 1.55), "#1e2e40", { met:0.7 });
+        drawPrim(PRIM.box, M4.trs(-7.1, sy + 0.1, sz, 0,0,0, 0.25, 0.16, 1.55), "#38bdf8", { em:"#38bdf8", emStr:1.0 });
+        drawPrim(PRIM.box, M4.trs( 7.1, sy + 0.1, sz, 0,0,0, 0.25, 0.16, 1.55), "#38bdf8", { em:"#38bdf8", emStr:1.0 });
+      }
+
+      // TOPSIDE HANGAR 01, RUNWAY & CONTROL TOWER (y = 12!)
+      drawPrim(PRIM.box, M4.trs(0, 11.5, -74, 0,0,0, 96, 1.0, 62), "#fff", { tex:FLOOR_TEX.spacex, uvS:10 });
+      drawPrim(PRIM.box, M4.trs(-10, 12.12, -50, 0,0,0, 3.2, 0.24, 3.2), "#fbbf24", { em:"#fbbf24", emStr:0.9 });
+      for (const hz of [-50, -64, -78]) {
+        drawPrim(PRIM.box, M4.trs(-28, 19.5, hz, 0,0,0, 1.8, 15, 1.8), "#334155", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs( 28, 19.5, hz, 0,0,0, 1.8, 15, 1.8), "#334155", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(0, 27, hz, 0,0,0, 58, 1.6, 2.2), "#243242", { met:0.8 });
+      }
+      drawPrim(PRIM.box, M4.trs(0, 28.5, -50, 0,0,0, 18, 7.6, 0.6), "#fff", { tex:SIGN_TEX.hangar_01 });
+      for (let rz=-52; rz>=-100; rz-=8) {
+        drawPrim(PRIM.box, M4.trs(-6, 12.08, rz, 0,0,0, 0.6, 0.16, 2.2), "#38bdf8", { em:"#38bdf8", emStr:1.2 });
+        drawPrim(PRIM.box, M4.trs( 6, 12.08, rz, 0,0,0, 0.6, 0.16, 2.2), "#38bdf8", { em:"#38bdf8", emStr:1.2 });
+      }
+      for (const [jx, jz, jc] of [[0, -66, "#22d3ee"], [-20, -68, "#fbbf24"]]) {
+        drawPrim(PRIM.box, M4.trs(jx, 14.0, jz, 0,0,0, 2.8, 1.5, 9.6), "#1c2636", { met:0.9 });
+        drawPrim(PRIM.box, M4.trs(jx, 13.8, jz+1.0, 0,0,0, 13.2, 0.35, 3.8), "#263348", { met:0.88 });
+        drawPrim(PRIM.box, M4.trs(jx, 14.7, jz-1.2, 0,0,0, 1.6, 0.9, 3.4), jc, { em:jc, emStr:0.85 });
+        drawPrim(PRIM.torus, M4.trs(jx, 14.0, jz+4.9, 0,0,game.time*5, 0.9, 0.9, 0.9), jc, { em:jc, emStr:1.4 });
+      }
+      drawPrim(PRIM.box, M4.trs(20, 13.8, -68, 0,0,0, 3.2, 2.2, 6.6), "#131c18", { met:0.9 });
+      drawPrim(PRIM.box, M4.trs(20, 14.0, -65.8, 0,0,0, 2.8, 1.2, 2.4), "#76e63c", { em:"#76e63c", emStr:0.85 });
+      drawPrim(PRIM.box, M4.trs(20, 15.6, -68, 0, game.time*16, 0, 11.4, 0.18, 0.55), "#76e63c", { em:"#76e63c", emStr:1.0 });
+
+      // OUTSIDE AIR TRAFFIC CONTROL TOWER (34m tall) + RADAR DOMES!
+      drawPrim(PRIM.box, M4.trs(39, 25, -86, 0,0,0, 6.2, 26, 6.2), "#334155", { met:0.5 });
+      drawPrim(PRIM.cyl, M4.trs(39, 39.5, -86, 0,0,0, 11.8, 4.2, 11.8), "#38bdf8", { em:"#38bdf8", emStr:0.65 });
+      drawPrim(PRIM.cyl, M4.trs(39, 42.2, -86, 0,0,0, 13.0, 1.4, 13.0), "#1e293b", { met:0.8 });
+      drawPrim(PRIM.box, M4.trs(39, 45.2, -86, 0, game.time*1.6, 0, 7.6, 0.9, 0.6), "#fbbf24", { em:"#fbbf24", emStr:1.1 });
+      drawPrim(PRIM.sphere, M4.trs(39, 47.4, -86, 0,0,0, 1.6, 1.6, 1.6), "#f43f5e", { em:"#f43f5e", emStr:Math.sin(game.time*5)>0?1.6:0.2 });
+      drawPrim(PRIM.sphere, M4.trs(-39, 16, -86, 0,0,0, 9.5, 9.5, 9.5), "#dce4ee", { rough:0.65 });
+      drawPrim(PRIM.sphere, M4.trs(-39, 14.5, -66, 0,0,0, 6.5, 6.5, 6.5), "#cbd5e1", { rough:0.65 });
+
       updateHUD();
       return;
     }
@@ -1912,14 +1983,17 @@
     if (game.mode === "hq_hub") {
       const hqTags = [
         { x:0, y:3.2, z:3.2, name:"DIRECTOR DARIO", sub:"[E] GUNSMITH & ARMORY", col:"#38bdf8" },
-        { x:0, y:4.4, z:-24, name:"C.L.A.U.D.E. STEALTH JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
+        { x:0, y:16.4, z:-66, name:"C.L.A.U.D.E. STEALTH JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
+        { x:39, y:43.5, z:-86, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" },
+        { x:23, y:3.5, z:4, name:"INTEL OFFICES", sub:"SUB-LEVEL 4B", col:"#cbd5e1" },
+        { x:-7.5, y:3.2, z:14, name:"ELEVATOR", sub:"[E] UP TO HANGAR 01", col:"#22d3ee" },
       ];
       for (let i=0; i<6; i++) {
         const caught = game.completed.has(i);
-        hqTags.push({ x:-17.5, y:4.2, z:18-i*8.2, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
+        hqTags.push({ x:-23.5, y:4.2, z:22-i*8.2, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
       }
-      if (game.trophies.has("JOE BIDEN SAVED")) hqTags.push({ x:19, y:2.2, z:4, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
-      if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-17.5, y:3.1, z:18-1*8.2+1.85, name:"PALM BEACH PETE", sub:"\"Let me out, I'm just a chill dude from Florida!\"", col:"#fbbf24" });
+      if (game.trophies.has("JOE BIDEN SAVED")) hqTags.push({ x:20, y:2.2, z:32, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
+      if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-23.5, y:3.1, z:22-1*8.2+1.85, name:"PALM BEACH PETE", sub:"\"Let me out, I'm just a chill dude from Florida!\"", col:"#fbbf24" });
       for (const t of hqTags) {
         const s = M4.project(curVP, t.x, t.y, t.z, window.innerWidth, window.innerHeight); if (!s) continue;
         const tag = document.createElement("div"); tag.className="g-tag";
@@ -2027,6 +2101,8 @@
       if(game.mode==="inv")closeInventory();
       else if(game.mode==="hq_hub"&&game.nearInteract){
         if(game.nearInteract.kind==="plane") startSkyTransit("deploy", game.selectedSector);
+        else if(game.nearInteract.kind==="elev_up"){game.player.x=-10;game.player.y=12;game.player.z=-50;showToast("▲ HANGAR 01 — AIRBASE & TOWER",1.8);}
+        else if(game.nearInteract.kind==="elev_dn"){game.player.x=-7.5;game.player.y=0;game.player.z=14;showToast("▼ SUB-LEVEL 4B — UNDERGROUND AGENCY",1.8);}
         else openArmory();
       } else if(game.mode==="playing"&&game.nearInteract){
         if(game.nearInteract.kind==="heli"){
