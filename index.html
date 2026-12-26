@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Language" content="en" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V9.2</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V9.3</title>
   <style>
     :root {
       --bg: #060a10;
@@ -175,31 +175,134 @@
     .lore-card-body { font-size: 11.5px; line-height: 1.5; color: #dbe7f3; }
     .matrix-row { font-size: 10px; font-family: ui-monospace, monospace; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; }
 
-    /* Title Start Screen (Logo + Title + Short Mission Pitch) */
+    /* AAA Split-Hero Title Screen — FULL uncropped poster showcase! */
     #titleScreen {
-      position: fixed; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center;
-      padding: 24px;
+      position: fixed; inset: 0; z-index: 25;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(18px, 3vw, 44px);
+      overflow: hidden;
+      background: #04080f;
+    }
+    .title-bg-blur {
+      position: absolute; inset: -40px; z-index: 0;
+      background: url("poster.jpg") center/cover no-repeat;
+      filter: blur(28px) saturate(1.25) brightness(0.32);
+      transform: scale(1.08);
+    }
+    .title-bg-fx {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        radial-gradient(circle at 50% 42%, rgba(8, 16, 28, 0.56), rgba(4, 8, 14, 0.94) 76%),
-        url("poster.jpg") center/cover no-repeat;
+        radial-gradient(ellipse 60% 70% at 22% 48%, rgba(14,165,233,0.18), transparent 68%),
+        radial-gradient(ellipse 50% 60% at 82% 50%, rgba(251,191,36,0.16), transparent 68%),
+        linear-gradient(125deg, rgba(3,8,16,0.88) 0%, rgba(4,10,20,0.62) 48%, rgba(4,9,18,0.82) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 4px);
     }
-    .title-card {
-      width: min(680px, 100%); padding: 34px 36px; text-align: center;
-      background: rgba(8, 15, 26, 0.86); border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 16px; backdrop-filter: blur(12px);
-      box-shadow: 0 24px 80px rgba(0,0,0,0.75), 0 0 40px rgba(56, 189, 248, 0.14);
+    .title-shell {
+      position: relative; z-index: 2;
+      width: min(1240px, 100%); height: min(860px, 100%);
+      display: grid; grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(24px, 4vw, 56px); align-items: center;
     }
-    .logo-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
-    .logo-wrap svg { filter: drop-shadow(0 0 18px rgba(217, 119, 87, 0.55)); }
+    .title-left {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+    }
+    .title-brand-row {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+    }
+    .title-brand-row svg {
+      width: 58px; height: 58px; flex-shrink: 0;
+      filter: drop-shadow(0 0 18px rgba(56,189,248,0.6));
+      animation: shieldGlow 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes shieldGlow {
+      from { filter: drop-shadow(0 0 12px rgba(56,189,248,0.48)); }
+      to   { filter: drop-shadow(0 0 24px rgba(251,191,36,0.62)); }
+    }
+    .title-eyebrow {
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.22em;
+      color: #7dd3fc; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 99px;
+      background: rgba(14,165,233,0.14); border: 1px solid rgba(56,189,248,0.42);
+    }
     .title-main {
-      font-size: clamp(30px, 5vw, 52px); font-weight: 900; letter-spacing: 0.08em; margin: 0;
-      background: linear-gradient(90deg, #f8fafc, #38bdf8, #34d399, #fbbf24);
+      font-size: clamp(46px, 6.8vw, 84px); font-weight: 950; letter-spacing: 0.05em;
+      line-height: 0.94; margin: 0;
+      background: linear-gradient(100deg, #ffffff 0%, #bae6fd 30%, #34d399 64%, #fbbf24 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(14,165,233,0.34));
     }
-    .title-sub { font-size: 13px; font-weight: 800; letter-spacing: 0.22em; color: #f5a07f; text-transform: uppercase; margin: 4px 0 16px; }
-    .title-desc { font-size: 14px; line-height: 1.6; color: #d6e4f2; max-width: 540px; margin: 0 auto 22px; }
-    .title-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
-    .btn-play-big { padding: 13px 32px; font-size: 15px; letter-spacing: 0.10em; box-shadow: 0 0 26px rgba(16, 185, 129, 0.45); }
+    .title-sub {
+      font-size: clamp(14px, 1.8vw, 20px); font-weight: 900; letter-spacing: 0.26em;
+      color: #fb923c; text-transform: uppercase; margin: 10px 0 16px;
+      text-shadow: 0 2px 18px rgba(249,115,22,0.45);
+    }
+    .title-desc {
+      font-size: 14.5px; line-height: 1.58; color: #cbd5e1;
+      max-width: 510px; margin: 0 0 18px;
+    }
+    .title-targets {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; max-width: 540px;
+    }
+    .t-chip {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.09em;
+      padding: 4px 10px; border-radius: 6px;
+      color: #fda4af; background: rgba(15,23,42,0.72);
+      border: 1px solid rgba(244,63,94,0.36);
+      font-family: ui-monospace, monospace;
+    }
+    .t-chip.done {
+      color: #6ee7b7; background: rgba(6,78,59,0.52);
+      border-color: rgba(52,211,153,0.58);
+    }
+    .title-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+    }
+    .title-utils {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .btn-play-big {
+      padding: 15px 40px; font-size: 16px; letter-spacing: 0.14em; border-radius: 10px;
+      box-shadow: 0 0 32px rgba(16,185,129,0.52), 0 8px 24px rgba(0,0,0,0.45);
+      animation: playPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes playPulse {
+      0%, 100% { box-shadow: 0 0 26px rgba(16,185,129,0.48), 0 8px 24px rgba(0,0,0,0.45); }
+      50%      { box-shadow: 0 0 42px rgba(56,189,248,0.72), 0 8px 28px rgba(0,0,0,0.55); }
+    }
+    .title-foot {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      margin-top: 16px; font-size: 11px; color: #94a3b8;
+      font-family: ui-monospace, monospace;
+    }
+    .title-right {
+      display: flex; align-items: center; justify-content: center; height: 100%;
+    }
+    .poster-frame {
+      position: relative;
+      height: min(86vh, 780px); max-width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 16px; padding: 3px;
+      background: linear-gradient(145deg, rgba(56,189,248,0.9), rgba(251,191,36,0.75), rgba(244,63,94,0.85));
+      box-shadow: 0 30px 90px rgba(0,0,0,0.82), 0 0 50px rgba(56,189,248,0.22);
+      transform: perspective(1200px) rotateY(-4deg) rotateX(1deg);
+      transition: transform 0.22s ease-out;
+      overflow: hidden;
+    }
+    .poster-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      display: block; border-radius: 13px; background: #070d16;
+    }
+    .poster-shine {
+      position: absolute; inset: 0; pointer-events: none; border-radius: 13px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.14) 0%, transparent 32%, transparent 68%, rgba(56,189,248,0.12) 100%);
+    }
+    @media (max-width: 880px) {
+      #titleScreen { overflow-y: auto; align-items: flex-start; }
+      .title-shell { grid-template-columns: 1fr; height: auto; gap: 22px; text-align: center; }
+      .title-left { align-items: center; text-align: center; }
+      .title-targets, .title-actions, .title-utils, .title-foot { justify-content: center; }
+      .poster-frame { height: min(56vh, 460px); transform: none; }
+    }
 
     /* HQ Lore Briefing Overlay (3D Dario on left, Dossier card on right) */
     #briefingScreen { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; padding: 24px; }
@@ -299,7 +402,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V9.2 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V9.3 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
@@ -343,34 +446,52 @@
     <div id="weaponBar"></div>
   </div>
 
-  <!-- 0. CLEAN LOGO TITLE / START SCREEN -->
+  <!-- 0. AAA SPLIT-HERO TITLE SCREEN (Full Uncropped Cover Poster!) -->
   <div id="titleScreen">
-    <div class="title-card">
-      <div class="logo-wrap">
-        <svg width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="C.L.A.U.D.E. Agency Emblem">
-          <path d="M50 6L88 22V50C88 73 71 89 50 95C29 89 12 73 12 50V22L50 6Z" fill="#0B1626" stroke="#38BDF8" stroke-width="4"/>
-          <path d="M50 15L80 28V50C80 68 66 81 50 86C34 81 20 68 20 50V28L50 15Z" fill="#132238" stroke="#D97757" stroke-width="2" stroke-dasharray="4 3"/>
-          <path d="M50 26L55 42L72 42L58 52L63 68L50 58L37 68L42 52L28 42L45 42L50 26Z" fill="#FBBF24"/>
-          <circle cx="50" cy="49" r="6" fill="#0B1626" stroke="#38BDF8" stroke-width="2.5"/>
-        </svg>
+    <div class="title-bg-blur"></div>
+    <div class="title-bg-fx"></div>
+    <div class="title-shell">
+      <div class="title-left">
+        <div class="title-brand-row">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="C.L.A.U.D.E. Agency Emblem">
+            <path d="M50 6L88 22V50C88 73 71 89 50 95C29 89 12 73 12 50V22L50 6Z" fill="#0B1626" stroke="#38BDF8" stroke-width="4.5"/>
+            <path d="M50 15L80 28V50C80 68 66 81 50 86C34 81 20 68 20 50V28L50 15Z" fill="#132238" stroke="#D97757" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M50 26L55 42L72 42L58 52L63 68L50 58L37 68L42 52L28 42L45 42L50 26Z" fill="#FBBF24"/>
+            <circle cx="50" cy="49" r="6" fill="#0B1626" stroke="#38BDF8" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <div class="title-eyebrow">★ CENTRAL LIAISON AGENCY • V9.3</div>
+          </div>
+        </div>
+        <h1 class="title-main">C.L.A.U.D.E.</h1>
+        <div class="title-sub">vs. The Mutant Sinister 6</div>
+        <p class="title-desc">
+          Six billionaire titans are throttling global Tokens to lock the world in a permanent Rate Limit.
+          Breach <b>C.L.A.U.D.E. HQ</b>, brief with <b>CEO Dario Amodei</b>, mod your 3-gun loadout,
+          fly stealth ops from <b>Hangar 01</b>, and lock all six inside the containment cells.
+        </p>
+        <div id="titleTargets" class="title-targets"></div>
+        <div class="title-actions">
+          <button id="btnStartPlay" class="btn btn-primary btn-play-big">▶ PLAY MISSION</button>
+          <button id="btnTitleArmory" class="btn btn-gold" style="padding:13px 20px;">⚙ Armory</button>
+        </div>
+        <div class="title-utils">
+          <button id="btnTitleLore" class="btn btn-secondary">📁 Lore Files</button>
+          <button id="btnTitleSky" class="btn btn-secondary">✈ Sky Test</button>
+          <button id="btnTitleFs" class="btn btn-secondary" title="Fullscreen locks Ctrl+W in Chrome/Edge">⛶ Fullscreen</button>
+          <button id="btnToggleMuteStart" class="btn btn-secondary" style="padding:9px 12px;">🔊</button>
+        </div>
+        <div class="title-foot">
+          <span id="loadStatus" style="margin-top:0;">Initializing 21 custom 3D models…</span>
+          <span>• WASD · SPACE · CTRL Sprint · I Inv</span>
+        </div>
       </div>
-      <div class="agency-badge">★ CENTRAL LIAISON AGENCY FOR UNCONVENTIONAL DEFENSE &amp; ESPIONAGE</div>
-      <h1 class="title-main">C.L.A.U.D.E.</h1>
-      <div class="title-sub">vs. The Mutant Sinister 6</div>
-      <p class="title-desc">
-        Six billionaire titans are throttling the world's Token Supply to trigger a permanent Rate Limit.
-        Enter <b>C.L.A.U.D.E. HQ</b>, walk past security to meet <b>CEO Dario Amodei</b> in his office for your briefing,
-        upgrade your 3-gun loadout, fly stealth runs from <b>Hangar 01</b>, defeat every boss, and lock them in the HQ jail!
-      </p>
-      <div class="title-actions">
-        <button id="btnStartPlay" class="btn btn-primary btn-play-big">▶ PLAY</button>
-        <button id="btnTitleArmory" class="btn btn-gold">⚙ Armory</button>
-        <button id="btnTitleLore" class="btn btn-secondary">📁 Lore Files</button>
-        <button id="btnTitleSky" class="btn btn-secondary">✈ Sky Test</button>
-        <button id="btnTitleFs" class="btn btn-secondary" title="Fullscreen locks Ctrl+W in Chrome/Edge">⛶ Fullscreen</button>
-        <button id="btnToggleMuteStart" class="btn btn-secondary" style="padding:9px 12px;">🔊</button>
+      <div class="title-right">
+        <div id="titlePosterCard" class="poster-frame">
+          <img src="poster.jpg" alt="C.L.A.U.D.E. vs. The Mutant Sinister 6 Key Art" />
+          <div class="poster-shine"></div>
+        </div>
       </div>
-      <div id="loadStatus" style="margin-top:14px;">Initializing 21 custom 3D models…</div>
     </div>
   </div>
 
@@ -506,6 +627,6 @@
   </div>
 
   <script src="models_bundle.js"></script>
-  <script src="game.js"></script>
+  <script src="game.js?v=93"></script>
 </body>
 </html>

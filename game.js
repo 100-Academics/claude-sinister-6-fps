@@ -768,6 +768,17 @@
     const sbl = document.getElementById("speechBubbleLayer"); if (sbl) sbl.innerHTML = "";
     document.getElementById("commsBox").style.opacity = "0";
     document.getElementById("zoneBanner").style.opacity = "0";
+    const strip = document.getElementById("titleTargets");
+    if (strip) {
+      strip.innerHTML = "";
+      for (const lv of LEVELS) {
+        const done = game.completed.has(lv.id);
+        const ch = document.createElement("span");
+        ch.className = "t-chip" + (done ? " done" : "");
+        ch.textContent = (done ? "✓ " : "● ") + lv.bossName;
+        strip.appendChild(ch);
+      }
+    }
   }
 
   function startBriefing() {
@@ -2081,7 +2092,9 @@
     }
 
     // Determine exact floor height (outside z>60, underground y=0, stairs y=0->12, topside airbase y=12!)
+    // FIX V9.3: NEVER snap players from Jail Wing (x < -8.2) or Dario's Office (x > 8.2) onto the stairs!
     let floorY = 0;
+    const onStairs = (p.z < -22 && p.z > -50.5 && Math.abs(p.x) <= 8.2);
     if (p.z <= -50 && p.y >= 7.0) {
       floorY = 12;
       p.x = clamp(p.x, -86, 86);
@@ -2093,13 +2106,10 @@
           else p.z = oz + Math.sign(dz||1)*hz;
         }
       }
-    } else if (p.z < -22 && p.z > -50.5) {
-      if (Math.abs(p.x) <= 8.2) {
-        floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
-      } else {
-        p.x = (p.x >= 0 ? 8.1 : -8.1);
-        floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
-      }
+    } else if (onStairs) {
+      // Smoothly climb/descend inside the 16m-wide concrete stairwell (clamped clear of side walls ±8.2)
+      floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
+      p.x = clamp(p.x, -7.4, 7.4);
     } else {
       floorY = 0;
       p.x = clamp(p.x, -44.2, 55.5);
@@ -2108,8 +2118,10 @@
       if (Math.abs(p.z - 60) < 1.1 && (Math.abs(p.x) > 7 || game.hqGate.openFrac < 0.7)) {
         p.z = (p.z > 60 ? 61.1 : 58.9);
       }
-      // Solid furniture collision — tightened around Dario's desk so you can walk RIGHT behind it!
+      // Solid furniture & stairwell outer wall collision (NO teleporting into stairs!)
       const hqSolids = [
+        [-8.6, -36, 1.3, 14.2],     // Stairwell West solid outer concrete wall
+        [ 8.6, -36, 1.3, 14.2],     // Stairwell East solid outer concrete wall
         [0, 4, 4.8, 4.8],           // Central Ops War Table
         [0, 40, 5.2, 1.4],          // Lobby reception counter
         [-28, 6, 1.8, 3.2],         // Jail guard desk
@@ -3766,6 +3778,19 @@
     if(game.slideIdx<BRIEFING_SLIDES.length-1){game.slideIdx++;game.typeChars=0;updateBriefingUI();} else openArmory(0);
   });
   document.getElementById("btnStartPlay").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
+  // Subtle interactive 3D tilt on the uncropped collector's poster on the Title Screen!
+  const posterWrap = document.getElementById("titlePosterCard");
+  if (posterWrap) {
+    document.getElementById("titleScreen").addEventListener("mousemove", e => {
+      if (game.mode !== "title") return;
+      const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      posterWrap.style.transform = `perspective(1200px) rotateY(${(-nx * 5.5).toFixed(2)}deg) rotateX(${(ny * 4.0).toFixed(2)}deg)`;
+    });
+    document.getElementById("titleScreen").addEventListener("mouseleave", () => {
+      posterWrap.style.transform = "perspective(1200px) rotateY(-4deg) rotateX(1deg)";
+    });
+  }
   document.getElementById("btnTitleArmory").addEventListener("click", ()=>{SFX.init();openArmory(0);});
   document.getElementById("btnTitleLore").addEventListener("click", ()=>{SFX.init();game.metDario=true;startBriefing();});
   document.getElementById("btnTitleSky").addEventListener("click", ()=>{SFX.init();startSkyTransit("armory");lockPointer();});
