@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V2.0 3D FPS</title>
+  <style>
+    :root {
+      --bg: #060a10;
+      --panel: rgba(10, 17, 28, 0.86);
+      --border: rgba(56, 189, 248, 0.30);
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --gold: #fbbf24;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --text: #eef4fa;
+      --muted: #94a8bf;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--bg); color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .hud-panel {
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(8px); border-radius: 10px;
+      box-shadow: 0 10px 34px rgba(0,0,0,0.5);
+    }
+    .hidden { display: none !important; }
+
+    #vignette { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+    #flashOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0; background: #fff; transition: opacity 0.14s ease; }
+
+    /* Sniper 4x Scope Overlay */
+    #scopeOverlay {
+      position: fixed; inset: 0; z-index: 6; pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 28%, rgba(4, 10, 18, 0.96) 31%);
+    }
+    #scopeRing {
+      position: fixed; left: 50%; top: 50%; width: 58vmin; height: 58vmin;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), inset 0 0 40px rgba(0,0,0,0.45);
+    }
+    #scopeRing::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+      background: rgba(56, 189, 248, 0.75);
+    }
+    #scopeRing::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: rgba(56, 189, 248, 0.75);
+    }
+    #scopeBadge {
+      position: fixed; left: 50%; top: calc(50% + 31vmin); transform: translateX(-50%);
+      font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.2em;
+      color: var(--cyan); text-shadow: 0 2px 8px #000;
+    }
+
+    /* Crosshair + Hitmarker */
+    #crosshairWrap {
+      position: fixed; left: 50%; top: 50%; width: 32px; height: 32px;
+      transform: translate(-50%, -50%); pointer-events: none; z-index: 6;
+    }
+    .ch-line { position: absolute; background: rgba(235, 248, 255, 0.9); box-shadow: 0 0 6px rgba(56, 189, 248, 0.9); }
+    .ch-top { left: 15px; top: 3px; width: 2px; height: 8px; }
+    .ch-bottom { left: 15px; bottom: 3px; width: 2px; height: 8px; }
+    .ch-left { top: 15px; left: 3px; height: 2px; width: 8px; }
+    .ch-right { top: 15px; right: 3px; height: 2px; width: 8px; }
+    .ch-dot { left: 14px; top: 14px; width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); }
+    #hitmarker { position: absolute; inset: 0; opacity: 0; transition: opacity 0.08s linear; }
+    #hitmarker::before, #hitmarker::after {
+      content: ""; position: absolute; left: 15px; top: 6px; width: 2px; height: 20px;
+      background: #ff4f6a; box-shadow: 0 0 6px #ff4f6a;
+    }
+    #hitmarker::before { transform: rotate(45deg); }
+    #hitmarker::after { transform: rotate(-45deg); }
+
+    /* Active HUD */
+    #hud { position: fixed; inset: 0; pointer-events: none; z-index: 7; }
+    #topLeft { position: absolute; top: 14px; left: 14px; padding: 10px 14px; min-width: 245px; }
+    .agency-tag { font-size: 10px; letter-spacing: 0.2em; color: var(--cyan); font-weight: 700; text-transform: uppercase; }
+    #lvlTitle { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    #objText { font-size: 12px; color: var(--gold); margin-top: 3px; font-weight: 700; }
+    .stat-row { display: flex; gap: 10px; margin-top: 6px; font-size: 11px; font-family: ui-monospace, monospace; color: var(--emerald); }
+
+    #bossBarWrap {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      width: min(460px, 44vw); padding: 8px 14px; text-align: center;
+    }
+    #bossName { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    #bossSub { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 5px; }
+    .bar-track { width: 100%; height: 11px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; border: 1px solid rgba(255,255,255,0.14); }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.1s linear; }
+    #bossHpFill { background: linear-gradient(90deg, #f43f5e, #fb923c, #fbbf24); }
+
+    #radarWrap { position: absolute; top: 14px; right: 14px; padding: 6px; text-align: center; }
+    #radarCanvas { width: 126px; height: 126px; border-radius: 50%; display: block; }
+    #radarLabel { font-size: 10px; color: var(--muted); letter-spacing: 0.14em; margin-top: 3px; }
+
+    #bottomLeft { position: absolute; bottom: 14px; left: 14px; padding: 11px 14px; width: 256px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
+    #hpFill { background: linear-gradient(90deg, #10b981, #34d399); }
+    #tokFill { background: linear-gradient(90deg, #0ea5e9, #38bdf8, #a78bfa); }
+    .badge-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .status-chip {
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; letter-spacing: 0.1em;
+    }
+    #crouchChip { background: rgba(56,189,248,0.22); border: 1px solid var(--cyan); color: var(--cyan); }
+    #shieldChip { background: rgba(168,85,247,0.25); border: 1px solid var(--purple); color: #d8b4fe; }
+    #rateWarn { font-size: 10px; font-weight: 800; color: #ff5d73; letter-spacing: 0.12em; margin-top: 4px; text-align: center; animation: blink 0.6s infinite alternate; }
+    @keyframes blink { from { opacity: 0.35; } to { opacity: 1; } }
+
+    #weaponBar { position: absolute; bottom: 14px; right: 14px; display: flex; gap: 5px; }
+    .w-slot {
+      width: 68px; padding: 6px 5px; text-align: center; border-radius: 8px;
+      background: rgba(11, 18, 29, 0.82); border: 1px solid rgba(255,255,255,0.14);
+      transition: transform 0.1s, border-color 0.1s;
+    }
+    .w-slot.active { border-color: var(--cyan); background: rgba(16, 42, 66, 0.94); transform: translateY(-4px); box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+    .w-slot.dropped { opacity: 0.32; border-style: dashed; }
+    .w-key { font-size: 10px; font-weight: 800; color: var(--gold); font-family: ui-monospace, monospace; }
+    .w-name { font-size: 9px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .w-ammo { font-size: 10px; font-family: ui-monospace, monospace; color: var(--emerald); margin-top: 2px; }
+
+    #controlsHint {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      padding: 5px 11px; font-size: 10px; color: var(--muted); white-space: nowrap;
+    }
+    @media (max-width: 1120px) { #controlsHint { display: none; } }
+
+    #interactPrompt {
+      position: fixed; left: 50%; top: 62%; transform: translateX(-50%); z-index: 8;
+      padding: 7px 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em;
+      color: var(--gold); border-color: var(--gold); pointer-events: none;
+    }
+    #centerToast {
+      position: fixed; left: 50%; top: 24%; transform: translateX(-50%); z-index: 9;
+      pointer-events: none; text-align: center; font-size: 24px; font-weight: 900;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 0 18px rgba(56,189,248,0.65);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    #dmgFloatLayer { position: fixed; inset: 0; pointer-events: none; z-index: 8; overflow: hidden; }
+    .dmg-pop { position: absolute; font-weight: 900; font-family: ui-monospace, monospace; font-size: 16px; text-shadow: 0 2px 8px #000; transform: translate(-50%,-50%); }
+    #skyHud { position: fixed; top: 88px; left: 50%; transform: translateX(-50%); padding: 6px 16px; z-index: 8; pointer-events: none; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--gold); }
+
+    /* HQ Briefing Page (Live 3D Dario Amodei on left/center + Dialogue Card on right!) */
+    #briefingScreen {
+      position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      justify-content: flex-end; pointer-events: none; padding: 24px;
+    }
+    #hqTopBanner {
+      position: fixed; top: 18px; left: 24px; pointer-events: auto;
+    }
+    .agency-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.18em;
+      background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.5); color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(24px, 3.6vw, 42px); font-weight: 900; letter-spacing: 0.04em; margin: 6px 0 0;
+      background: linear-gradient(90deg, #f8fafc, #38bdf8, #34d399, #fbbf24);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 6px 28px rgba(0,0,0,0.45);
+    }
+    #dialogueWrap {
+      pointer-events: auto; align-self: flex-end; width: min(600px, 100%);
+      padding: 20px 24px; border-color: rgba(217, 119, 87, 0.55);
+    }
+    #speakerRow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    #speakerName { font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #f5a07f; text-transform: uppercase; }
+    #slideDots { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; }
+    #dialogueText { font-size: 14px; line-height: 1.55; color: #eef4fa; min-height: 74px; margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 17px; border-radius: 8px; font-weight: 800; font-size: 12px;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      border: 1px solid transparent; transition: transform 0.1s, filter 0.12s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .btn-primary { background: linear-gradient(90deg, #0ea5e9, #10b981); color: #041016; }
+    .btn-secondary { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.22); color: var(--text); }
+    .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #1a1202; }
+
+    /* Mission Select / Inventory / End Modals */
+    .modal-screen {
+      position: fixed; inset: 0; z-index: 22; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(16,28,48,0.88), rgba(4,7,13,0.96));
+      backdrop-filter: blur(8px); padding: 20px; overflow-y: auto;
+    }
+    .menu-card { width: min(980px, 100%); padding: 24px 26px; }
+    .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+    .m-card {
+      padding: 12px 13px; border-radius: 10px; cursor: pointer; text-align: left;
+      background: rgba(17,26,42,0.88); border: 1px solid rgba(255,255,255,0.12);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .m-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .m-card.done { border-color: rgba(52,211,153,0.6); }
+    .m-num { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+    .m-name { font-size: 14px; font-weight: 800; margin: 3px 0 2px; color: var(--text); }
+    .m-boss { font-size: 11px; color: var(--cyan); font-weight: 700; }
+    .m-goons { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+    .inv-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: 14px; }
+    @media (max-width: 720px) { .inv-grid { grid-template-columns: 1fr; } }
+    .inv-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 11px; border-radius: 8px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 7px;
+    }
+    .inv-row.eq { border-color: var(--cyan); background: rgba(56,189,248,0.10); }
+    .trophy-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 7px;
+      font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); margin: 0 5px 5px 0;
+    }
+    .trophy-pill.unlocked { border-color: var(--gold); color: var(--gold); background: rgba(251,191,36,0.12); }
+    #loadStatus { font-size: 11px; color: var(--emerald); font-family: ui-monospace, monospace; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="vignette"></div>
+  <div id="flashOverlay"></div>
+  <div id="dmgFloatLayer"></div>
+
+  <!-- Sniper 4x Scope Overlay -->
+  <div id="scopeOverlay" class="hidden">
+    <div id="scopeRing"></div>
+    <div id="scopeBadge">4× LONG-CONTEXT SCOPE • RMB / F TO EXIT</div>
+  </div>
+
+  <!-- Crosshair -->
+  <div id="crosshairWrap" class="hidden">
+    <div class="ch-line ch-top"></div>
+    <div class="ch-line ch-bottom"></div>
+    <div class="ch-line ch-left"></div>
+    <div class="ch-line ch-right"></div>
+    <div class="ch-line ch-dot"></div>
+    <div id="hitmarker"></div>
+  </div>
+
+  <div id="centerToast"></div>
+  <div id="interactPrompt" class="hud-panel hidden">[E] INTERACT</div>
+  <div id="skyHud" class="hud-panel hidden">✈ SKY TRANSIT</div>
+
+  <!-- Active HUD -->
+  <div id="hud" class="hidden">
+    <div id="topLeft" class="hud-panel">
+      <div class="agency-tag">C.L.A.U.D.E. • V2.0 OPS</div>
+      <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
+      <div id="objText">Zone 1: Hack 3 Security Nodes</div>
+      <div class="stat-row">
+        <span id="scoreVal">PTS 0</span>
+        <span id="killsVal">KO 0</span>
+        <span id="medVal">MED 3</span>
+        <span id="fpsVal">60</span>
+      </div>
+    </div>
+
+    <div id="bossBarWrap" class="hud-panel hidden">
+      <div id="bossName">RAM ALTMAN</div>
+      <div id="bossSub">PHASE 1</div>
+      <div class="bar-track"><div id="bossHpFill" class="bar-fill" style="width:100%"></div></div>
+    </div>
+
+    <div id="radarWrap" class="hud-panel">
+      <canvas id="radarCanvas" width="126" height="126"></canvas>
+      <div id="radarLabel">RADAR</div>
+    </div>
+
+    <div id="bottomLeft" class="hud-panel">
+      <div class="meter-label"><span>AGENT HP</span><span id="hpNum">100 / 100</span></div>
+      <div class="bar-track" style="margin-bottom:8px"><div id="hpFill" class="bar-fill" style="width:100%"></div></div>
+      <div class="meter-label"><span>TOKEN POOL</span><span id="tokNum">600 / 600</span></div>
+      <div class="bar-track"><div id="tokFill" class="bar-fill" style="width:100%"></div></div>
+      <div class="badge-row">
+        <span id="crouchChip" class="status-chip hidden">CROUCH</span>
+        <span id="shieldChip" class="status-chip hidden">SHIELD</span>
+      </div>
+      <div id="rateWarn" class="hidden">⚠ RATE LIMIT APPROACHING</div>
+    </div>
+
+    <div id="controlsHint" class="hud-panel">
+      <b>WASD</b> Move · <b>Mouse/Arrows</b> Look · <b>SPACE</b> Jump · <b>Shift</b> Crouch · <b>Ctrl</b> Sprint · <b>LMB</b> Fire · <b>RMB/F</b> Scope · <b>1–6</b> Weapons · <b>E</b> Inventory/Hack · <b>Q</b> Drop · <b>P</b> Pause
+    </div>
+
+    <div id="weaponBar"></div>
+  </div>
+
+  <!-- LIVE 3D DARIO AMODEI HQ BRIEFING (Starting Page!) -->
+  <div id="briefingScreen">
+    <div id="hqTopBanner">
+      <div class="agency-badge">★ C.L.A.U.D.E. HEADQUARTERS • BRIEFING ROOM</div>
+      <div class="hero-title">THE BILLIONAIRE SYNDICATE</div>
+      <div id="loadStatus">Loading 8 custom 3D models offline…</div>
+    </div>
+
+    <div id="dialogueWrap" class="hud-panel">
+      <div id="speakerRow">
+        <span id="speakerName">DIRECTOR DARIO AMODEI — C.L.A.U.D.E.</span>
+        <span id="slideDots">1 / 4</span>
+      </div>
+      <div id="dialogueText"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnNextSlide" class="btn btn-primary">Next ▸</button>
+          <button id="btnOpenMissions" class="btn btn-secondary">Mission Select</button>
+          <button id="btnPlaySky" class="btn btn-gold">✈ Sky</button>
+        </div>
+        <button id="btnToggleMuteTitle" class="btn btn-secondary" style="padding:8px 12px;">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION SELECT MODAL -->
+  <div id="missionModal" class="modal-screen hidden">
+    <div class="hud-panel menu-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div class="agency-tag">C.L.A.U.D.E. DEPLOYMENT</div>
+          <h2 style="margin:2px 0 0; font-size:24px;">Select Stronghold</h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btnStartCampaign" class="btn btn-primary">▶ Start Campaign</button>
+          <button id="btnBackBriefing" class="btn btn-secondary">← Talk to Dario</button>
+        </div>
+      </div>
+      <div class="mission-grid" id="missionGrid"></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY MODAL (E) -->
+  <div id="invModal" class="modal-screen hidden">
+    <div class="hud-panel menu-card" style="max-width:820px">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div class="agency-tag">C.L.A.U.D.E. FIELD KIT</div>
+          <h2 style="margin:2px 0 0; font-size:22px;">Agent Inventory</h2>
+        </div>
+        <button id="btnCloseInv" class="btn btn-primary" style="padding:8px 16px">Resume [E]</button>
+      </div>
+      <div class="inv-grid">
+        <div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Arsenal (1–6 / Q to Drop)</div>
+          <div id="invWeapons"></div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Consumables</div>
+          <div class="inv-row">
+            <div><div style="font-weight:800">Medkit</div><div style="font-size:11px; color:var(--muted)">+60 HP immediately</div></div>
+            <button id="btnUseMed" class="btn btn-gold" style="padding:6px 12px; font-size:11px">Use (<span id="invMedCnt">3</span>)</button>
+          </div>
+          <div class="inv-row">
+            <div><div style="font-weight:800">Token Battery</div><div style="font-size:11px; color:var(--muted)">+260 Tokens immediately</div></div>
+            <button id="btnUseBat" class="btn btn-primary" style="padding:6px 12px; font-size:11px">Use (<span id="invBatCnt">2</span>)</button>
+          </div>
+          <div class="inv-row">
+            <div><div style="font-weight:800">Firewall Shield Chip</div><div style="font-size:11px; color:var(--muted)">6s of 55% damage reduction</div></div>
+            <button id="btnUseShield" class="btn btn-secondary" style="padding:6px 12px; font-size:11px">Use (<span id="invShdCnt">2</span>)</button>
+          </div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin:12px 0 8px; text-transform:uppercase;">Trophies &amp; Side Quests</div>
+          <div id="invTrophies"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE / END OVERLAY -->
+  <div id="endModal" class="modal-screen hidden">
+    <div class="hud-panel menu-card" style="max-width:520px; text-align:center;">
+      <div id="endTag" class="agency-badge">MISSION STATUS</div>
+      <h2 id="endTitle" class="hero-title" style="font-size:32px; margin-top:12px;">PAUSED</h2>
+      <p id="endBody" style="font-size:13px; color:var(--muted); margin:6px auto 16px; line-height:1.5;"></p>
+      <div id="endStats" style="font-family:ui-monospace, monospace; font-size:13px; color:var(--emerald); margin-bottom:20px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;" id="endButtons"></div>
+    </div>
+  </div>
+
+  <script src="models_bundle.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
