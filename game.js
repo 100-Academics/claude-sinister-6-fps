@@ -386,7 +386,15 @@
     if (type==="datacenter") { g.fillStyle="#0e1722"; g.fillRect(0,0,256,256); g.strokeStyle="#10b981"; g.lineWidth=3; g.strokeRect(4,4,248,248); g.strokeStyle="rgba(56,189,248,0.28)"; g.lineWidth=2; for(let i=32;i<256;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(256,i);g.stroke();} }
     else if (type==="whitehouse") { g.fillStyle="#ece7de"; g.fillRect(0,0,256,256); g.fillStyle="#cfc7b9"; for(let y=0;y<256;y+=128) for(let x=0;x<256;x+=128) if(((x+y)/128)%2===0) g.fillRect(x,y,128,128); }
     else if (type==="cyber") { g.fillStyle="#0c182c"; g.fillRect(0,0,256,256); g.strokeStyle="#22d3ee"; g.lineWidth=4; g.strokeRect(2,2,252,252); g.strokeStyle="rgba(34,211,238,0.25)"; g.beginPath(); g.arc(128,128,84,0,Math.PI*2); g.stroke(); }
-    else if (type==="spacex") { g.fillStyle="#222934"; g.fillRect(0,0,256,256); g.strokeStyle="#4d596b"; g.lineWidth=4; g.strokeRect(2,2,252,252); g.strokeStyle="rgba(251,191,36,0.35)"; g.lineWidth=3; g.strokeRect(32,32,192,192); }
+    else if (type==="hangar") {
+      // Bright brushed concrete military hangar floor with crisp yellow safety box lanes!
+      g.fillStyle="#737c86"; g.fillRect(0,0,256,256);
+      g.fillStyle="rgba(255,255,255,0.06)"; for(let i=0;i<256;i+=32) g.fillRect(0,i,256,12);
+      g.strokeStyle="rgba(42,49,58,0.42)"; g.lineWidth=3; g.strokeRect(2,2,252,252);
+      g.beginPath(); g.moveTo(128,0); g.lineTo(128,256); g.moveTo(0,128); g.lineTo(256,128); g.stroke();
+      g.strokeStyle="rgba(245,198,28,0.88)"; g.lineWidth=7; g.strokeRect(28,28,200,200);
+    }
+    else if (type==="spacex") { g.fillStyle="#242b36"; g.fillRect(0,0,256,256); g.strokeStyle="#475569"; g.lineWidth=4; g.strokeRect(2,2,252,252); g.fillStyle="#1d242e"; for(let i=0;i<256;i+=64) g.fillRect(i,0,4,256); g.strokeStyle="rgba(251,191,36,0.45)"; g.lineWidth=3; g.strokeRect(20,20,216,216); g.strokeStyle="rgba(226,232,240,0.18)"; g.lineWidth=2; g.beginPath(); g.moveTo(64,64); g.lineTo(192,192); g.moveTo(192,64); g.lineTo(64,192); g.stroke(); }
     else if (type==="warehouse") { g.fillStyle="#464b55"; g.fillRect(0,0,256,256); g.strokeStyle="#2c3138"; g.lineWidth=4; g.strokeRect(0,0,256,256); g.fillStyle="#f59e0b"; for(let i=0;i<256;i+=48) g.fillRect(i,4,24,10); }
     else { g.fillStyle="#1c222e"; g.fillRect(0,0,256,256); g.strokeStyle="#76e63c"; g.lineWidth=2; g.strokeRect(6,6,244,244); g.strokeStyle="rgba(244,63,94,0.24)"; g.beginPath(); g.moveTo(0,128);g.lineTo(256,128);g.moveTo(128,0);g.lineTo(128,256);g.stroke(); }
     const tx=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tx); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
@@ -394,7 +402,7 @@
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); return tx;
   }
-  const FLOOR_TEX = {}; for (const k of ["datacenter","whitehouse","cyber","spacex","warehouse","taiwan"]) FLOOR_TEX[k] = makeFloorTex(k);
+  const FLOOR_TEX = {}; for (const k of ["datacenter","whitehouse","cyber","spacex","warehouse","taiwan","hangar"]) FLOOR_TEX[k] = makeFloorTex(k);
 
   function makeSignTex(kind) {
     const c = document.createElement("canvas"); c.width = 512; c.height = 256; const g = c.getContext("2d");
@@ -678,7 +686,7 @@
   function getWeaponStats(wId, targetLv = LEVELS[game.levelIdx]) { return calcSoftDamage(wId, targetLv, "BOSS"); }
 
   // Auto-Save Campaign Progress to localStorage so you never lose defeated bosses!
-  const SAVE_KEY = "claude_sinister6_save_v7";
+  const SAVE_KEY = "claude_sinister6_save_v95";
   function saveProgress() {
     try {
       const data = {
@@ -1195,27 +1203,54 @@
       for (const az of [z2Mid, z3Mid, -86]) {
         game.props.push({ x:0, y:12.8, z:az, w:14, h:0.5, d:0.5, col:"#22d3ee", em:"#22d3ee", solid:false, kind:"torus", spin:true });
       }
-      // Giant decorative UFO abduction beam in Zone 3 atrium
-      game.props.push({ x:0, y:18, z:z3Mid, w:12, h:1.4, d:12, col:"#94a3b8", met:0.9, solid:false, kind:"cyl" });
-      game.props.push({ x:0, y:9, z:z3Mid, w:5.0, h:16, d:5.0, col:"#39ff14", em:"#39ff14", emStr:0.22, solid:false, kind:"cyl" });
-      for (let i=0;i<5;i++) game.ambientFlyers.push({ kind:"ufo", ang:i*1.25, r:34, y:21+i*3, spd:0.42+i*0.08 });
+      // Distinct holographic alien stasis monument (NO fake saucer disc so players never confuse it with UFO enemies!)
+      game.props.push({ x:0, y:0.4, z:z3Mid, w:10, h:0.8, d:10, col:"#1e293b", met:0.85, solid:true, kind:"cyl" });
+      game.props.push({ x:0, y:6.8, z:z3Mid, w:4.4, h:12, d:4.4, col:"#22d3ee", em:"#22d3ee", emStr:0.45, alpha:0.18, solid:false, kind:"cyl" });
+      game.props.push({ x:0, y:4.2, z:z3Mid, w:4.6, h:0.5, d:4.6, col:"#22d3ee", em:"#22d3ee", emStr:1.1, solid:false, kind:"torus", spin:true });
+      game.props.push({ x:0, y:8.4, z:z3Mid, w:3.4, h:0.5, d:3.4, col:"#39ff14", em:"#39ff14", emStr:1.0, solid:false, kind:"torus", spin:true });
+      game.props.push({ x:0, y:12.6, z:z3Mid, w:2.2, h:0.5, d:2.2, col:"#a855f7", em:"#a855f7", emStr:1.1, solid:false, kind:"torus", spin:true });
+      for (let i=0;i<5;i++) game.ambientFlyers.push({ kind:"ufo", ang:i*1.25, r:38, y:24+i*3, spd:0.42+i*0.08 });
     } else if (lv.floorType === "spacex") {
-      // Support pylons + yellow cyber-crates + Cyber-Giga garage wedges!
-      for (const sx of [-30,30]) for (const sz of [98,74,40,16,-16,-40,-76,-102]) game.props.push({ x:sx, y:7, z:sz, w:3.8, h:14, d:3.8, col:"#334155", met:0.75, solid:true });
-      for (const [cx,cz] of [[-14,92],[14,82],[-16,38],[16,24],[-16,-18],[16,-36],[-16,-84],[16,-84]]) {
-        game.props.push({ x:cx, y:1.5, z:cz, w:3.0, h:3.0, d:3.0, col:"#d9a633", met:0.85, solid:true });
+      // Heavy industrial hangar structural columns with diagonal base plates & amber safety bands
+      for (const sx of [-32,32]) for (const sz of [98,74,40,16,-16,-40,-76,-102]) {
+        game.props.push({ x:sx, y:7, z:sz, w:3.4, h:14, d:3.4, col:"#283241", met:0.78, solid:true });
+        game.props.push({ x:sx, y:0.8, z:sz, w:4.2, h:1.6, d:4.2, col:"#eab308", rough:0.6, solid:false });
+        game.props.push({ x:sx, y:4.2, z:sz, w:3.7, h:0.35, d:3.7, col:"#38bdf8", em:"#38bdf8", emStr:0.6, solid:false });
       }
-      // Parked Cyber-Tesla display wedges in Zone 2 Giga-Garage
-      for (const wx of [-20, 20]) {
-        game.props.push({ x:wx, y:1.0, z:z2Mid, w:3.6, h:1.5, d:7.6, col:"#cbd5e1", met:0.94, solid:true });
-        game.props.push({ x:wx, y:2.0, z:z2Mid, w:3.0, h:0.8, d:3.6, col:"#0f172a", met:0.9, solid:false });
+      // Realistic SpaceX Flight-Hardware Cargo Containers (NO flat yellow cubes!)
+      for (const [cx,cz] of [[-16,92],[16,82],[-17,38],[17,24],[-17,-18],[17,-36],[-17,-84],[17,-84]]) {
+        game.props.push({ x:cx, y:1.6, z:cz, w:3.4, h:3.2, d:6.6, col:"#e2e8f0", met:0.55, solid:true }); // White flight crate shell
+        game.props.push({ x:cx, y:3.26, z:cz, w:3.6, h:0.24, d:6.8, col:"#1e293b", met:0.85, solid:false }); // Top steel rail
+        game.props.push({ x:cx, y:0.25, z:cz, w:3.6, h:0.5, d:6.8, col:"#1e293b", met:0.85, solid:false }); // Base skid
+        game.props.push({ x:cx, y:1.55, z:cz, w:3.52, h:0.42, d:6.72, col:"#f59e0b", rough:0.55, solid:false }); // Hazard stripe band
+        game.props.push({ x:cx, y:2.45, z:cz+3.34, w:2.2, h:0.18, d:0.1, col:"#38bdf8", em:"#38bdf8", emStr:0.9, solid:false }); // LED panel
       }
-      // Giant chrome Starships parked OUTSIDE the hangar + Earth rising!
-      for (const [rx,rz,rs] of [[-62,-30,1.45],[62,-35,1.55],[0,-152,2.0],[-44,-142,1.5],[44,-140,1.4]]) {
-        game.props.push({ x:rx, y:16*rs, z:rz, w:6.2*rs, h:32*rs, d:6.2*rs, col:"#dce4ee", met:0.94, solid:false, kind:"cyl" });
-        game.props.push({ x:rx, y:33*rs, z:rz, w:5.8*rs, h:5.8*rs, d:5.8*rs, col:"#cbd5e1", met:0.94, solid:false, kind:"sphere" });
+      // Detailed Stainless Cybertruck Display Vehicles in Zone 2 Giga-Garage!
+      for (const wx of [-21, 21]) {
+        game.props.push({ x:wx, y:0.95, z:z2Mid, w:3.4, h:1.15, d:7.6, col:"#cbd5e1", met:0.94, solid:true }); // Lower stainless body
+        game.props.push({ x:wx, y:1.78, z:z2Mid-0.2, w:3.0, h:0.75, d:4.0, col:"#0f172a", met:0.95, solid:false }); // Tinted canopy
+        game.props.push({ x:wx, y:1.25, z:z2Mid+3.84, w:3.2, h:0.18, d:0.12, col:"#ffffff", em:"#38bdf8", emStr:1.4, solid:false }); // LED lightbar!
+        game.props.push({ x:wx, y:1.25, z:z2Mid-3.84, w:3.2, h:0.18, d:0.12, col:"#ff2a4a", em:"#ff2a4a", emStr:1.4, solid:false }); // Red taillight bar!
+        for (const [tx,tz] of [[-1.65,2.4],[1.65,2.4],[-1.65,-2.4],[1.65,-2.4]]) {
+          game.props.push({ x:wx+tx, y:0.52, z:z2Mid+tz, w:0.55, h:1.05, d:1.05, col:"#111827", rough:0.9, solid:false, kind:"cyl" });
+        }
       }
-      game.props.push({ x:-36, y:42, z:-165, w:42, h:42, d:42, col:"#2563eb", em:"#38bdf8", emStr:0.55, solid:false, kind:"sphere" });
+      // Detailed Multi-Stage Stainless Starships (heat-shield tiles, black grid fins, engine skirt & launch gantry!)
+      for (const [rx,rz,rs] of [[-64,-30,1.45],[64,-35,1.55],[0,-156,2.0],[-46,-144,1.5],[46,-142,1.4]]) {
+        game.props.push({ x:rx, y:16*rs, z:rz, w:6.2*rs, h:32*rs, d:6.2*rs, col:"#dde5ee", met:0.94, solid:false, kind:"cyl" });
+        game.props.push({ x:rx, y:16*rs, z:rz+3.0*rs, w:4.0*rs, h:28*rs, d:0.6*rs, col:"#161c24", rough:0.7, solid:false }); // Heat-shield belly!
+        game.props.push({ x:rx, y:2.2*rs, z:rz, w:7.0*rs, h:4.4*rs, d:7.0*rs, col:"#1e2630", met:0.85, solid:false, kind:"cyl" }); // Engine skirt
+        game.props.push({ x:rx, y:33*rs, z:rz, w:6.0*rs, h:6.2*rs, d:6.0*rs, col:"#cbd5e1", met:0.94, solid:false, kind:"sphere" }); // Nosecone
+        for (const fx of [-3.4*rs, 3.4*rs]) game.props.push({ x:rx+fx, y:24*rs, z:rz, w:1.8*rs, h:1.4*rs, d:2.2*rs, col:"#111827", met:0.8, solid:false }); // Grid fins!
+      }
+      // Red/Steel Launch Umbilical Gantry Tower beside hero Starship
+      for (let gt=0; gt<8; gt++) {
+        game.props.push({ x:16, y:gt*7.5+3.8, z:-156, w:5.5, h:7.2, d:5.5, col:gt%2===0?"#b91c1c":"#475569", met:0.65, solid:false });
+      }
+      // Realistic Earth rising with glowing cyan atmospheric halo & cloud layer!
+      game.props.push({ x:-36, y:44, z:-172, w:42, h:42, d:42, col:"#1d4ed8", em:"#2563eb", emStr:0.42, solid:false, kind:"sphere" });
+      game.props.push({ x:-36, y:44, z:-172, w:46, h:46, d:46, col:"#38bdf8", em:"#38bdf8", emStr:0.6, alpha:0.20, solid:false, kind:"sphere" });
+      game.props.push({ x:-32, y:48, z:-168, w:34, h:14, d:34, col:"#f1f5f9", alpha:0.35, solid:false, kind:"sphere" });
       for (let i=0;i<6;i++) game.ambientFlyers.push({ kind:"tesla", ang:i*1.04, r:36, y:12+i*2.5, spd:0.58+i*0.07 });
     } else if (lv.floorType === "warehouse") {
       // Zone 1: Parked Prime Trucks near Loading Dock
@@ -2097,14 +2132,19 @@
     const onStairs = (p.z < -22 && p.z > -50.5 && Math.abs(p.x) <= 8.2);
     if (p.z <= -50 && p.y >= 7.0) {
       floorY = 12;
-      p.x = clamp(p.x, -86, 86);
-      p.z = clamp(p.z, -188, -49.5);
-      for (const [ox,oz,hx,hz] of [[60,-104,5.0,5.0],[-60,-158,7.0,7.0],[-60,-104,5.2,5.2],[26,-74,2.4,5.2]]) {
+      p.x = clamp(p.x, -105, 105);
+      p.z = clamp(p.z, -252, -49.5);
+      for (const [ox,oz,hx,hz] of [[82,-138,5.2,5.2],[-82,-148,7.2,7.2],[-82,-214,6.0,6.0],[34,-86,2.8,5.6]]) {
         const dx=p.x-ox, dz=p.z-oz;
         if (Math.abs(dx)<hx && Math.abs(dz)<hz) {
           if (hx-Math.abs(dx) < hz-Math.abs(dz)) p.x = ox + Math.sign(dx||1)*hx;
           else p.z = oz + Math.sign(dz||1)*hz;
         }
+      }
+      // Solid West & East corrugated steel walls of expanded Military Hangar 01 (x = +-56, z = -50..-170)
+      if (p.z < -50 && p.z > -170) {
+        if (Math.abs(p.x - (-56)) < 1.8) p.x = p.x < -56 ? -57.8 : -54.2;
+        if (Math.abs(p.x - 56) < 1.8) p.x = p.x < 56 ? 54.2 : 57.8;
       }
     } else if (onStairs) {
       // Smoothly climb/descend inside the 16m-wide concrete stairwell (clamped clear of side walls ±8.2)
@@ -2201,7 +2241,7 @@
     if (p.y < 4 && Math.hypot(p.x - 42, p.z - (-26)) < 7.2) game.nearInteract = { kind:"dario" };
     else if (p.y < 4 && Math.hypot(p.x - 46.2, p.z - 0.5) < 7.4) game.nearInteract = { kind:"armory" };
     else if (p.y < 4 && game.trophies.has("JOE BIDEN SAVED") && Math.hypot(p.x - 45.6, p.z - 44.0) < 7.2) game.nearInteract = { kind:"joe_bed" };
-    else if (p.y > 9 && Math.hypot(p.x, p.z - (-80)) < 11.5) game.nearInteract = { kind:"plane" };
+    else if (p.y > 9 && Math.hypot(p.x, p.z - (-98)) < 13.5) game.nearInteract = { kind:"plane" };
     else if (p.y < 4 && Math.hypot(p.x - (-12), p.z - 16) < 4.2) game.nearInteract = { kind:"elev_up" };
     else if (p.y > 9 && Math.hypot(p.x - (-14), p.z - (-58)) < 4.6) game.nearInteract = { kind:"elev_dn" };
     const prEl = document.getElementById("interactPrompt");
@@ -2403,7 +2443,7 @@
       drawPrim(PRIM.cyl, M4.trs(g.x, g.y, g.z, 0, game.time*2.2, 0, 3.6, 0.48, 3.6), "#94a3b8", { met:0.92, flash:f });
       drawPrim(PRIM.sphere, M4.trs(g.x, g.y+0.46, g.z, 0, 0, 0, 1.65, 0.96, 1.65), "#22d3ee", { em:"#22d3ee", emStr:0.9, flash:f });
       drawPrim(PRIM.torus, M4.trs(g.x, g.y-0.08, g.z, Math.PI/2, 0, game.time*3.2, 1.65, 1.65, 1.65), "#39ff14", { em:"#39ff14", emStr:1.0, flash:f });
-      drawPrim(PRIM.cyl, M4.trs(g.x, g.y-3.0, g.z, 0, 0, 0, 1.8, 5.4, 1.8), "#39ff14", { em:"#39ff14", emStr:0.25, flash:f }); // abduction beam!
+      drawPrim(PRIM.cyl, M4.trs(g.x, g.y-3.0, g.z, 0, 0, 0, 1.8, 5.4, 1.8), "#39ff14", { em:"#39ff14", emStr:0.45, alpha:0.22, flash:f }); // translucent abduction beam!
     } else if (g.type==="alien_grey") {
       drawBiped(g, yaw, f, "#6ee7b7", "#bbf7d0", { tw:0.54, hw:0.78, hh:0.95, visor:"#05070a", pants:"#34d399" });
     } else if (g.type==="tesla_car") {
@@ -3019,89 +3059,114 @@
       drawPrim(PRIM.box, M4.trs( 8.6, 6.0, -36, 0,0,0, 0.8, 12, 28), "#2c3f57", { met:0.5 });
 
       // =========================================================================
-      // TOPSIDE AREA 51 AIRBASE, HANGAR 01, MESH PERIMETER FENCE & DISTANT SUN!
+      // EXPANDED MILITARY HANGAR 01 (112m x 120m!) & EXTENDED RUNWAY TARMAC (220m x 208m!)
+      // Inspired by industrial military aircraft hangar photo: bright brushed concrete
+      // floor with yellow parking boxes, corrugated steel walls w/ red safety stripes,
+      // exposed dark steel I-beam roof trusses, pendant bay lights & huge blast doors!
       // =========================================================================
-      drawPrim(PRIM.box, M4.trs(0, 11.5, -120, 0,0,0, 184, 1.0, 148), "#fff", { tex:FLOOR_TEX.spacex, uvS:20 });
-      // Distant smooth atmospheric sunset horizon & soft glowing sun way far out (z=-360, NO jagged polygon ball!)
-      drawPrim(PRIM.box, M4.trs(0, 110, -370, 0,0,0, 920, 180, 2), "#7a95b3", { em:"#6a89ab", emStr:0.32 });
-      drawPrim(PRIM.box, M4.trs(0, 38,  -365, 0,0,0, 920, 56, 2),  "#e8b48e", { em:"#e6a577", emStr:0.50 });
-      drawPrim(PRIM.box, M4.trs(0, 16,  -362, 0,0,0, 920, 26, 2),  "#f28e5a", { em:"#ed7f48", emStr:0.60 });
-      // Smooth soft-layered distant sunset sun disc
-      drawPrim(PRIM.cyl, M4.trs(-60, 42, -356, Math.PI/2, 0, 0, 42, 1.0, 42), "#ffe7b5", { em:"#ffc97a", emStr:0.55, alpha:0.25 });
-      drawPrim(PRIM.cyl, M4.trs(-60, 42, -355, Math.PI/2, 0, 0, 24, 1.0, 24), "#fff3cf", { em:"#ffd285", emStr:0.85, alpha:0.45 });
-      drawPrim(PRIM.cyl, M4.trs(-60, 42, -354, Math.PI/2, 0, 0, 14, 1.0, 14), "#fffdf2", { em:"#ffe7aa", emStr:1.25 });
-      // Distant Area 51 desert mesa silhouettes
-      for (const [mx, mr, mh] of [[-210,95,42],[-95,88,36],[45,105,40],[185,90,48]]) {
-        drawPrim(PRIM.sphere, M4.trs(mx, 10, -340, 0,0,0, mr*1.8, mh*2, 55), "#262b38", { rough:0.95 });
+      drawPrim(PRIM.box, M4.trs(0, 11.5, -154, 0,0,0, 224, 1.0, 212), "#fff", { tex:FLOOR_TEX.hangar, uvS:22 });
+      // Distant smooth atmospheric sunset horizon & soft glowing sun way far out (z=-380)
+      drawPrim(PRIM.box, M4.trs(0, 115, -390, 0,0,0, 960, 190, 2), "#7a95b3", { em:"#6a89ab", emStr:0.32 });
+      drawPrim(PRIM.box, M4.trs(0, 38,  -385, 0,0,0, 960, 56, 2),  "#e8b48e", { em:"#e6a577", emStr:0.50 });
+      drawPrim(PRIM.box, M4.trs(0, 16,  -382, 0,0,0, 960, 26, 2),  "#f28e5a", { em:"#ed7f48", emStr:0.60 });
+      drawPrim(PRIM.cyl, M4.trs(-64, 44, -376, Math.PI/2, 0, 0, 44, 1.0, 44), "#ffe7b5", { em:"#ffc97a", emStr:0.55, alpha:0.25 });
+      drawPrim(PRIM.cyl, M4.trs(-64, 44, -375, Math.PI/2, 0, 0, 26, 1.0, 26), "#fff3cf", { em:"#ffd285", emStr:0.85, alpha:0.45 });
+      drawPrim(PRIM.cyl, M4.trs(-64, 44, -374, Math.PI/2, 0, 0, 15, 1.0, 15), "#fffdf2", { em:"#ffe7aa", emStr:1.25 });
+      for (const [mx, mr, mh] of [[-230,98,44],[-105,92,38],[48,108,42],[200,96,50]]) {
+        drawPrim(PRIM.sphere, M4.trs(mx, 10, -360, 0,0,0, mr*1.8, mh*2, 55), "#262b38", { rough:0.95 });
       }
-      // Tall Area 51 Chain-Link / Mesh Security Fence enclosing entire airbase (x=+-90, z=-192..-48)!
-      for (let fx=-90; fx<=90; fx+=12) {
-        drawPrim(PRIM.cyl, M4.trs(fx, 18.0, -192, 0,0,0, 0.35, 12.0, 0.35), "#94a3b8", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs(fx+6, 17.5, -192, 0,0,0, 12.0, 9.6, 0.08), "#cbd5e1", { alpha:0.16 });
+      // Tall Area 51 Chain-Link / Mesh Security Fence enclosing extended airbase (x=+-108, z=-256..-48)!
+      for (let fx=-108; fx<=108; fx+=18) {
+        drawPrim(PRIM.cyl, M4.trs(fx, 18.0, -256, 0,0,0, 0.38, 12.0, 0.38), "#94a3b8", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(fx+9, 17.5, -256, 0,0,0, 18.0, 9.6, 0.08), "#cbd5e1", { alpha:0.16 });
       }
-      drawPrim(PRIM.box, M4.trs(0, 22.8, -192, 0,0,0, 182, 0.4, 0.4), "#94a3b8", { met:0.85 });
-      for (const sideX of [-90, 90]) {
-        for (let fz=-192; fz<=-50; fz+=12) {
-          drawPrim(PRIM.cyl, M4.trs(sideX, 18.0, fz, 0,0,0, 0.35, 12.0, 0.35), "#94a3b8", { met:0.8 });
-          drawPrim(PRIM.box, M4.trs(sideX, 17.5, fz+6, 0,0,0, 0.08, 9.6, 12.0), "#cbd5e1", { alpha:0.16 });
+      drawPrim(PRIM.box, M4.trs(0, 22.8, -256, 0,0,0, 218, 0.4, 0.4), "#94a3b8", { met:0.85 });
+      for (const sideX of [-108, 108]) {
+        for (let fz=-256; fz<=-50; fz+=18) {
+          drawPrim(PRIM.cyl, M4.trs(sideX, 18.0, fz, 0,0,0, 0.38, 12.0, 0.38), "#94a3b8", { met:0.8 });
+          drawPrim(PRIM.box, M4.trs(sideX, 17.5, fz+9, 0,0,0, 0.08, 9.6, 18.0), "#cbd5e1", { alpha:0.16 });
         }
-        drawPrim(PRIM.box, M4.trs(sideX, 22.8, -121, 0,0,0, 0.4, 0.4, 144), "#94a3b8", { met:0.85 });
+        drawPrim(PRIM.box, M4.trs(sideX, 22.8, -153, 0,0,0, 0.4, 0.4, 208), "#94a3b8", { met:0.85 });
       }
       // 4 Area 51 Corner Guard Watchtowers!
-      for (const [wx, wz] of [[-84,-186],[84,-186],[-84,-56],[84,-56]]) {
+      for (const [wx, wz] of [[-102,-248],[102,-248],[-102,-58],[102,-58]]) {
         drawPrim(PRIM.box, M4.trs(wx, 21.0, wz, 0,0,0, 4.2, 18.0, 4.2), "#3a4552", { met:0.65 });
         drawPrim(PRIM.box, M4.trs(wx, 31.2, wz, 0,0,0, 6.4, 3.2, 6.4), "#1e293b", { met:0.8 });
         drawPrim(PRIM.box, M4.trs(wx, 31.4, wz, 0,0,0, 6.6, 1.4, 6.6), "#fde68a", { em:"#fbbf24", emStr:0.45 });
       }
       // Elevator pad topside
       drawPrim(PRIM.box, M4.trs(-14, 12.14, -58, 0,0,0, 4.2, 0.28, 4.2), "#fbbf24", { em:"#fbbf24", emStr:0.95 });
-      // EXPANDED HANGAR 01 (88m wide x 86m deep, OPEN stair exit — NO wall blocking stairs!)
-      drawPrim(PRIM.box, M4.trs(-42, 22.0, -96, 0,0,0, 1.4, 20.0, 86), "#323d4b", { met:0.65 }); // West hangar wall
-      drawPrim(PRIM.box, M4.trs( 42, 22.0, -96, 0,0,0, 1.4, 20.0, 86), "#323d4b", { met:0.65 }); // East hangar wall
-      // Flight Departure Ops Board mounted cleanly on West hangar wall!
-      drawPrim(PRIM.box, M4.trs(-41.0, 20.0, -78, 0, Math.PI/2, 0, 20.0, 8.2, 0.4), "#fff", { tex:SIGN_TEX.departure_board });
-      // Tool carts, spare turbine engine & fuel pallets inside expanded Hangar 01!
-      drawPrim(PRIM.box, M4.trs(-30, 13.0, -68, 0,0,0, 3.2, 2.0, 5.2), "#b91c1c", { met:0.65 }); // Red tool cart
-      drawPrim(PRIM.cyl, M4.trs(-28, 13.8, -86, Math.PI/2, 0, 0, 3.2, 5.2, 3.2), "#cbd5e1", { met:0.88 }); // Spare turbofan!
-      // Tall arched Hangar 01 roof trusses (wide clear portal over stairwell!)
-      for (const hz of [-54, -74, -94, -114, -134]) {
-        drawPrim(PRIM.box, M4.trs(-41, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs( 41, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs(0, 33.2, hz, 0,0,0, 84, 2.0, 2.6), "#27374b", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs(0, 31.9, hz, 0,0,0, 56, 0.35, 0.8), "#e0f2fe", { em:"#bae6fd", emStr:0.95 });
+
+      // Corrugated steel side walls (x=+-56, z=-50..-170) with vertical RED fire-safety stripes!
+      for (const sx of [-56, 56]) {
+        drawPrim(PRIM.box, M4.trs(sx, 23.0, -110, 0,0,0, 1.6, 22.0, 120), "#cfd6df", { met:0.45, rough:0.55 });
+        drawPrim(PRIM.box, M4.trs(sx + (sx<0?0.9:-0.9), 13.0, -110, 0,0,0, 0.25, 2.0, 120), "#475569", { met:0.7 });
+        for (const sz of [-72, -108, -144]) {
+          drawPrim(PRIM.box, M4.trs(sx + (sx<0?0.92:-0.92), 23.0, sz, 0,0,0, 0.2, 21.8, 2.2), "#b91c1c", { rough:0.6 }); // Red fire stripe!
+          drawPrim(PRIM.box, M4.trs(sx + (sx<0?1.02:-1.02), 14.5, sz+4.5, 0,0,0, 0.25, 5.0, 2.4), "#e2e8f0", { met:0.6 }); // Crew door
+          drawPrim(PRIM.box, M4.trs(sx + (sx<0?1.12:-1.12), 17.5, sz+4.5, 0,0,0, 0.14, 0.5, 1.3), "#22c55e", { em:"#22c55e", emStr:1.1 }); // Exit sign!
+        }
       }
-      drawPrim(PRIM.box, M4.trs(0, 37.8, -53.2, 0,0,0, 24, 9.0, 0.7), "#fff", { tex:SIGN_TEX.hangar_01 }); // Clear ABOVE beam!
+      // Enclosed bright corrugated steel roof deck above entire hangar (x=-56..+56, z=-50..-170)!
+      drawPrim(PRIM.box, M4.trs(0, 34.4, -110, 0,0,0, 114, 1.2, 122), "#dde3ea", { met:0.5, rough:0.55 });
+      // 7 Dark Steel I-Beam Roof Trusses + hanging industrial pendant bay lights!
+      for (const hz of [-54, -73, -92, -111, -130, -149, -168]) {
+        drawPrim(PRIM.box, M4.trs(-54.8, 23.0, hz, 0,0,0, 2.2, 22, 2.2), "#1e293b", { met:0.85 });
+        drawPrim(PRIM.box, M4.trs( 54.8, 23.0, hz, 0,0,0, 2.2, 22, 2.2), "#1e293b", { met:0.85 });
+        drawPrim(PRIM.box, M4.trs(0, 33.0, hz, 0,0,0, 112, 1.8, 2.2), "#1b2430", { met:0.88 });
+        for (const lx of [-38, -19, 0, 19, 38]) {
+          drawPrim(PRIM.cyl, M4.trs(lx, 31.6, hz, 0,0,0, 0.25, 1.6, 0.25), "#334155", { met:0.8 });
+          drawPrim(PRIM.cyl, M4.trs(lx, 30.7, hz, 0,0,0, 2.1, 0.75, 2.1), "#e2e8f0", { met:0.75 });
+          drawPrim(PRIM.sphere, M4.trs(lx, 30.25, hz, 0,0,0, 1.5, 0.5, 1.5), "#ffffff", { em:"#f0f9ff", emStr:1.55 }); // Glowing bay lamp!
+        }
+      }
+      // Huge Open Multi-Panel Sliding Hangar Blast Doors framing the North Exit (z=-170)!
+      for (const dx of [-42, 42]) {
+        drawPrim(PRIM.box, M4.trs(dx, 22.8, -170, 0,0,0, 28, 21.6, 1.8), "#b6c0cc", { met:0.72, rough:0.48 });
+        drawPrim(PRIM.box, M4.trs(dx, 13.0, -169.0, 0,0,0, 27.6, 1.6, 0.22), "#f59e0b", { rough:0.55 }); // Hazard base stripe
+      }
+      drawPrim(PRIM.box, M4.trs(0, 37.8, -53.2, 0,0,0, 26, 9.0, 0.7), "#fff", { tex:SIGN_TEX.hangar_01 });
+      // Flight Departure Ops Board mounted cleanly on West hangar wall!
+      drawPrim(PRIM.box, M4.trs(-54.8, 20.5, -84, 0, Math.PI/2, 0, 22.0, 8.8, 0.4), "#fff", { tex:SIGN_TEX.departure_board });
+      // Military hangar props: red tool chests, spare turbofan, cargo pallets & yellow bollards!
+      drawPrim(PRIM.box, M4.trs(-42, 13.2, -74, 0,0,0, 3.6, 2.4, 5.8), "#b91c1c", { met:0.65 });
+      drawPrim(PRIM.cyl, M4.trs(-40, 14.0, -104, Math.PI/2, 0, 0, 3.6, 5.6, 3.6), "#cbd5e1", { met:0.88 });
+      drawPrim(PRIM.box, M4.trs(44, 13.4, -124, 0,0,0, 5.2, 2.8, 8.0), "#64748b", { met:0.55 });
+      drawPrim(PRIM.box, M4.trs(44, 14.9, -124, 0,0,0, 5.4, 0.3, 8.2), "#eab308", { rough:0.55 });
+      for (const bx of [-27, 27]) for (const bz of [-166, -152]) drawPrim(PRIM.cyl, M4.trs(bx, 12.9, bz, 0,0,0, 0.55, 1.8, 0.55), "#facc15", { rough:0.5 });
       // Safety stairwell railings on Hangar deck beside open ramp (x=+-9, z=-50..-34)
       for (const rx of [-9.2, 9.2]) drawPrim(PRIM.box, M4.trs(rx, 13.0, -48, 0,0,0, 0.3, 2.0, 8.0), "#fbbf24", { em:"#fbbf24", emStr:0.5 });
-      // Runway centerline & edge approach lights stretching far north!
-      for (let rz=-64; rz>=-186; rz-=9) {
-        drawPrim(PRIM.box, M4.trs(-11, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
-        drawPrim(PRIM.box, M4.trs( 11, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
-        drawPrim(PRIM.box, M4.trs(  0, 12.06, rz, 0,0,0, 0.8, 0.10, 3.8), "#fbbf24", { em:"#fbbf24", emStr:0.8 });
+      // Bold painted yellow center parking box + runway lights leading straight out past blast doors!
+      for (const rz of [-82, -118]) drawPrim(PRIM.box, M4.trs(0, 12.06, rz, 0,0,0, 26, 0.08, 0.7), "#facc15", { rough:0.5 });
+      for (const rx of [-13, 13]) drawPrim(PRIM.box, M4.trs(rx, 12.06, -100, 0,0,0, 0.7, 0.08, 36), "#facc15", { rough:0.5 });
+      for (let rz=-64; rz>=-248; rz-=11) {
+        drawPrim(PRIM.box, M4.trs(-14, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
+        drawPrim(PRIM.box, M4.trs( 14, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
+        if (rz < -120) drawPrim(PRIM.box, M4.trs(0, 12.06, rz, 0,0,0, 0.8, 0.10, 4.2), "#fbbf24", { em:"#fbbf24", emStr:0.8 });
       }
-      // Hero Parked Gulfstream G650 Luxury Private Jet (MODELS.luxury_jet!)
+      // Hero Parked Gulfstream G650 Luxury Private Jet centered inside Military Hangar 01!
       if (MODELS.luxury_jet) {
-        drawCustomModel("luxury_jet", 0, 12.0, -82, Math.PI, 2.25, 0, 0);
-        drawPrim(PRIM.torus, M4.trs(0, 12.16, -80, Math.PI/2, 0, game.time*1.5, 9.8, 9.8, 0.9), "#fbbf24", { em:"#fbbf24", emStr:0.85 });
-        drawCustomModel("luxury_jet", -54, 12.0, -138, Math.PI - 0.55, 2.0, 0, 0);
+        drawCustomModel("luxury_jet", 0, 12.0, -100, Math.PI, 2.35, 0, 0);
+        drawPrim(PRIM.torus, M4.trs(0, 12.16, -98, Math.PI/2, 0, game.time*1.5, 10.6, 10.6, 0.9), "#fbbf24", { em:"#fbbf24", emStr:0.85 });
+        drawCustomModel("luxury_jet", -72, 12.0, -196, Math.PI - 0.55, 2.05, 0, 0);
       } else {
-        drawPrim(PRIM.box, M4.trs(0, 14.0, -82, 0,0,0, 2.8, 1.5, 9.6), "#cbd5e1", { met:0.9 });
+        drawPrim(PRIM.box, M4.trs(0, 14.0, -100, 0,0,0, 2.8, 1.5, 9.6), "#cbd5e1", { met:0.9 });
       }
-      // Sikorsky CH-53E Super Stallion — CLEAR open helipad at (52, 12, -144), ZERO pillar clipping!
+      // Sikorsky CH-53E Super Stallion — CLEAR open helipad out on the extended tarmac (64, 12, -206)!
       if (game.completed.has(5)) {
-        drawPrim(PRIM.torus, M4.trs(52, 12.15, -144, Math.PI/2, 0, 0, 13.5, 13.5, 1.0), "#76e63c", { em:"#76e63c", emStr:0.9 });
-        drawCH53E(52, 12.0, -144, -0.45, 1.85, true);
+        drawPrim(PRIM.torus, M4.trs(64, 12.15, -206, Math.PI/2, 0, 0, 13.5, 13.5, 1.0), "#76e63c", { em:"#76e63c", emStr:0.9 });
+        drawCH53E(64, 12.0, -206, -0.45, 1.85, true);
       }
-      // Air Traffic Control Tower (42m tall!) + Dual Radomes + Fuel Truck
-      drawPrim(PRIM.box, M4.trs(60, 30, -104, 0,0,0, 7.6, 36, 7.6), "#3a4c61", { met:0.5 });
-      drawPrim(PRIM.cyl, M4.trs(60, 49.5, -104, 0,0,0, 14.5, 5.2, 14.5), "#38bdf8", { em:"#38bdf8", emStr:0.65 });
-      drawPrim(PRIM.cyl, M4.trs(60, 52.8, -104, 0,0,0, 16.0, 1.6, 16.0), "#1e293b", { met:0.8 });
-      drawPrim(PRIM.box, M4.trs(60, 56.2, -104, 0, game.time*1.6, 0, 9.2, 1.0, 0.7), "#fbbf24", { em:"#fbbf24", emStr:1.1 });
-      drawPrim(PRIM.sphere, M4.trs(60, 58.6, -104, 0,0,0, 2.0, 2.0, 2.0), "#f43f5e", { em:"#f43f5e", emStr:Math.sin(game.time*5)>0?1.6:0.2 });
-      drawPrim(PRIM.sphere, M4.trs(-60, 17, -158, 0,0,0, 11.5, 11.5, 11.5), "#e2e8f0", { rough:0.62 });
-      drawPrim(PRIM.sphere, M4.trs(-60, 15.2, -104, 0,0,0, 8.2, 8.2, 8.2), "#cbd5e1", { rough:0.65 });
-      drawPrim(PRIM.cyl, M4.trs(26, 13.8, -76, Math.PI/2, 0, 0, 2.2, 6.2, 2.2), "#e2e8f0", { met:0.7 });
-      drawPrim(PRIM.box, M4.trs(26, 13.6, -71.8, 0,0,0, 2.4, 2.2, 2.4), "#f59e0b", { rough:0.5 });
+      // Air Traffic Control Tower (42m tall!) + Dual Radomes + Fuel Truck clear of Hangar 01
+      drawPrim(PRIM.box, M4.trs(82, 30, -138, 0,0,0, 7.6, 36, 7.6), "#3a4c61", { met:0.5 });
+      drawPrim(PRIM.cyl, M4.trs(82, 49.5, -138, 0,0,0, 14.5, 5.2, 14.5), "#38bdf8", { em:"#38bdf8", emStr:0.65 });
+      drawPrim(PRIM.cyl, M4.trs(82, 52.8, -138, 0,0,0, 16.0, 1.6, 16.0), "#1e293b", { met:0.8 });
+      drawPrim(PRIM.box, M4.trs(82, 56.2, -138, 0, game.time*1.6, 0, 9.2, 1.0, 0.7), "#fbbf24", { em:"#fbbf24", emStr:1.1 });
+      drawPrim(PRIM.sphere, M4.trs(82, 58.6, -138, 0,0,0, 2.0, 2.0, 2.0), "#f43f5e", { em:"#f43f5e", emStr:Math.sin(game.time*5)>0?1.6:0.2 });
+      drawPrim(PRIM.sphere, M4.trs(-82, 17, -214, 0,0,0, 11.5, 11.5, 11.5), "#e2e8f0", { rough:0.62 });
+      drawPrim(PRIM.sphere, M4.trs(-82, 15.2, -148, 0,0,0, 8.2, 8.2, 8.2), "#cbd5e1", { rough:0.65 });
+      drawPrim(PRIM.cyl, M4.trs(34, 13.8, -88, Math.PI/2, 0, 0, 2.2, 6.2, 2.2), "#e2e8f0", { met:0.7 });
+      drawPrim(PRIM.box, M4.trs(34, 13.6, -83.8, 0,0,0, 2.4, 2.2, 2.4), "#f59e0b", { rough:0.5 });
 
       updateHUD();
       return;
@@ -3111,11 +3176,11 @@
     if (game.mode === "jet_takeoff") {
       const tk = game.takeoff, u = clamp(tk.t / tk.duration, 0, 1);
       gl.clearColor(0.56, 0.68, 0.82, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      let jx = 0, jy = 12, jz = -82, pitch = 0, cam = [18, 17, -70], tgt = [0, 14, -90];
+      let jx = 0, jy = 12, jz = -100, pitch = 0, cam = [20, 17, -86], tgt = [0, 14, -108];
       if (u < 0.56) {
         // Phase 1: Runway acceleration & liftoff past Area 51 fence!
         const k = u / 0.56;
-        jz = -82 - k * k * 145;
+        jz = -100 - k * k * 145;
         jy = 12 + Math.max(0, (k - 0.35) / 0.65) ** 1.6 * 42;
         pitch = Math.max(0, (k - 0.3) * 0.42);
         cam = [24, 18 + (jy - 12)*0.3, -72 - k * 75];
@@ -3265,7 +3330,7 @@
           drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z+0.65,0,0,0,W*1.6,0.45,0.2),"#f43f5e",{em:"#f43f5e",emStr:1.2});
         }
       }
-      for(const pr of game.props){const m=pr.kind==="cyl"?PRIM.cyl:(pr.kind==="sphere"?PRIM.sphere:(pr.kind==="torus"?PRIM.torus:PRIM.box));drawPrim(m,M4.trs(pr.x,pr.y,pr.z,pr.kind==="torus"?Math.PI/2:0,pr.spin?game.time*0.7:0,0,pr.w,pr.h,pr.d),pr.col,{tex:pr.tex,met:pr.met||0.2,em:pr.em,emStr:pr.emStr||0.85});}
+      for(const pr of game.props){const m=pr.kind==="cyl"?PRIM.cyl:(pr.kind==="sphere"?PRIM.sphere:(pr.kind==="torus"?PRIM.torus:PRIM.box));drawPrim(m,M4.trs(pr.x,pr.y,pr.z,pr.kind==="torus"?Math.PI/2:0,pr.spin?game.time*0.7:0,0,pr.w,pr.h,pr.d),pr.col,{tex:pr.tex,met:pr.met||0.2,rough:pr.rough??0.55,em:pr.em,emStr:pr.emStr||0.85,alpha:pr.alpha??1.0});}
       for(const af of game.ambientFlyers){const x=Math.cos(af.ang)*af.r,z=Math.sin(af.ang)*af.r-14,yaw=-af.ang;if(af.kind==="tesla"){drawPrim(PRIM.box,M4.trs(x,af.y,z,0,yaw,0,2.0,0.68,4.0),"#e2e8f0",{met:0.9});drawPrim(PRIM.box,M4.trs(x,af.y-0.42,z,0,yaw,0,1.4,0.16,2.2),"#22d3ee",{em:"#22d3ee",emStr:1.1});}else{drawPrim(PRIM.cyl,M4.trs(x,af.y,z,0,game.time*2,0,4.4,0.5,4.4),"#94a3b8",{met:0.9});drawPrim(PRIM.sphere,M4.trs(x,af.y+0.55,z,0,0,0,1.9,1.0,1.9),"#22d3ee",{em:"#22d3ee",emStr:0.9});}}
       for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done){const bob=Math.sin(game.time*4+ob.x)*0.2;drawPrim(PRIM.sphere,M4.trs(ob.x,ob.y+bob,ob.z,0,0,0,ob.r*1.1,ob.r*1.1,ob.r*1.1),ob.col,{em:ob.col,emStr:1.3});drawPrim(PRIM.torus,M4.trs(ob.x,ob.y+bob,ob.z,0,game.time*2.2,0,ob.r*0.95,ob.r*0.95,ob.r*0.95),"#fff",{em:ob.col,emStr:1.0});}
       if(game.biden) drawBidenChandelier();
@@ -3442,9 +3507,9 @@
       if (!game.hqGate.idChecked && p.y < 6 && game.mode !== "dialogue") hqTags.push({ x:-5.5, y:3.3, z:65.5, maxD:52, name:"SECURITY GATE", sub:"Walk forward for ID scan", col:"#34d399" });
       // ONLY show topside airbase tags when the player is actually topside (p.y > 6)!
       if (p.y > 6 && game.mode !== "dialogue") {
-        hqTags.push({ x:0, y:18.6, z:-82, maxD:140, name:"GULFSTREAM G650 JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" });
-        hqTags.push({ x:58, y:56.0, z:-134, maxD:170, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" });
-        if (game.completed.has(5)) hqTags.push({ x:52, y:19.0, z:-144, maxD:140, name:"CH-53E SUPER STALLION", sub:"UNLOCKED FROM MR. AFFAIRS ✓", col:"#76e63c" });
+        hqTags.push({ x:0, y:18.6, z:-100, maxD:160, name:"GULFSTREAM G650 JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" });
+        hqTags.push({ x:82, y:56.0, z:-138, maxD:210, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" });
+        if (game.completed.has(5)) hqTags.push({ x:64, y:19.0, z:-206, maxD:180, name:"CH-53E SUPER STALLION", sub:"UNLOCKED FROM MR. AFFAIRS ✓", col:"#76e63c" });
       }
       // Distance-culled individual jail cell nameplates (d < 26m) so labels NEVER pile up!
       if (p.y < 6 && game.mode !== "dialogue") {
