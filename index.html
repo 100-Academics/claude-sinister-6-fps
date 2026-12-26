@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Language" content="en" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V5.1</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V6.0</title>
   <style>
     :root {
       --bg: #060a10;
@@ -250,7 +250,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V5.1 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V6.0 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
@@ -271,6 +271,7 @@
     <div id="radarWrap" class="hud-panel">
       <canvas id="radarCanvas" width="126" height="126"></canvas>
       <div id="radarLabel">RADAR</div>
+      <button id="btnFullscreen" type="button" style="margin-top:5px;width:100%;padding:4px 6px;border-radius:6px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,32,54,0.92);color:#bae6fd;font-size:10px;font-weight:700;cursor:pointer;pointer-events:auto;">⛶ Fullscreen</button>
     </div>
 
     <div id="bottomLeft" class="hud-panel">
@@ -287,7 +288,7 @@
     </div>
 
     <div id="controlsHint" class="hud-panel">
-      <b>WASD</b> Move · <b>Mouse/Arrows</b> Look · <b>SPACE</b> Jump · <b>Shift</b> Sprint · <b>Ctrl</b> Crouch · <b>LMB</b> Fire · <b>RMB/F</b> Scope · <b>1–3</b> Loadout · <b>E</b> Inv/Hack · <b>Q</b> Drop · <b>P</b> Pause
+      <b>WASD</b> Move · <b>Mouse/Arrows</b> Look · <b>SPACE</b> Jump · <b>Left Shift</b> Sneak · <b>Ctrl</b> Sprint · <b>LMB</b> Fire · <b>RMB/F</b> Scope · <b>1–3</b> Loadout · <b>E</b> Inv/Hack · <b>Q</b> Drop · <b>P</b> Pause
     </div>
 
     <div id="weaponBar"></div>
@@ -317,9 +318,10 @@
         <button id="btnTitleArmory" class="btn btn-gold">⚙ Armory</button>
         <button id="btnTitleLore" class="btn btn-secondary">📁 Lore Files</button>
         <button id="btnTitleSky" class="btn btn-secondary">✈ Sky Test</button>
+        <button id="btnTitleFs" class="btn btn-secondary" title="Fullscreen locks Ctrl+W in Chrome/Edge">⛶ Fullscreen</button>
         <button id="btnToggleMuteStart" class="btn btn-secondary" style="padding:9px 12px;">🔊</button>
       </div>
-      <div id="loadStatus" style="margin-top:14px;">Initializing 19 custom 3D models…</div>
+      <div id="loadStatus" style="margin-top:14px;">Initializing 20 custom 3D models…</div>
     </div>
   </div>
 

@@ -1,4 +1,4 @@
-# C.L.A.U.D.E. vs. The Mutant Sinister 6 (3D FPS — V5.0)
+# C.L.A.U.D.E. vs. The Mutant Sinister 6 (3D FPS — V6.0)
 
 ![The Billionaire Syndicate Cover Poster](./poster.jpg)
 
@@ -46,9 +46,9 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 |---|---|
 | `WASD` | Move (and steer during Sky Transit) |
 | `Mouse` / `Trackpad` | Aim / Look *(click canvas to lock pointer; drag or `Arrow Keys` also work)* |
-| `SPACE` | Jump *(jump over boss shockwave rings!)* |
-| `Shift` | Sprint *(speed & FOV boost)* |
-| `Ctrl` | Crouch *(lower profile & tighter aim)* |
+| `SPACE` | Jump *(works in missions AND inside C.L.A.U.D.E. HQ!)* |
+| `Left Shift` | Sneak / Crouch *(stealth profile & tighter aim)* |
+| `Ctrl` | Sprint *(speed & FOV boost — click `⛶ Fullscreen` so `Ctrl+W` stays locked in-game!)* |
 | `Left-Click` | Fire active weapon |
 | `Right-Click` / `F` | 4× Sniper Scope *(when Long-Context Sniper is in your loadout)* |
 | `1` – `3` / Scroll | Switch between your 3 equipped Loadout weapons |
@@ -73,6 +73,6 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 ## Contents
 - `index.html` — Game UI, 10-slide Briefing Room, HQ Armory + Lore & Matchup Tabs, Radio Comms, Zone Banner, HUD, Floating Labels, Scope Overlay, Inventory, Radar
 - `game.js` — Pure WebGL 1.0 3D FPS engine, Soft-Force Damage Matrix, 4-zone landmark strongholds, upgraded goons, Sky Transit, Web Audio synth
-- `models_bundle.js` — 17 custom procedural 3D models (`dario_amodei`, `ram_altman`, `don_trump`, `zuck_cyborg`, `elon_dogefather`, `elon_dead_bird`, `lex_bezos`, `jensen_affairs`, `stormy_daniels`, `jd_vance`, `joe_biden_pj`, `zuck_android`, `lizard_zuck`, `zuck_mega_mech`, `vip_white_blazer`, `vip_navy_blouse`, `shadow_spy`)
+- `models_bundle.js` — 20 custom procedural 3D models (`dario_amodei`, `ram_altman`, `don_trump`, `zuck_cyborg`, `elon_dogefather`, `elon_dead_bird`, `lex_bezos`, `jensen_affairs`, `stormy_daniels`, `jd_vance`, `joe_biden_pj`, `zuck_android`, `lizard_zuck`, `zuck_mega_mech`, `vip_white_blazer`, `vip_navy_blouse`, `shadow_spy`, `palm_beach_pete`, `cfbi_agent`, `luxury_jet`)
 - `poster.jpg` — Cover poster art
 - `launch_game.bat` — One-click Windows local server launcher

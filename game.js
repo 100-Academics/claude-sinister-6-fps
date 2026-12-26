@@ -118,7 +118,7 @@
     { stamp: "[FILE 007 — TARGET #5: LEX BEZOS]", text: "Lex Bezos looked at a peaceful online bookstore and thought: 'Needs more kryptonite and zero bathroom breaks.' Inside his colossal Amazon Warehouse, you'll weave past Prime delivery trucks, soaring shipping aisles, flying books, and weaponized 2-hour drone deliveries before breaching the Kryptonite Vault." },
     { stamp: "[FILE 008 — TARGET #6: MR. AFFAIRS (JENSEN)]", text: "The man who refuses to remove his black leather jacket even in 98°F Taipei humidity. Screaming 'THE MORE YOU BUY, THE MORE YOU SAVE!' while pricing RTX-6090s like gently used sedans, Jensen is holed up past Taipei Night Market, Taipei 101 Plaza, and the TSMC Foundry. Walk all the way across Taiwan to reach his Nvidia HQ Penthouse!" },
     { stamp: "[FILE 009 — SOFT-FORCE ARSENAL & ARMOR INTEL]", text: "As each Titan falls, the Syndicate pushes emergency firmware updates to the survivors. Your old starter guns WON'T get banned — we're polite at C.L.A.U.D.E. — they just suffer heavy damage falloff against mismatched Enemy Types (ROBOT / BIO / VEHICLE / CYBER / SWARM) and Factions. Upgrade Barrel & Core mods and swap EMP / AP / CRYO ammo at HQ to shred them!" },
-    { stamp: "[FILE 010 — CLEARED FOR DEPLOYMENT, AGENT ZERO]", text: "All 6 strongholds are now HUGE 4-zone landmark expeditions behind 3 Blast Doors, with mid-mission comms and auto-heal checkpoints. Controls: WASD Move • Mouse Look • SPACE Jump • Shift Sprint • Ctrl Crouch • LMB Fire • RMB/F 4× Sniper Scope • 1–3 Loadout • E Hack/Inventory • Q Drop. Let's stop the Rate Limit." },
+    { stamp: "[FILE 010 — CLEARED FOR DEPLOYMENT, AGENT ZERO]", text: "All 6 strongholds are now HUGE 4-zone landmark expeditions behind 3 Blast Doors, with mid-mission comms and auto-heal checkpoints. Controls: WASD Move • Mouse Look • SPACE Jump • Left Shift Sneak/Crouch • Ctrl Sprint • LMB Fire • RMB/F 4× Sniper Scope • 1–3 Loadout • E Hack/Inventory • Q Drop. Tip: Click ⛶ Fullscreen so Ctrl+W stays locked in-game! Let's stop the Rate Limit." },
   ];
 
   const LORE_ARCHIVE = [
@@ -260,7 +260,7 @@
       floorType: "taiwan", wallColor: "#1b2230", accentColor: "#76e63c",
       stealthTaiwan: true,
       zones: [
-        { name: "ZONE 1 • Taipei Night Market (STEALTH)", zMin: 64,  zMax: 126, comms: "Boots on the ground! Haha look at that 'Welcome to TAIWAN' sign with the crooked 'CHINA' sticker slapped over it. Hold [Ctrl] to crouch and sneak past Shadow Spies!" },
+        { name: "ZONE 1 • Taipei Night Market (STEALTH)", zMin: 64,  zMax: 126, comms: "Boots on the ground! Haha look at that 'Welcome to TAIWAN' sign with the crooked 'CHINA' sticker slapped over it. Hold [Left Shift] to sneak and dodge Shadow Spies!" },
         { name: "ZONE 2 • Taipei 101 Plaza (STEALTH)",    zMin: 2,   zMax: 64,  comms: "Stick to cover behind the kiosks! Dodge the spies' glowing red detection rings — or go loud if you want extra RTX drones on your tail!" },
         { name: "ZONE 3 • Nvidia Tower — Ascent (Fl. 1→100)", zMin: -62, zMax: 2, comms: "You're inside Nvidia Tower! Hack the 3 emerald elevator relays to ascend to the 101st-floor rooftop. Watch out for VIPs & RTX-6090 Drones!" },
         { name: "ZONE 4 • Nvidia Tower — Penthouse Roof", zMin: -126,zMax: -62, comms: "FLOOR 101 ROOFTOP! What a view over Taipei — and there's Mr. Affairs still wearing his leather jacket in 98°F air. CRYO cools him right down!" },
@@ -304,19 +304,21 @@
   const VS = `attribute vec3 aPos,aNorm,aCol;attribute vec2 aUv;uniform mat4 uMVP,uModel;varying vec3 vN,vW,vC;varying vec2 vU;
     void main(){vec4 wp=uModel*vec4(aPos,1.0);vW=wp.xyz;vN=mat3(uModel[0].xyz,uModel[1].xyz,uModel[2].xyz)*aNorm;vC=aCol;vU=aUv;gl_Position=uMVP*vec4(aPos,1.0);}`;
   const FS = `precision mediump float;varying vec3 vN,vW,vC;varying vec2 vU;
-    uniform vec3 uCam,uCM,uEm,uAmb,uFog;uniform float uMet,uRgh,uEmS,uFogD,uFlash;uniform int uUT,uOC;uniform sampler2D uTex;uniform vec2 uUvS;
+    uniform vec3 uCam,uCM,uEm,uAmb,uFog;uniform float uMet,uRgh,uEmS,uFogD,uFlash,uAlpha;uniform int uUT,uOC;uniform sampler2D uTex;uniform vec2 uUvS;
     void main(){vec3 N=normalize(vN),V=normalize(uCam-vW);if(dot(N,V)<0.0)N=-N;
     vec3 base=uUT==1?texture2D(uTex,vU*uUvS).rgb:(uOC==1?uCM:vC);
     vec3 Lk=normalize(vec3(0.48,0.78,0.42)),Lf=normalize(vec3(-0.62,0.32,-0.55));
     float sp=max(6.0,(1.0-uRgh)*(1.0-uRgh)*90.0+8.0),spec=pow(max(dot(N,normalize(Lk+V)),0.0),sp)*(0.14+uMet*0.78);
     vec3 col=base*(uAmb*(0.75+0.25*(N.y*0.5+0.5))+max(dot(N,Lk),0.0)*0.88+max(dot(N,Lf),0.0)*0.36)+mix(vec3(1.0),base,uMet)*spec;
     if(uEmS>0.01)col+=uEm*uEmS;if(uFlash>0.01)col=mix(col,vec3(1.0,0.92,0.85),uFlash);
-    col=mix(col,uFog,clamp(1.0-exp(-uFogD*length(uCam-vW)*0.9),0.0,1.0));gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`;
+    col=mix(col,uFog,clamp(1.0-exp(-uFogD*length(uCam-vW)*0.9),0.0,1.0));gl_FragColor=vec4(clamp(col,0.0,1.0),uAlpha);}`;
   const comp = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   const prog = gl.createProgram(); gl.attachShader(prog, comp(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
   const L = {}; for (const a of ["aPos","aNorm","aCol","aUv"]) L[a] = gl.getAttribLocation(prog, a);
-  for (const u of ["uMVP","uModel","uCam","uMet","uRgh","uUT","uTex","uUvS","uCM","uOC","uEm","uEmS","uAmb","uFog","uFogD","uFlash"]) L[u] = gl.getUniformLocation(prog, u);
+  for (const u of ["uMVP","uModel","uCam","uMet","uRgh","uUT","uTex","uUvS","uCM","uOC","uEm","uEmS","uAmb","uFog","uFogD","uFlash","uAlpha"]) L[u] = gl.getUniformLocation(prog, u);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform1f(L.uAlpha, 1.0);
 
   function uploadMesh(p, n, c, uv, i, extra={}) {
     const mk = (t, d) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b; };
@@ -433,7 +435,7 @@
       g.font = "900 42px Segoe UI, Arial, sans-serif";
       g.fillText("STEALTH ZONE", 256, 86);
       g.fillStyle = "#f8fafc"; g.font = "800 30px Segoe UI, Arial, sans-serif";
-      g.fillText("HOLD [CTRL] • DODGE SPIES", 256, 156);
+      g.fillText("HOLD [SHIFT] • DODGE SPIES", 256, 156);
     }
     const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -470,16 +472,22 @@
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.idx);
   }
   function drawPrim(mesh, mdl, colHex, opts={}) {
+    const al = opts.alpha ?? 1.0;
+    const tr = al < 0.99;
+    if (tr) { gl.enable(gl.BLEND); gl.depthMask(false); }
     bindMesh(mesh); gl.uniformMatrix4fv(L.uModel,false,mdl); gl.uniformMatrix4fv(L.uMVP,false,M4.mul(curVP,mdl));
     gl.uniform1f(L.uMet,opts.met??0.15); gl.uniform1f(L.uRgh,opts.rough??0.55); gl.uniform1f(L.uFlash,opts.flash??0);
+    gl.uniform1f(L.uAlpha, al);
     if (opts.tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,opts.tex); gl.uniform1i(L.uTex,0); gl.uniform1i(L.uUT,1); gl.uniform1i(L.uOC,0); gl.uniform2f(L.uUvS,opts.uvS||1,opts.uvS||1); }
     else { const c=typeof colHex==="string"?hex3(colHex):colHex; gl.uniform1i(L.uUT,0); gl.uniform1i(L.uOC,1); gl.uniform3f(L.uCM,c[0],c[1],c[2]); gl.uniform2f(L.uUvS,1,1); }
     if (opts.em) { const ec=typeof opts.em==="string"?hex3(opts.em):opts.em; gl.uniform3f(L.uEm,ec[0],ec[1],ec[2]); gl.uniform1f(L.uEmS,opts.emStr??1.0); } else gl.uniform1f(L.uEmS,0);
     gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
+    if (tr) { gl.uniform1f(L.uAlpha, 1.0); gl.depthMask(true); gl.disable(gl.BLEND); }
   }
-  function drawCustomModel(key, x, y, z, yaw, scale, flash=0, bob=0, rx=0) {
+  function drawCustomModel(key, x, y, z, yaw, scale, flash=0, bob=0, rx=0, rz=0) {
     const bm = MODELS[key]; if (!bm) return;
-    const mdl = M4.trs(x,y+bob,z,rx,yaw,0,scale,scale,scale);
+    const mdl = M4.trs(x,y+bob,z,rx,yaw,rz,scale,scale,scale);
+    gl.uniform1f(L.uAlpha, 1.0);
     gl.uniformMatrix4fv(L.uModel,false,mdl); gl.uniformMatrix4fv(L.uMVP,false,M4.mul(curVP,mdl));
     gl.uniform1f(L.uFlash,flash); gl.uniform2f(L.uUvS,1,1); gl.uniform1i(L.uOC,0);
     for (const m of bm.meshes) {
@@ -1029,8 +1037,9 @@
   // -------------------------------------------------------------------------
   function enterHqHub() {
     hideModals(); game.mode = "hq_hub"; game.player.scoped = false;
-    game.player.x = 0; game.player.y = 0; game.player.z = 36; game.player.vy = 0; game.player.yaw = 0; game.player.pitch = 0;
-    game.player.onGround = true; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens;
+    game.player.x = 0; game.player.y = 0; game.player.z = 48; game.player.vy = 0; game.player.yaw = 0; game.player.pitch = 0;
+    game.player.onGround = true; game.player.crouching = false; game.player.eyeH = 1.72;
+    game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens;
     document.getElementById("hud").classList.remove("hidden");
     document.getElementById("crosshairWrap").classList.remove("hidden");
     document.getElementById("scopeOverlay").classList.add("hidden");
@@ -1041,19 +1050,20 @@
     document.getElementById("zoneText").textContent = `SUB-LEVEL 4B (${game.completed.size}/6 LOCKED UP)`;
     document.getElementById("commsBox").style.opacity = "0";
     renderWeaponBar();
-    showToast(game.metDario ? "C.L.A.U.D.E. HQ — CHECK JAIL, OFFICES & HANGAR 01!" : "FIND CEO DARIO IN THE RIGHT-WING OFFICES!", 3.2);
+    showToast(game.metDario ? "C.L.A.U.D.E. HQ — JAIL WEST · OFFICES & BEDROOM EAST · JET NORTH!" : "FOLLOW GOLD GUIDE STRIP TO CEO DARIO'S OFFICE!", 3.4);
     showComms(game.metDario
-      ? "DARIO: \"Welcome back, Agent! Offices on the right, Containment Jail on the left — head up the stairs to Hangar 01 when you're ready to take off!\""
-      : "SECURITY: \"Welcome to C.L.A.U.D.E. HQ! Walk right into the Executive Office and press [E] to meet Director Dario Amodei for your mission briefing.\"", 7.5);
+      ? "DARIO: \"Welcome back, Agent! High-Security Jail on the west, Armory, Offices & Joe's Bedroom on the east — take the Grand Stairs north to your Gulfstream jet in Hangar 01!\""
+      : "SECURITY: \"Welcome to C.L.A.U.D.E. HQ! Follow the gold floor strip east into the glass Executive Office and press [E] to meet CEO Dario Amodei!\"", 8.0);
   }
 
   function startSkyTransit(nextMode, destLevel = game.selectedSector) {
     game.mode = "sky"; game.player.scoped = false;
-    game.sky = { t: 0, duration: 11.0, nextMode, destLevel, rings: [], ringCount: 0, drones: [], clouds: [], px: 0, py: 0 };
+    game.sky = { t: 0, duration: 12.0, nextMode, destLevel, rings: [], ringCount: 0, drones: [], clouds: [], streaks: [], px: 0, py: 0, vx: 0, vy: 0, bank: 0 };
     game.projectiles = []; game.particles = [];
-    for (let i=0;i<8;i++) game.sky.rings.push({ x: rand(-10,10), y: rand(-4,5), z: -36 - i*28, hit: false });
-    for (let i=0;i<11;i++) game.sky.drones.push({ x: rand(-12,12), y: rand(-4,5), z: -26 - i*20, hp: 50, flash: 0, atkCd: rand(1.4,2.6) });
-    for (let i=0;i<26;i++) game.sky.clouds.push({ x: rand(-38,38), y: rand(-12,12), z: rand(-10,-150), s: rand(4,9) });
+    for (let i=0;i<9;i++) game.sky.rings.push({ x: rand(-10,10), y: rand(-3.5,5.2), z: -38 - i*28, hit: false });
+    for (let i=0;i<12;i++) game.sky.drones.push({ x: rand(-12,12), y: rand(-3.5,5.5), z: -28 - i*20, hp: 55, flash: 0, atkCd: rand(1.4,2.6), sway: rand(0,6.28) });
+    for (let i=0;i<24;i++) game.sky.clouds.push({ x: rand(-58,58), y: rand(-18,10), z: rand(-14,-185), s: rand(3.5,8.5), puffs: Math.floor(rand(3,5)) });
+    for (let i=0;i<36;i++) game.sky.streaks.push({ x: rand(-26,26), y: rand(-11,11), z: rand(-4,-120), len: rand(4.5,10.5) });
     game.player.x=0; game.player.y=0; game.player.z=0; game.player.yaw=0; game.player.pitch=0;
     hideModals();
     document.getElementById("hud").classList.remove("hidden");
@@ -1063,7 +1073,7 @@
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("skyHud").classList.remove("hidden");
     document.getElementById("lvlTitle").textContent = nextMode === "deploy" ? `AIRSPACE → ${LEVELS[destLevel].title.toUpperCase()}` : "THE SKY • RETURN TO HQ";
-    showToast("✈ TAKEOFF! DODGE AI & COLLECT BOOST RINGS!", 2.4);
+    showToast("✈ GULFSTREAM AIRBORNE! DODGE INTERCEPTORS & FLY THROUGH RINGS!", 2.8);
   }
 
   // Sector 6 Special: SKYDIVE through 3 golden hoops onto a giant pile of RTX GPUs!
@@ -1284,8 +1294,8 @@
 
     if (game.keys.ArrowLeft) p.yaw+=2.2*dt; if (game.keys.ArrowRight) p.yaw-=2.2*dt;
     if (game.keys.ArrowUp) p.pitch=clamp(p.pitch+1.5*dt,-1.1,1.1); if (game.keys.ArrowDown) p.pitch=clamp(p.pitch-1.5*dt,-1.1,1.1);
-    p.crouching = !!(game.keys.ControlLeft || game.keys.ControlRight);
-    const sprinting = !p.crouching && !!(game.keys.ShiftLeft || game.keys.ShiftRight);
+    p.crouching = !!(game.keys.ShiftLeft || game.keys.ShiftRight);
+    const sprinting = !p.crouching && !!(game.keys.ControlLeft || game.keys.ControlRight);
     const spd = p.crouching ? 6.8 : (sprinting ? 23.0 : 14.2);
     p.eyeH += ((p.crouching?0.98:1.72) - p.eyeH) * Math.min(1, dt*12);
     let mx=0,mz=0; const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);
@@ -1420,14 +1430,23 @@
 
   function updateSky(dt) {
     const sk=game.sky, p=game.player; sk.t+=dt;
-    if(game.keys.KeyA||game.keys.ArrowLeft) sk.px-=18*dt; if(game.keys.KeyD||game.keys.ArrowRight) sk.px+=18*dt;
-    if(game.keys.KeyW||game.keys.ArrowUp) sk.py+=14*dt; if(game.keys.KeyS||game.keys.ArrowDown) sk.py-=14*dt;
-    sk.px=clamp(sk.px,-12,12); sk.py=clamp(sk.py,-5.5,6.5); p.x=sk.px; p.y=sk.py; p.z=0;
+    let ix=0, iy=0;
+    if(game.keys.KeyA||game.keys.ArrowLeft) ix-=1;
+    if(game.keys.KeyD||game.keys.ArrowRight) ix+=1;
+    if(game.keys.KeyW||game.keys.ArrowUp) iy+=1;
+    if(game.keys.KeyS||game.keys.ArrowDown) iy-=1;
+    sk.vx += (ix*21 - sk.vx) * Math.min(1, dt*8);
+    sk.vy += (iy*16 - sk.vy) * Math.min(1, dt*8);
+    sk.px=clamp(sk.px + sk.vx*dt, -13, 13);
+    sk.py=clamp(sk.py + sk.vy*dt, -5.2, 6.8);
+    sk.bank += (-sk.vx*0.015 - sk.bank) * Math.min(1, dt*7);
+    p.x=sk.px; p.y=sk.py; p.z=0;
     if(game.mouseDown) fireWeapon();
-    for(const c of sk.clouds){c.z+=20*dt;if(c.z>12){c.z=-150;c.x=rand(-38,38);c.y=rand(-12,12);}}
-    for(const r of sk.rings){r.z+=24*dt;if(!r.hit&&Math.abs(r.z)<2.2&&Math.hypot(r.x-p.x,r.y-p.y)<3.9){r.hit=true;sk.ringCount++;SFX.ring();game.credits+=50;game.score+=150;p.hp=Math.min(p.maxHp,p.hp+15);showToast("◎ RING! +₵50 CREDITS",0.9);}}
-    for(const dr of sk.drones){dr.flash=Math.max(0,dr.flash-dt);dr.z+=15*dt;if(dr.hp>0){dr.atkCd-=dt;if(dr.atkCd<=0&&dr.z<-6&&dr.z>-65){dr.atkCd=1.8;const dx=p.x-dr.x,dy=p.y-dr.y,dz=p.z-dr.z,l=Math.hypot(dx,dy,dz)||1;game.projectiles.push({fromPlayer:false,x:dr.x,y:dr.y,z:dr.z,vx:dx/l*26,vy:dy/l*26,vz:dz/l*26,dmg:9,col:"#f43f5e",r:0.35,life:3});}}}
-    sk.drones=sk.drones.filter(d=>d.hp>0&&d.z<10); updateProjectilesAndFx(dt,60,80);
+    for(const c of sk.clouds){c.z+=24*dt;if(c.z>14){c.z=-185;c.x=rand(-58,58);c.y=rand(-18,10);}}
+    for(const s of sk.streaks){s.z+=88*dt;if(s.z>6){s.z=-120;s.x=rand(-26,26);s.y=rand(-11,11);}}
+    for(const r of sk.rings){r.z+=27*dt;if(!r.hit&&Math.abs(r.z)<2.5&&Math.hypot(r.x-p.x,r.y-p.y)<4.2){r.hit=true;sk.ringCount++;SFX.ring();game.credits+=50;game.score+=150;p.hp=Math.min(p.maxHp,p.hp+15);showToast("◎ BOOST RING! +₵50 CREDITS",0.9);}}
+    for(const dr of sk.drones){dr.flash=Math.max(0,dr.flash-dt);dr.z+=17*dt;dr.x+=Math.sin(game.time*2.1+dr.sway)*3.2*dt;if(dr.hp>0){dr.atkCd-=dt;if(dr.atkCd<=0&&dr.z<-6&&dr.z>-72){dr.atkCd=1.75;const dx=p.x-dr.x,dy=p.y-dr.y,dz=p.z-dr.z,l=Math.hypot(dx,dy,dz)||1;game.projectiles.push({fromPlayer:false,x:dr.x,y:dr.y,z:dr.z,vx:dx/l*28,vy:dy/l*28,vz:dz/l*28,dmg:9,col:"#f43f5e",r:0.32,life:3});}}}
+    sk.drones=sk.drones.filter(d=>d.hp>0&&d.z<10); updateProjectilesAndFx(dt,64,86);
     if(sk.t>=sk.duration){
       if (sk.nextMode === "deploy") {
         if (sk.destLevel === 5) startSkydiveTaiwan();
@@ -1442,32 +1461,75 @@
   function updateHqHub(dt) {
     const p = game.player;
     if (game.keys.ArrowLeft) p.yaw += 2.2*dt; if (game.keys.ArrowRight) p.yaw -= 2.2*dt;
-    if (game.keys.ArrowUp) p.pitch = clamp(p.pitch+1.5*dt, -0.9, 0.9); if (game.keys.ArrowDown) p.pitch = clamp(p.pitch-1.5*dt, -0.9, 0.9);
-    const sprinting = !!(game.keys.ShiftLeft || game.keys.ShiftRight);
-    const spd = sprinting ? 21.0 : 13.4;
+    if (game.keys.ArrowUp) p.pitch = clamp(p.pitch+1.5*dt, -0.95, 0.95); if (game.keys.ArrowDown) p.pitch = clamp(p.pitch-1.5*dt, -0.95, 0.95);
+    // Swapped controls: Left Shift = Sneak/Crouch, Ctrl = Sprint!
+    p.crouching = !!(game.keys.ShiftLeft || game.keys.ShiftRight);
+    const sprinting = !p.crouching && !!(game.keys.ControlLeft || game.keys.ControlRight);
+    const spd = p.crouching ? 7.4 : (sprinting ? 24.0 : 14.8);
+    p.eyeH += ((p.crouching ? 1.02 : 1.72) - p.eyeH) * Math.min(1, dt*12);
     let mx=0, mz=0; const fx=-Math.sin(p.yaw), fz=-Math.cos(p.yaw), rx=Math.cos(p.yaw), rz=-Math.sin(p.yaw);
     if (game.keys.KeyW){mx+=fx;mz+=fz;} if (game.keys.KeyS){mx-=fx;mz-=fz;} if (game.keys.KeyD){mx+=rx;mz+=rz;} if (game.keys.KeyA){mx-=rx;mz-=rz;}
-    const ml = Math.hypot(mx,mz); if (ml>0){p.x+=mx/ml*spd*dt; p.z+=mz/ml*spd*dt; p.bobT+=dt*10;}
-    if (p.z < -20 && p.z > -44) {
-      if (Math.abs(p.x) <= 7.5) p.y = clamp((-20 - p.z) / 24 * 12, 0, 12);
-      else p.z = (p.y < 6 ? -20 : -44);
-    } else if (p.z <= -44) {
-      p.y = 12; p.x = clamp(p.x, -44, 44); p.z = clamp(p.z, -98, -44);
+    const ml = Math.hypot(mx,mz); if (ml>0){p.x+=mx/ml*spd*dt; p.z+=mz/ml*spd*dt; if(p.onGround) p.bobT+=dt*(sprinting?14:(p.crouching?6:10));}
+
+    // Determine exact floor height (underground y=0, grand staircase ramp y=0->12, topside airbase y=12!)
+    let floorY = 0;
+    if (p.z < -22 && p.z > -50) {
+      if (Math.abs(p.x) <= 8.5) {
+        floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
+      } else {
+        p.z = (p.y < 6 ? -22 : -50);
+        floorY = (p.y < 6 ? 0 : 12);
+      }
+    } else if (p.z <= -50) {
+      floorY = 12;
+      p.x = clamp(p.x, -74, 74);
+      p.z = clamp(p.z, -172, -50);
     } else {
-      p.y = 0; p.x = clamp(p.x, -34, 34); p.z = clamp(p.z, -20, 44);
+      floorY = 0;
+      p.x = clamp(p.x, -44.2, 55.5); // West wall stops cleanly in front of jail laser bars (-45.8)!
+      p.z = clamp(p.z, -41.5, 57.5);
+      // Keep player outside Joe's bed collision box so you don't clip through the mattress
+      if (p.x > 40.5 && p.x < 50.5 && p.z > 40.8 && p.z < 47.2) {
+        const dxL = Math.abs(p.x - 40.5), dzT = Math.abs(p.z - 40.8), dzB = Math.abs(p.z - 47.2);
+        if (dxL < dzT && dxL < dzB) p.x = 40.5;
+        else if (dzT < dzB) p.z = 40.8;
+        else p.z = 47.2;
+      }
+      // Jail security bulkhead divider wall (x=-22, doorway open z in [-6, +18])
+      if (Math.abs(p.x - (-22)) < 1.1 && (p.z < -6 || p.z > 18)) {
+        p.x = (p.x < -22 ? -23.1 : -20.9);
+      }
+      // Bedroom enclosure walls (x=[34,54], z=[35,53], doorway open on West side z in [41,47])
+      if (Math.abs(p.x - 34) < 0.85 && p.z > 35 && p.z < 53 && (p.z < 41 || p.z > 47)) {
+        p.x = (p.x < 34 ? 33.15 : 34.85);
+      }
+      if (Math.abs(p.z - 35) < 0.85 && p.x > 34 && p.x < 55) p.z = (p.z < 35 ? 34.15 : 35.85);
+      if (Math.abs(p.z - 53) < 0.85 && p.x > 34 && p.x < 55) p.z = (p.z < 53 ? 52.15 : 53.85);
     }
-    p.eyeH = 1.72;
+
+    // Real SPACE Jump + Gravity Physics in C.L.A.U.D.E. HQ!
+    if (game.keys.Space && p.onGround) { p.vy = 10.8; p.onGround = false; p.crouching = false; SFX.jump(); }
+    p.vy -= 26 * dt;
+    p.y += p.vy * dt;
+    if (p.y <= floorY) { p.y = floorY; p.vy = 0; p.onGround = true; }
+    else if (p.y > floorY + 0.35) p.onGround = false;
+    // Keep head below underground ceiling slab (y=11.0) except inside the open stairwell shaft
+    const inShaft = (p.z < -21 && p.z > -51 && Math.abs(p.x) <= 9.5);
+    if (!inShaft && p.y < 10 && p.y + p.eyeH > 10.35) { p.y = 10.35 - p.eyeH; if (p.vy > 0) p.vy = 0; }
+
     game.nearInteract = null;
-    if (p.y < 3 && Math.hypot(p.x - 23, p.z - (-2)) < 5.8) game.nearInteract = { kind:"dario" };
-    else if (p.y > 9 && Math.hypot(p.x, p.z - (-66)) < 7.8) game.nearInteract = { kind:"plane" };
-    else if (p.y < 3 && Math.hypot(p.x - (-7.5), p.z - 14) < 3.6) game.nearInteract = { kind:"elev_up" };
-    else if (p.y > 9 && Math.hypot(p.x - (-10), p.z - (-50)) < 4.0) game.nearInteract = { kind:"elev_dn" };
+    if (p.y < 4 && Math.hypot(p.x - 42, p.z - (-26)) < 6.4) game.nearInteract = { kind:"dario" };
+    else if (p.y < 4 && Math.hypot(p.x - 42, p.z - 2) < 6.4) game.nearInteract = { kind:"armory" };
+    else if (p.y > 9 && Math.hypot(p.x, p.z - (-80)) < 11.5) game.nearInteract = { kind:"plane" };
+    else if (p.y < 4 && Math.hypot(p.x - (-12), p.z - 16) < 4.2) game.nearInteract = { kind:"elev_up" };
+    else if (p.y > 9 && Math.hypot(p.x - (-14), p.z - (-58)) < 4.6) game.nearInteract = { kind:"elev_dn" };
     const prEl = document.getElementById("interactPrompt");
     if (game.nearInteract) {
-      prEl.textContent = game.nearInteract.kind==="plane" ? `[E] BOARD STEALTH JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!` :
-                         (game.nearInteract.kind==="elev_up" ? "[E] ELEVATOR UP TO HANGAR 01" :
-                         (game.nearInteract.kind==="elev_dn" ? "[E] ELEVATOR DOWN TO UNDERGROUND AGENCY" :
-                         (game.metDario ? "[E] TALK TO CEO DARIO • OPEN GUNSMITH & ARMORY" : "[E] MEET CEO DARIO AMODEI (START BRIEFING)")));
+      prEl.textContent = game.nearInteract.kind==="plane" ? `[E] BOARD GULFSTREAM JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!` :
+                         (game.nearInteract.kind==="elev_up" ? "[E] ELEVATOR UP TO HANGAR 01 AIRBASE" :
+                         (game.nearInteract.kind==="elev_dn" ? "[E] ELEVATOR DOWN TO SUB-LEVEL 4B HQ" :
+                         (game.nearInteract.kind==="armory" ? "[E] OPEN ARMORY & GUNSMITH WORKBENCH" :
+                         (game.metDario ? "[E] TALK TO CEO DARIO • OPEN GUNSMITH & ARMORY" : "[E] MEET CEO DARIO AMODEI (START BRIEFING)"))));
       prEl.classList.remove("hidden");
     } else prEl.classList.add("hidden");
   }
@@ -1728,118 +1790,313 @@
     const bg=isSky?[0.16,0.34,0.62]:lv.sky, fog=isSky?[0.32,0.52,0.78]:lv.fog;
     gl.clearColor(bg[0],bg[1],bg[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const sh=game.shakeT>0?Math.sin(game.time*48)*game.shakeT*0.18:0;
-    const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ShiftLeft||game.keys.ShiftRight)&&game.mode==="playing"?1.12:1.02);
+    const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ControlLeft||game.keys.ControlRight)&&game.mode==="playing"?1.12:1.02);
 
     if (game.mode === "hq_hub") {
       const upTop = p.y > 6;
-      const bgH = upTop ? [0.12,0.18,0.32] : [0.04,0.08,0.15];
+      const bgH = upTop ? [0.18,0.25,0.40] : [0.09,0.14,0.22];
+      const fogH = upTop ? [0.68,0.52,0.46] : [0.11,0.16,0.25];
       gl.clearColor(bgH[0],bgH[1],bgH[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      const cam=[p.x, p.y+p.eyeH+Math.sin(p.bobT)*0.04, p.z], d=getAimDir();
-      curVP=M4.mul(M4.persp(1.02,w/h,0.2,280),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
-      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,upTop?0.52:0.46,upTop?0.54:0.48,upTop?0.64:0.56); gl.uniform3f(L.uFog,...bgH); gl.uniform1f(L.uFogD,upTop?0.005:0.010);
+      const cam=[p.x, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.04:0), p.z], d=getAimDir();
+      curVP=M4.mul(M4.persp(1.02,w/h,0.2,360),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
+      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,upTop?0.62:0.64,upTop?0.58:0.66,upTop?0.62:0.74); gl.uniform3f(L.uFog,...fogH); gl.uniform1f(L.uFogD,upTop?0.0028:0.0046);
 
-      // SUB-LEVEL 4B: UNDERGROUND AGENCY (y = 0, 72x68)
-      drawPrim(PRIM.box,M4.trs(0,-0.5,12,0,0,0,72,1,68),"#fff",{tex:FLOOR_TEX.datacenter,uvS:12});
-      for(const [wx,wz,sx,sz] of [[-36,12,1.2,68],[36,12,1.2,68],[0,46,72,1.2],[-22,-22,28,1.2],[22,-22,28,1.2]]) {
-        drawPrim(PRIM.box,M4.trs(wx,5.0,wz,0,0,0,sx,10,sz),"#122031",{rough:0.7});
+      // =========================================================================
+      // SUB-LEVEL 4B: MASSIVE FULLY ENCLOSED UNDERGROUND AGENCY (116 x 104, y=0)
+      // =========================================================================
+      drawPrim(PRIM.box,M4.trs(0,-0.5,8,0,0,0,118,1,106),"#fff",{tex:FLOOR_TEX.datacenter,uvS:18});
+      // Bright solid concrete outer perimeter walls (h=11.4m, ZERO missing walls!)
+      for(const [wx,wz,sx,sz] of [
+        [-58,  8, 1.8,106],  // West outer wall
+        [ 58,  8, 1.8,106],  // East outer wall
+        [  0, 60, 118,1.8],  // South outer wall (behind spawn)
+        [-34,-44,  49,1.8],  // North-West wall (left of grand stairs)
+        [ 34,-44,  49,1.8],  // North-East wall (right of grand stairs)
+      ]) {
+        drawPrim(PRIM.box,M4.trs(wx,5.7,wz,0,0,0,sx,11.4,sz),"#334861",{rough:0.72});
+        // Crisp horizontal architectural trim bands so walls stand out brightly!
+        drawPrim(PRIM.box,M4.trs(wx,0.4,wz,0,0,0,sx+0.15,0.8,sz+0.15),"#1e2c3d",{met:0.5});
+        drawPrim(PRIM.box,M4.trs(wx,5.6,wz,0,0,0,sx+0.16,0.35,sz+0.16),"#38bdf8",{em:"#38bdf8",emStr:0.55});
+        drawPrim(PRIM.box,M4.trs(wx,10.9,wz,0,0,0,sx+0.16,0.5,sz+0.16),"#94a3b8",{met:0.6});
       }
-      for (const gx of [-5.5, 5.5]) drawPrim(PRIM.box,M4.trs(gx,2.2,28,0,0,0,0.8,4.4,1.2),"#334155",{met:0.85});
-      drawPrim(PRIM.box,M4.trs(0,4.5,28,0,0,0,12,0.5,1.2),"#38bdf8",{em:"#38bdf8",emStr:1.1});
-      drawPrim(PRIM.box,M4.trs(0,7.2,-21,0,0,0,13,6.0,0.4),"#fff",{tex:SIGN_TEX.claude_hq});
-      drawPrim(PRIM.box,M4.trs(-7.5,0.12,14,0,0,0,3.2,0.24,3.2),"#22d3ee",{em:"#22d3ee",emStr:0.9});
-      drawPrim(PRIM.box,M4.trs(-7.5,2.6,14,0,0,0,0.4,5.2,0.4),"#38bdf8",{em:"#38bdf8",emStr:0.7});
-
-      // LEFT WING: SINISTER 6 CONTAINMENT JAIL (6 Laser-Barred Cells!)
-      for (let i=0; i<6; i++) {
-        const cx = -27, cz = 22 - i * 8.2, lvCell = LEVELS[i], caught = game.completed.has(i);
-        drawPrim(PRIM.box, M4.trs(cx, 0.08, cz, 0,0,0, 7.6, 0.16, 6.4), caught?"#0c2a22":"#22101a", { em:caught?"#10b981":"#f43f5e", emStr:0.25 });
-        drawPrim(PRIM.box, M4.trs(cx-3.6, 2.8, cz, 0,0,0, 0.5, 5.6, 6.4), "#1e293b", { met:0.7 });
-        drawPrim(PRIM.box, M4.trs(cx, 5.5, cz, 0,0,0, 7.6, 0.4, 6.4), "#1e293b", { met:0.7 });
-        for (const bz of [-2.4,-1.2,0,1.2,2.4]) {
-          drawPrim(PRIM.cyl, M4.trs(cx+3.6, 2.7, cz+bz, 0,0,0, 0.10, 5.3, 0.10), caught?"#22d3ee":"#f43f5e", { em:caught?"#22d3ee":"#f43f5e", emStr:1.25 });
+      // Vertical structural pilasters along South, East & North walls
+      for (const px of [-46,-32,-18,-4,10,24,38,52]) {
+        drawPrim(PRIM.box,M4.trs(px,5.7,58.8,0,0,0,1.4,11.4,1.2),"#435a75",{met:0.45});
+        if (Math.abs(px) > 12) drawPrim(PRIM.box,M4.trs(px,5.7,-42.8,0,0,0,1.4,11.4,1.2),"#435a75",{met:0.45});
+      }
+      for (const pz of [-32,-16,0,16,32,48]) {
+        drawPrim(PRIM.box,M4.trs(56.8,5.7,pz,0,0,0,1.2,11.4,1.4),"#435a75",{met:0.45});
+      }
+      // FULLY ENCLOSED UNDERGROUND CEILING (y=11.4) with open stairwell shaft (x in [-10,10], z in [-44,-22])
+      drawPrim(PRIM.box,M4.trs(-34,11.4,  8,0,0,0,49,0.8,106),"#2a3b50",{rough:0.8});
+      drawPrim(PRIM.box,M4.trs( 34,11.4,  8,0,0,0,49,0.8,106),"#2a3b50",{rough:0.8});
+      drawPrim(PRIM.box,M4.trs(  0,11.4, 19,0,0,0,21,0.8, 82),"#2a3b50",{rough:0.8});
+      // Overhead glowing LED light panel strips across the ceiling!
+      for (let lz = -34; lz <= 50; lz += 14) {
+        for (const lx of [-34, 0, 34]) {
+          if (lx === 0 && lz < -18) continue;
+          drawPrim(PRIM.box,M4.trs(lx,10.92,lz,0,0,0,11.5,0.18,1.5),"#e0f2fe",{em:"#bae6fd",emStr:0.95});
         }
+      }
+      // Directional glowing floor guide strips from Spawn Lobby!
+      drawPrim(PRIM.box,M4.trs(  0,0.03, 14,0,0,0, 1.4,0.06,68),"#22d3ee",{em:"#22d3ee",emStr:0.55});
+      drawPrim(PRIM.box,M4.trs(-18,0.03,  6,0,0,0,34,0.06, 1.2),"#fb7185",{em:"#fb7185",emStr:0.55});
+      drawPrim(PRIM.box,M4.trs( 20,0.03,-16,0,0,0,36,0.06, 1.2),"#fbbf24",{em:"#fbbf24",emStr:0.55});
+      drawPrim(PRIM.box,M4.trs( 18,0.03, 44,0,0,0,32,0.06, 1.2),"#60a5fa",{em:"#60a5fa",emStr:0.5});
+
+      // ZONE A: SECURITY RECEPTION & CHECKPOINT LOBBY (z=28..56)
+      drawPrim(PRIM.box,M4.trs(0,0.72,40,0,0,0,9.5,1.44,2.2),"#1e2e40",{met:0.55});
+      drawPrim(PRIM.box,M4.trs(0,1.46,40,0,0,0,9.8,0.14,2.5),"#38bdf8",{em:"#38bdf8",emStr:0.65});
+      for (const gx of [-6.5, 6.5]) {
+        drawPrim(PRIM.box,M4.trs(gx,2.3,32,0,0,0,0.85,4.6,1.3),"#475569",{met:0.85});
+        drawPrim(PRIM.box,M4.trs(gx,2.3,32,0,0,0,0.22,3.8,1.38),"#34d399",{em:"#34d399",emStr:0.6});
+      }
+      drawPrim(PRIM.box,M4.trs(0,4.7,32,0,0,0,14.2,0.55,1.4),"#38bdf8",{em:"#38bdf8",emStr:1.05});
+      drawPrim(PRIM.box,M4.trs(0,7.8,-43.0,0,0,0,16.5,6.8,0.5),"#fff",{tex:SIGN_TEX.claude_hq});
+      // Lobby benches & potted plants
+      for (const bx of [-14, 14]) {
+        drawPrim(PRIM.box,M4.trs(bx,0.45,46,0,0,0,5.2,0.9,1.8),"#334155",{rough:0.6});
+        drawPrim(PRIM.box,M4.trs(bx,0.92,46,0,0,0,4.8,0.18,1.5),"#1d4ed8",{rough:0.75});
+        drawPrim(PRIM.cyl,M4.trs(bx,0.65,36,0,0,0,1.5,1.3,1.5),"#475569",{rough:0.6});
+        drawPrim(PRIM.sphere,M4.trs(bx,1.9,36,0,0,0,2.2,2.4,2.2),"#15803d",{rough:0.85});
+      }
+
+      // CENTRAL COMMAND OPS WAR ROOM & ELEVATOR (x in [-18,18], z in [-18,22])
+      drawPrim(PRIM.cyl,M4.trs(0,0.55,4,0,0,0,9.2,1.1,9.2),"#1e2e40",{met:0.7});
+      drawPrim(PRIM.torus,M4.trs(0,1.18,4,Math.PI/2,0,game.time*0.6,4.5,4.5,1.4),"#38bdf8",{em:"#38bdf8",emStr:0.9});
+      drawPrim(PRIM.sphere,M4.trs(0,2.85+Math.sin(game.time*2)*0.12,4,0,game.time*0.5,0,2.4,2.4,2.4),"#0ea5e9",{em:"#38bdf8",emStr:0.65,alpha:0.45});
+      drawPrim(PRIM.torus,M4.trs(0,2.85+Math.sin(game.time*2)*0.12,4,Math.PI/2-0.35,game.time*0.9,0,1.85,1.85,0.6),"#fbbf24",{em:"#fbbf24",emStr:1.0});
+      // Elevator shaft frame (-12, 16)
+      drawPrim(PRIM.box,M4.trs(-12,0.14,16,0,0,0,4.2,0.28,4.2),"#22d3ee",{em:"#22d3ee",emStr:0.9});
+      drawPrim(PRIM.box,M4.trs(-12,5.6,16,0,0,0,0.45,11.2,0.45),"#38bdf8",{em:"#38bdf8",emStr:0.7});
+      drawPrim(PRIM.box,M4.trs(-14.2,3.4,16,0,0,0,0.4,6.8,4.2),"#475569",{met:0.75});
+
+      // =========================================================================
+      // ZONE B: HIGH-SECURITY SINISTER 6 CONTAINMENT JAIL BLOCK (West Wing!)
+      // Bulkhead divider wall at x=-22 (doorway open z in [-6, +18])
+      // =========================================================================
+      for (const [bz, bLen] of [[-25, 38], [39, 42]]) {
+        drawPrim(PRIM.box,M4.trs(-22,5.7,bz,0,0,0,1.3,11.4,bLen),"#3b4e66",{met:0.45});
+        drawPrim(PRIM.box,M4.trs(-22,5.6,bz,0,0,0,1.45,0.35,bLen),"#f43f5e",{em:"#f43f5e",emStr:0.65});
+      }
+      drawPrim(PRIM.box,M4.trs(-22,8.6,6,0,0,0,1.4,5.6,24.4),"#3b4e66",{met:0.45});
+      drawPrim(PRIM.box,M4.trs(-22,5.85,6,0,0,0,1.55,0.45,24.6),"#f43f5e",{em:"#f43f5e",emStr:1.0});
+      // Security Guard Desk inside jail entrance
+      drawPrim(PRIM.box,M4.trs(-28,0.68,6,0,0,0,2.8,1.36,5.8),"#27384d",{met:0.65});
+      drawPrim(PRIM.box,M4.trs(-28,1.65,6,0,0,0,0.2,0.9,2.2),"#38bdf8",{em:"#38bdf8",emStr:0.9});
+
+      // 6 ULTRA-SECURE, FULLY ENCLOSED, DIVIDED JAIL CELLS (7.4m tall!)
+      for (let i=0; i<6; i++) {
+        const cx = -51.5, cz = 34 - i * 11.5, lvCell = LEVELS[i], caught = game.completed.has(i);
+        const col = caught ? "#22d3ee" : "#f43f5e";
+        const cellW = 10.6, cellD = 11.0, cellH = 7.4;
+        // Bright concrete raised cell floor (top y=0.18) so RAM Altman's pins & feet pop cleanly!
+        drawPrim(PRIM.box, M4.trs(cx, 0.09, cz, 0,0,0, cellD, 0.18, cellW), "#5b6b7f", { rough:0.68 });
+        drawPrim(PRIM.box, M4.trs(-46.15, 0.22, cz, 0,0,0, 0.36, 0.44, cellW+0.6), "#334155", { met:0.65 }); // Front kick curb
+        drawPrim(PRIM.box, M4.trs(-46.15, 0.20, cz, 0,0,0, 0.42, 0.08, cellW), col, { em:col, emStr:0.8 });
+        // Solid concrete back wall + solid steel DIVIDING side walls (ZERO gaps between cells!)
+        drawPrim(PRIM.box, M4.trs(-56.8, cellH*0.5, cz, 0,0,0, 0.8, cellH, cellW+1.2), "#3a4d64", { rough:0.7 });
+        drawPrim(PRIM.box, M4.trs(cx, cellH*0.5, cz - cellW*0.5 - 0.45, 0,0,0, cellD+0.8, cellH, 0.9), "#2c3d52", { met:0.55 });
+        if (i === 0) drawPrim(PRIM.box, M4.trs(cx, cellH*0.5, cz + cellW*0.5 + 0.45, 0,0,0, cellD+0.8, cellH, 0.9), "#2c3d52", { met:0.55 });
+        // Cell heavy concrete ceiling + overhead glowing interior light panel + front bulkhead header!
+        drawPrim(PRIM.box, M4.trs(cx, cellH + 0.35, cz, 0,0,0, cellD+1.0, 0.7, cellW+1.2), "#263547", { met:0.55 });
+        drawPrim(PRIM.box, M4.trs(cx, cellH - 0.08, cz, 0,0,0, 5.5, 0.16, 2.2), "#e0f2fe", { em:caught?"#a5f3fc":"#fecdd3", emStr:0.95 });
+        drawPrim(PRIM.box, M4.trs(-46.0, 6.7, cz, 0,0,0, 0.85, 1.5, cellW+1.2), "#2c3d52", { met:0.7 });
+        drawPrim(PRIM.box, M4.trs(-45.55, 6.1, cz, 0,0,0, 0.18, 0.24, cellW), col, { em:col, emStr:1.15 });
+        // Reinforced vertical steel corner jambs + external KEYPAD lock console + beacon!
+        for (const pz of [cz - cellW*0.5, cz + cellW*0.5]) {
+          drawPrim(PRIM.box, M4.trs(-46.0, cellH*0.5, pz, 0,0,0, 0.85, cellH, 0.75), "#334155", { met:0.8 });
+        }
+        drawPrim(PRIM.box, M4.trs(-45.4, 1.5, cz + cellW*0.5, 0,0,0, 0.28, 0.75, 0.48), "#1e293b", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(-45.22, 1.62, cz + cellW*0.5, 0,0,0, 0.08, 0.32, 0.26), caught?"#34d399":"#f43f5e", { em:caught?"#34d399":"#f43f5e", emStr:1.4 });
+        // Dense vertical + horizontal glowing LASER SECURITY BAR GRID!
+        for (let b = -4; b <= 4; b++) {
+          drawPrim(PRIM.cyl, M4.trs(-46.0, 3.2, cz + b*1.12, 0,0,0, 0.11, 5.8, 0.11), col, { em:col, emStr:1.25 });
+        }
+        for (const hy of [1.8, 3.6, 5.2]) {
+          drawPrim(PRIM.box, M4.trs(-46.0, hy, cz, 0,0,0, 0.16, 0.14, cellW), col, { em:col, emStr:0.95 });
+        }
+        // Translucent reinforced force-field containment glass!
+        drawPrim(PRIM.box, M4.trs(-46.0, 3.2, cz, 0,0,0, 0.08, 5.7, cellW-0.1), col, { em:col, emStr:0.55, alpha:0.15 });
+        // Steel prison bunk & bench mounted to back wall
+        drawPrim(PRIM.box, M4.trs(-54.6, 0.75, cz - 2.8, 0,0,0, 2.2, 0.22, 3.4), "#64748b", { met:0.7 });
+        drawPrim(PRIM.box, M4.trs(-54.6, 0.92, cz - 2.8, 0,0,0, 2.0, 0.14, 3.2), "#94a3b8", { rough:0.8 });
+        // Prisoners seated cleanly at y = 0.18 (top of concrete slab!)
         if (caught) {
           const mk = (i===3 && MODELS.elon_dead_bird) ? "elon_dead_bird" : lvCell.bossKey;
-          drawCustomModel(mk, cx, 0.16, cz, Math.PI/2, i===2 && MODELS.zuck_mega_mech ? 1.10 : 1.32, 0, 0);
+          drawCustomModel(mk, -50.6, 0.18, cz + (i===1?-1.1:0.2), Math.PI/2, i===2 && MODELS.zuck_mega_mech ? 1.15 : 1.38, 0, 0);
         }
         if (i === 1 && game.trophies.has("PALM BEACH PETE") && MODELS.palm_beach_pete) {
-          drawCustomModel("palm_beach_pete", cx, 0.16, cz + 1.85, Math.PI/2 - 0.25, 1.15, 0, 0);
+          drawCustomModel("palm_beach_pete", -49.8, 0.18, cz + 2.4, Math.PI/2 - 0.25, 1.18, 0, 0);
         }
       }
 
-      // RIGHT WING: INTELLIGENCE OFFICES, DESKS, MONITORS & DIVIDER WALLS!
-      for (const oz of [16, 4, -8]) {
-        drawPrim(PRIM.box, M4.trs(22, 1.6, oz+5.2, 0,0,0, 14, 3.2, 0.35), "#233447", { met:0.5 });
-        drawPrim(PRIM.box, M4.trs(23, 0.65, oz, 0,0,0, 4.4, 1.3, 2.0), "#1c2a3a", { met:0.4 });
-        drawPrim(PRIM.box, M4.trs(23, 1.65, oz-0.5, 0,0,0, 1.8, 0.9, 0.14), "#38bdf8", { em:"#38bdf8", emStr:1.0 });
-        drawPrim(PRIM.box, M4.trs(23, 0.55, oz+1.4, 0,0,0, 0.9, 1.1, 0.9), "#334155");
+      // =========================================================================
+      // ZONE D: EAST WING — ANALYST OFFICES, ARMORY VAULT & GLASS CEO OFFICE!
+      // =========================================================================
+      // Analyst cubicle cluster (x=24..46, z=16..30)
+      for (const oz of [26, 16]) {
+        for (const ox of [27, 39]) {
+          drawPrim(PRIM.box, M4.trs(ox, 1.25, oz+3.6, 0,0,0, 9.2, 2.5, 0.35), "#415670", { rough:0.6 });
+          drawPrim(PRIM.box, M4.trs(ox, 0.65, oz, 0,0,0, 4.8, 1.3, 2.0), "#27384d", { met:0.45 });
+          drawPrim(PRIM.box, M4.trs(ox-0.9, 1.68, oz-0.45, 0,0,0, 1.5, 0.85, 0.14), "#38bdf8", { em:"#38bdf8", emStr:0.95 });
+          drawPrim(PRIM.box, M4.trs(ox+0.9, 1.68, oz-0.45, 0,0,0, 1.5, 0.85, 0.14), "#22d3ee", { em:"#22d3ee", emStr:0.8 });
+          drawPrim(PRIM.box, M4.trs(ox, 0.55, oz+1.45, 0,0,0, 1.0, 1.1, 1.0), "#1e293b");
+        }
       }
-      drawPrim(PRIM.box,M4.trs(26,1.8,-17,0,0,0,8.5,3.6,1.2),"#1c2a3a",{met:0.8});
-      for (let wi=0; wi<6; wi++) drawPrim(PRIM.box,M4.trs(22.6+wi*1.3,1.8,-16.2,0,0,0,0.45,0.4,0.95),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:0.95});
-      if (game.trophies.has("JOE BIDEN SAVED") && MODELS.joe_biden_pj) {
-        drawPrim(PRIM.box, M4.trs(20, 0.25, 32, 0,0,0, 5.5, 0.5, 5.5), "#1e3a5f", { em:"#38bdf8", emStr:0.2 });
-        drawCustomModel("joe_biden_pj", 20, 0.85, 32, -0.6, 1.25, 0, 0, -1.46);
+      // Armory / Gunsmith Vault (x=30..56, z=-10..+11)
+      drawPrim(PRIM.box,M4.trs(42,0.06,2,0,0,0,22,0.12,18),"#223144",{rough:0.6});
+      drawPrim(PRIM.box,M4.trs(52,2.6,2,0,0,0,1.6,5.2,13.5),"#253548",{met:0.8});
+      for (let wi=0; wi<6; wi++) {
+        drawPrim(PRIM.box,M4.trs(50.9,2.7,-3.6+wi*1.45,0,0,0,0.45,0.42,1.15),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:1.05});
       }
+      drawPrim(PRIM.box,M4.trs(42,0.72,2,0,0,0,5.2,1.44,2.4),"#1c2a3a",{met:0.75});
+      drawPrim(PRIM.box,M4.trs(42,1.48,2,0,0,0,4.8,0.12,2.0),"#fbbf24",{em:"#fbbf24",emStr:0.9});
+      drawPrim(PRIM.box,M4.trs(36,0.65,-3.5,0,0,0,2.2,1.3,1.8),"#4d596b",{met:0.6});
+      drawPrim(PRIM.box,M4.trs(36,0.65, 7.5,0,0,0,2.2,1.3,1.8),"#3f5443",{met:0.6});
 
-      // RIGHT WING EXECUTIVE OFFICE: CEO DARIO AMODEI & HOLO-DESK!
-      drawPrim(PRIM.box, M4.trs(23, 0.08, -2, 0,0,0, 12, 0.16, 10), "#10283d", { em:"#38bdf8", emStr:0.22 });
-      drawPrim(PRIM.box, M4.trs(23, 0.65, 0.6, 0,0,0, 4.8, 1.3, 1.5), "#162436", { met:0.75 });
-      drawPrim(PRIM.box, M4.trs(23, 1.32, 0.6, 0,0,0, 4.2, 0.08, 1.2), "#d97757", { em:"#d97757", emStr:0.95 });
+      // Executive Glass-Front Office: CEO DARIO AMODEI (x=30..56, z=-42..-12)
+      drawPrim(PRIM.box, M4.trs(43, 0.08, -27, 0,0,0, 26, 0.16, 28), "#1d354f", { rough:0.6 });
+      drawPrim(PRIM.box, M4.trs(43, 0.17, -27, 0,0,0, 12, 0.04, 12), "#8c2d23", { rough:0.85 }); // Executive rug!
+      // Glass front wall + doorway + solid side wall
+      drawPrim(PRIM.box, M4.trs(30, 3.0, -34, 0,0,0, 0.25, 6.0, 14), "#7dd3fc", { em:"#38bdf8", emStr:0.35, alpha:0.16 });
+      drawPrim(PRIM.box, M4.trs(30, 6.0, -27, 0,0,0, 0.65, 0.55, 29), "#334155", { met:0.8 });
+      drawPrim(PRIM.box, M4.trs(43, 0.72, -23.0, 0,0,0, 6.2, 1.44, 1.9), "#3d2b1f", { rough:0.45 }); // Walnut desk
+      drawPrim(PRIM.box, M4.trs(43, 1.48, -23.0, 0,0,0, 5.6, 0.08, 1.4), "#d97757", { em:"#d97757", emStr:0.85 });
       if (!game.metDario) {
-        drawPrim(PRIM.torus, M4.trs(23, 0.25 + Math.sin(game.time*3)*0.12, 2.8, Math.PI/2, 0, game.time*2.2, 2.0, 2.0, 1.2), "#fbbf24", { em:"#fbbf24", emStr:1.3 });
+        drawPrim(PRIM.torus, M4.trs(42, 0.28 + Math.sin(game.time*3)*0.12, -19.8, Math.PI/2, 0, game.time*2.2, 2.2, 2.2, 1.2), "#fbbf24", { em:"#fbbf24", emStr:1.3 });
       }
-      drawCustomModel("dario_amodei", 23, 0.16, -2.0, Math.atan2(p.x-23, p.z-(-2)), 1.38, 0, 0);
+      drawCustomModel("dario_amodei", 42, 0.16, -26.0, Math.atan2(p.x-42, p.z-(-26)), 1.40, 0, 0);
+
+      // =========================================================================
+      // ZONE E: COZY ENCLOSED JOE BIDEN BEDROOM (x=34..56, z=35..53)!
+      // Warm cream plaster walls, wood floor, woven rug, full bedframe, headboard,
+      // pillows, tucked blue blanket, nightstands, glowing lamp & ice cream!
+      // =========================================================================
+      drawPrim(PRIM.box, M4.trs(45, 0.05, 44, 0,0,0, 22, 0.10, 18), "#7a583b", { rough:0.7 }); // Warm hardwood floor
+      drawPrim(PRIM.box, M4.trs(44, 0.11, 44, 0,0,0, 13.5, 0.04, 11.5), "#26466d", { rough:0.9 }); // Cozy woven navy rug
+      // Warm cream bedroom walls (height 6.0m) with doorway on West side (x=34, z in [41,47])
+      for (const [wx,wz,sx,sz] of [
+        [45, 35, 22, 0.8],   // North wall
+        [45, 53, 22, 0.8],   // South wall
+        [34, 38, 0.8, 6.4],  // West wall north half
+        [34, 50, 0.8, 6.4],  // West wall south half
+        [56.2, 44, 0.8, 18], // East inner wall
+      ]) {
+        drawPrim(PRIM.box, M4.trs(wx, 3.0, wz, 0,0,0, sx, 6.0, sz), "#d4c3aa", { rough:0.8 });
+        drawPrim(PRIM.box, M4.trs(wx, 0.25, wz, 0,0,0, sx+0.12, 0.5, sz+0.12), "#5c4028", { rough:0.6 }); // Wood baseboard
+      }
+      drawPrim(PRIM.box, M4.trs(34, 5.1, 44, 0,0,0, 0.9, 1.8, 6.6), "#d4c3aa", { rough:0.8 }); // Door header
+      // Bedroom framed painting above headboard + cozy warm ceiling lamp
+      drawPrim(PRIM.box, M4.trs(55.6, 3.8, 44, 0,0,0, 0.2, 2.2, 4.4), "#4a3321", { rough:0.5 });
+      drawPrim(PRIM.box, M4.trs(55.45, 3.8, 44, 0,0,0, 0.14, 1.75, 3.9), "#5fa8d3", { rough:0.6 });
+      drawPrim(PRIM.cyl, M4.trs(44, 6.0, 44, 0,0,0, 2.8, 0.25, 2.8), "#fef3c7", { em:"#fde68a", emStr:1.0 });
+      // Full Handcrafted Queen Bed (center x=45.6, z=44, headboard against x=49.8!)
+      drawPrim(PRIM.box, M4.trs(45.6, 0.34, 44, 0,0,0, 8.2, 0.48, 5.6), "#4b3220", { rough:0.5 }); // Bedframe base
+      drawPrim(PRIM.box, M4.trs(49.9, 1.55, 44, 0,0,0, 0.55, 3.1, 6.0), "#3e2718", { rough:0.45 }); // Tall dark walnut headboard
+      drawPrim(PRIM.box, M4.trs(49.55, 1.75, 44, 0,0,0, 0.24, 1.9, 5.1), "#7c6855", { rough:0.75 }); // Tufted cushion insert
+      drawPrim(PRIM.box, M4.trs(41.4, 0.80, 44, 0,0,0, 0.4, 1.6, 5.8), "#3e2718", { rough:0.45 }); // Footboard
+      // Crisp white mattress (top surface y = 1.04 EXACT!)
+      drawPrim(PRIM.box, M4.trs(45.6, 0.80, 44, 0,0,0, 7.6, 0.48, 5.2), "#f1f5f9", { rough:0.85 });
+      // Cozy sky-blue folded blanket draped across the lower end of the bed!
+      drawPrim(PRIM.box, M4.trs(43.2, 1.08, 44, 0,0,0, 2.8, 0.16, 5.36), "#60a5fa", { rough:0.85 });
+      drawPrim(PRIM.box, M4.trs(44.55, 1.09, 44, 0,0,0, 0.55, 0.20, 5.36), "#dbeafe", { rough:0.88 }); // Folded sheet cuff
+      // Two fluffy white pillows against the headboard
+      for (const pz of [42.8, 45.2]) {
+        drawPrim(PRIM.sphere, M4.trs(48.3, 1.24, pz, 0,0,0, 1.55, 0.46, 2.05), "#ffffff", { rough:0.9 });
+      }
+      // Two matching wooden nightstands flanking bed + glowing warm lamp + mini ice cream bowl!
+      for (const nz of [39.9, 48.1]) {
+        drawPrim(PRIM.box, M4.trs(48.4, 0.65, nz, 0,0,0, 1.9, 1.3, 1.9), "#4b3220", { rough:0.5 });
+        drawPrim(PRIM.box, M4.trs(47.4, 0.85, nz, 0,0,0, 0.16, 0.12, 0.55), "#d4af37", { met:0.85 }); // Drawer pull
+      }
+      // Lamp on north nightstand (z=39.9)
+      drawPrim(PRIM.cyl, M4.trs(48.4, 1.55, 39.9, 0,0,0, 0.28, 0.55, 0.28), "#d4af37", { met:0.8 });
+      drawPrim(PRIM.cyl, M4.trs(48.4, 2.15, 39.9, 0,0,0, 1.05, 0.85, 1.05), "#fde68a", { em:"#fbbf24", emStr:1.1 });
+      // Spare ice cream bowl on south nightstand (z=48.1)
+      drawPrim(PRIM.cyl, M4.trs(48.4, 1.44, 48.1, 0,0,0, 0.65, 0.28, 0.65), "#e0f2fe", { rough:0.35 });
+      drawPrim(PRIM.sphere, M4.trs(48.4, 1.66, 48.1, 0,0,0, 0.42, 0.36, 0.42), "#6ee7b7", { rough:0.7 }); // Mint chip scoop!
+      // Cozy armchair + side bookshelf
+      drawPrim(PRIM.box, M4.trs(39.0, 0.55, 50.0, 0,0,0, 2.4, 1.1, 2.2), "#335c67", { rough:0.85 });
+      drawPrim(PRIM.box, M4.trs(39.0, 1.25, 50.9, 0,0,0, 2.4, 1.4, 0.5), "#264653", { rough:0.85 });
+      drawPrim(PRIM.box, M4.trs(44.5, 2.1, 36.2, 0,0,0, 5.2, 4.2, 1.2), "#4b3220", { rough:0.55 });
+      // Ground Joe Biden FLUSH on the mattress (back sits at z=-0.25 -> after rx=-PI/2, y'=-0.25*1.25=-0.31 -> y=1.04+0.31-0.03=1.32)!
+      if (game.trophies.has("JOE BIDEN SAVED") && MODELS.joe_biden_pj) {
+        // Place rotated flat along X axis (head at pillow x=48.2, feet toward x=45.6, yaw=-PI/2)!
+        drawCustomModel("joe_biden_pj", 46.2, 1.32, 44.0, -Math.PI/2, 1.22, 0, 0, -Math.PI/2);
+      }
 
       // SOLDIERS & SECURITY GUARDS ON PATROL (Underground + Hangar!)
       if (MODELS.cfbi_agent) {
-        const gpat = Math.sin(game.time * 0.9) * 14;
-        drawCustomModel("cfbi_agent", -18, 0, gpat, Math.PI*(Math.cos(game.time*0.9)>0?0:1), 1.20, 0, 0);
-        drawCustomModel("cfbi_agent", -7.5, 0, 29, 0, 1.20, 0, 0);
-        drawCustomModel("cfbi_agent",  7.5, 0, 29, 0, 1.20, 0, 0);
-        drawCustomModel("cfbi_agent",  14,  0, -12, Math.PI*0.7, 1.20, 0, 0);
-        drawCustomModel("cfbi_agent", -12, 12, -62, 0, 1.22, 0, 0);
-        drawCustomModel("cfbi_agent",  12, 12, -62, 0, 1.22, 0, 0);
+        const gpat = Math.sin(game.time * 0.85) * 20;
+        drawCustomModel("cfbi_agent", -36, 0, gpat + 4, Math.PI*(Math.cos(game.time*0.85)>0?0:1), 1.22, 0, 0);
+        drawCustomModel("cfbi_agent", -8.5, 0, 33, 0, 1.22, 0, 0);
+        drawCustomModel("cfbi_agent",  8.5, 0, 33, 0, 1.22, 0, 0);
+        drawCustomModel("cfbi_agent",  24,  0, -24, -Math.PI*0.5, 1.22, 0, 0);
+        drawCustomModel("cfbi_agent", -16, 12, -74, 0, 1.25, 0, 0);
+        drawCustomModel("cfbi_agent",  16, 12, -74, 0, 1.25, 0, 0);
       }
 
-      // GRAND WALKABLE STAIRCASE (z = -20 -> -44, y = 0 -> 12)
-      for (let st=0; st<18; st++) {
-        const sy = (st + 0.5) * (12 / 18), sz = -20 - (st + 0.5) * (24 / 18);
-        drawPrim(PRIM.box, M4.trs(0, sy - 0.35, sz, 0,0,0, 14.4, 0.7, 1.55), "#1e2e40", { met:0.7 });
-        drawPrim(PRIM.box, M4.trs(-7.1, sy + 0.1, sz, 0,0,0, 0.25, 0.16, 1.55), "#38bdf8", { em:"#38bdf8", emStr:1.0 });
-        drawPrim(PRIM.box, M4.trs( 7.1, sy + 0.1, sz, 0,0,0, 0.25, 0.16, 1.55), "#38bdf8", { em:"#38bdf8", emStr:1.0 });
+      // GRAND WALKABLE STAIRCASE (z = -22 -> -50, y = 0 -> 12, width 16m!)
+      for (let st=0; st<22; st++) {
+        const sy = (st + 0.5) * (12 / 22), sz = -22 - (st + 0.5) * (28 / 22);
+        drawPrim(PRIM.box, M4.trs(0, sy - 0.35, sz, 0,0,0, 16.4, 0.7, 1.45), "#334155", { met:0.7 });
+        drawPrim(PRIM.box, M4.trs(-8.0, sy + 0.1, sz, 0,0,0, 0.3, 0.18, 1.45), "#38bdf8", { em:"#38bdf8", emStr:1.05 });
+        drawPrim(PRIM.box, M4.trs( 8.0, sy + 0.1, sz, 0,0,0, 0.3, 0.18, 1.45), "#38bdf8", { em:"#38bdf8", emStr:1.05 });
       }
+      // Staircase side safety walls
+      drawPrim(PRIM.box, M4.trs(-8.6, 6.0, -36, 0,0,0, 0.8, 12, 28), "#2c3f57", { met:0.5 });
+      drawPrim(PRIM.box, M4.trs( 8.6, 6.0, -36, 0,0,0, 0.8, 12, 28), "#2c3f57", { met:0.5 });
 
-      // TOPSIDE HANGAR 01, RUNWAY & CONTROL TOWER (y = 12!)
-      drawPrim(PRIM.box, M4.trs(0, 11.5, -74, 0,0,0, 96, 1.0, 62), "#fff", { tex:FLOOR_TEX.spacex, uvS:10 });
-      drawPrim(PRIM.box, M4.trs(-10, 12.12, -50, 0,0,0, 3.2, 0.24, 3.2), "#fbbf24", { em:"#fbbf24", emStr:0.9 });
-      for (const hz of [-50, -64, -78]) {
-        drawPrim(PRIM.box, M4.trs(-28, 19.5, hz, 0,0,0, 1.8, 15, 1.8), "#334155", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs( 28, 19.5, hz, 0,0,0, 1.8, 15, 1.8), "#334155", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs(0, 27, hz, 0,0,0, 58, 1.6, 2.2), "#243242", { met:0.8 });
+      // =========================================================================
+      // TOPSIDE HANGAR 01, RUNWAY, GULFSTREAM G650 JETS & CONTROL TOWER (y=12!)
+      // =========================================================================
+      drawPrim(PRIM.box, M4.trs(0, 11.5, -112, 0,0,0, 156, 1.0, 128), "#fff", { tex:FLOOR_TEX.spacex, uvS:16 });
+      // Topside sunset glow horizon panel far north behind runway!
+      drawPrim(PRIM.box, M4.trs(0, 56, -210, 0,0,0, 420, 90, 2), "#8fa8c2", { em:"#7ea0be", emStr:0.45 });
+      drawPrim(PRIM.box, M4.trs(0, 26, -206, 0,0,0, 420, 34, 2), "#f3a871", { em:"#f69b63", emStr:0.75 });
+      drawPrim(PRIM.sphere, M4.trs(-38, 30, -200, 0,0,0, 32, 32, 12), "#fff3d1", { em:"#ffd28a", emStr:1.25 });
+      // Elevator pad topside
+      drawPrim(PRIM.box, M4.trs(-14, 12.14, -58, 0,0,0, 4.2, 0.28, 4.2), "#fbbf24", { em:"#fbbf24", emStr:0.95 });
+      // MASSIVE STEEL HANGAR 01 ARCH BAYS
+      for (const hz of [-54, -72, -90, -108]) {
+        drawPrim(PRIM.box, M4.trs(-36, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs( 36, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(0, 32.0, hz, 0,0,0, 74, 2.0, 2.6), "#27374b", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(0, 30.8, hz, 0,0,0, 46, 0.35, 0.8), "#e0f2fe", { em:"#bae6fd", emStr:0.95 });
       }
-      drawPrim(PRIM.box, M4.trs(0, 28.5, -50, 0,0,0, 18, 7.6, 0.6), "#fff", { tex:SIGN_TEX.hangar_01 });
-      for (let rz=-52; rz>=-100; rz-=8) {
-        drawPrim(PRIM.box, M4.trs(-6, 12.08, rz, 0,0,0, 0.6, 0.16, 2.2), "#38bdf8", { em:"#38bdf8", emStr:1.2 });
-        drawPrim(PRIM.box, M4.trs( 6, 12.08, rz, 0,0,0, 0.6, 0.16, 2.2), "#38bdf8", { em:"#38bdf8", emStr:1.2 });
+      drawPrim(PRIM.box, M4.trs(0, 34.5, -54, 0,0,0, 22, 8.8, 0.7), "#fff", { tex:SIGN_TEX.hangar_01 });
+      // Runway centerline & edge approach lights stretching far north!
+      for (let rz=-64; rz>=-172; rz-=9) {
+        drawPrim(PRIM.box, M4.trs(-11, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
+        drawPrim(PRIM.box, M4.trs( 11, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
+        drawPrim(PRIM.box, M4.trs(  0, 12.06, rz, 0,0,0, 0.8, 0.10, 3.8), "#fbbf24", { em:"#fbbf24", emStr:0.8 });
       }
-      for (const [jx, jz, jc] of [[0, -66, "#22d3ee"], [-20, -68, "#fbbf24"]]) {
-        drawPrim(PRIM.box, M4.trs(jx, 14.0, jz, 0,0,0, 2.8, 1.5, 9.6), "#1c2636", { met:0.9 });
-        drawPrim(PRIM.box, M4.trs(jx, 13.8, jz+1.0, 0,0,0, 13.2, 0.35, 3.8), "#263348", { met:0.88 });
-        drawPrim(PRIM.box, M4.trs(jx, 14.7, jz-1.2, 0,0,0, 1.6, 0.9, 3.4), jc, { em:jc, emStr:0.85 });
-        drawPrim(PRIM.torus, M4.trs(jx, 14.0, jz+4.9, 0,0,game.time*5, 0.9, 0.9, 0.9), jc, { em:jc, emStr:1.4 });
+      // Hero Parked Gulfstream G650 Luxury Private Jet (MODELS.luxury_jet!)
+      if (MODELS.luxury_jet) {
+        drawCustomModel("luxury_jet", 0, 12.0, -82, Math.PI, 2.25, 0, 0);
+        // Boarding pulse ring & tiny airstair carpet
+        drawPrim(PRIM.torus, M4.trs(0, 12.16, -80, Math.PI/2, 0, game.time*1.5, 9.8, 9.8, 0.9), "#fbbf24", { em:"#fbbf24", emStr:0.85 });
+        // Second executive fleet Gulfstream parked west on apron!
+        drawCustomModel("luxury_jet", -42, 12.0, -118, Math.PI - 0.55, 2.0, 0, 0);
+      } else {
+        drawPrim(PRIM.box, M4.trs(0, 14.0, -82, 0,0,0, 2.8, 1.5, 9.6), "#cbd5e1", { met:0.9 });
       }
-      drawPrim(PRIM.box, M4.trs(20, 13.8, -68, 0,0,0, 3.2, 2.2, 6.6), "#131c18", { met:0.9 });
-      drawPrim(PRIM.box, M4.trs(20, 14.0, -65.8, 0,0,0, 2.8, 1.2, 2.4), "#76e63c", { em:"#76e63c", emStr:0.85 });
-      drawPrim(PRIM.box, M4.trs(20, 15.6, -68, 0, game.time*16, 0, 11.4, 0.18, 0.55), "#76e63c", { em:"#76e63c", emStr:1.0 });
-
-      // OUTSIDE AIR TRAFFIC CONTROL TOWER (34m tall) + RADAR DOMES!
-      drawPrim(PRIM.box, M4.trs(39, 25, -86, 0,0,0, 6.2, 26, 6.2), "#334155", { met:0.5 });
-      drawPrim(PRIM.cyl, M4.trs(39, 39.5, -86, 0,0,0, 11.8, 4.2, 11.8), "#38bdf8", { em:"#38bdf8", emStr:0.65 });
-      drawPrim(PRIM.cyl, M4.trs(39, 42.2, -86, 0,0,0, 13.0, 1.4, 13.0), "#1e293b", { met:0.8 });
-      drawPrim(PRIM.box, M4.trs(39, 45.2, -86, 0, game.time*1.6, 0, 7.6, 0.9, 0.6), "#fbbf24", { em:"#fbbf24", emStr:1.1 });
-      drawPrim(PRIM.sphere, M4.trs(39, 47.4, -86, 0,0,0, 1.6, 1.6, 1.6), "#f43f5e", { em:"#f43f5e", emStr:Math.sin(game.time*5)>0?1.6:0.2 });
-      drawPrim(PRIM.sphere, M4.trs(-39, 16, -86, 0,0,0, 9.5, 9.5, 9.5), "#dce4ee", { rough:0.65 });
-      drawPrim(PRIM.sphere, M4.trs(-39, 14.5, -66, 0,0,0, 6.5, 6.5, 6.5), "#cbd5e1", { rough:0.65 });
+      // Jensen's Stolen Emerald Helicopter parked east of runway!
+      drawPrim(PRIM.box, M4.trs(40, 13.8, -110, 0,0,0, 3.2, 2.2, 6.6), "#131c18", { met:0.9 });
+      drawPrim(PRIM.box, M4.trs(40, 14.0, -107.8, 0,0,0, 2.8, 1.2, 2.4), "#76e63c", { em:"#76e63c", emStr:0.85 });
+      drawPrim(PRIM.box, M4.trs(40, 15.6, -110, 0, game.time*16, 0, 11.4, 0.18, 0.55), "#76e63c", { em:"#76e63c", emStr:1.0 });
+      // Air Traffic Control Tower (42m tall!) + Dual Radomes + Fuel Truck
+      drawPrim(PRIM.box, M4.trs(58, 30, -134, 0,0,0, 7.6, 36, 7.6), "#3a4c61", { met:0.5 });
+      drawPrim(PRIM.cyl, M4.trs(58, 49.5, -134, 0,0,0, 14.5, 5.2, 14.5), "#38bdf8", { em:"#38bdf8", emStr:0.65 });
+      drawPrim(PRIM.cyl, M4.trs(58, 52.8, -134, 0,0,0, 16.0, 1.6, 16.0), "#1e293b", { met:0.8 });
+      drawPrim(PRIM.box, M4.trs(58, 56.2, -134, 0, game.time*1.6, 0, 9.2, 1.0, 0.7), "#fbbf24", { em:"#fbbf24", emStr:1.1 });
+      drawPrim(PRIM.sphere, M4.trs(58, 58.6, -134, 0,0,0, 2.0, 2.0, 2.0), "#f43f5e", { em:"#f43f5e", emStr:Math.sin(game.time*5)>0?1.6:0.2 });
+      drawPrim(PRIM.sphere, M4.trs(-56, 17, -136, 0,0,0, 11.5, 11.5, 11.5), "#e2e8f0", { rough:0.62 });
+      drawPrim(PRIM.sphere, M4.trs(-56, 15.2, -102, 0,0,0, 8.2, 8.2, 8.2), "#cbd5e1", { rough:0.65 });
+      // Airbase fuel tanker truck
+      drawPrim(PRIM.cyl, M4.trs(26, 13.8, -76, Math.PI/2, 0, 0, 2.2, 6.2, 2.2), "#e2e8f0", { met:0.7 });
+      drawPrim(PRIM.box, M4.trs(26, 13.6, -71.8, 0,0,0, 2.4, 2.2, 2.4), "#f59e0b", { rough:0.5 });
 
       updateHUD();
       return;
@@ -1870,11 +2127,61 @@
     }
 
     if (isSky) {
-      const cam=[p.x,p.y+sh,p.z]; curVP=M4.mul(M4.persp(fov,w/h,0.2,240),M4.lookAt(cam,[p.x,p.y,-40],[0,1,0]));
-      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.56,0.62,0.72); gl.uniform3f(L.uFog,...fog); gl.uniform1f(L.uFogD,0.007);
-      for(const c of game.sky.clouds) drawPrim(PRIM.sphere,M4.trs(c.x,c.y,c.z,0,0,0,c.s*2.2,c.s*0.85,c.s*1.4),"#f1f5f9",{rough:0.9});
-      for(const r of game.sky.rings) if(!r.hit) drawPrim(PRIM.torus,M4.trs(r.x,r.y,r.z,0,0,game.time*1.8,3.2,3.2,3.2),"#fbbf24",{em:"#fbbf24",emStr:1.0});
-      for(const dr of game.sky.drones){const fl=dr.flash>0?0.85:0;drawPrim(PRIM.box,M4.trs(dr.x,dr.y,dr.z,0,game.time*2.2,0.2,2.0,0.5,1.6),"#1e293b",{met:0.8,flash:fl});drawPrim(PRIM.sphere,M4.trs(dr.x,dr.y,dr.z+0.85,0,0,0,0.55,0.55,0.55),"#f43f5e",{em:"#f43f5e",emStr:1.2,flash:fl});}
+      // Golden-hour sunset sky inspired by the Gulfstream G650 reference photo!
+      gl.clearColor(0.56,0.68,0.82,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const bank = game.sky.bank || 0;
+      const cam=[p.x,p.y+sh,p.z];
+      const upVec=[Math.sin(bank), Math.cos(bank), 0];
+      curVP=M4.mul(M4.persp(fov,w/h,0.2,360),M4.lookAt(cam,[p.x,p.y-0.5,-55],upVec));
+      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.64,0.58,0.56); gl.uniform3f(L.uFog,0.88,0.72,0.58); gl.uniform1f(L.uFogD,0.0028);
+
+      // Layered sunset horizon gradient dome far ahead (zenith blue -> peach -> warm amber)
+      drawPrim(PRIM.box,M4.trs(0, 72,-220,0,0,0,540,95,2),"#8ea9c4",{em:"#7798ba",emStr:0.45});
+      drawPrim(PRIM.box,M4.trs(0, 22,-216,0,0,0,540,46,2),"#f6d4b2",{em:"#f3bc8a",emStr:0.65});
+      drawPrim(PRIM.box,M4.trs(0, -8,-212,0,0,0,540,34,2),"#f29b66",{em:"#ee874f",emStr:0.75});
+      drawPrim(PRIM.sphere,M4.trs(-48, 4,-204,0,0,0,36,36,12),"#fff4d6",{em:"#ffd184",emStr:1.35});
+
+      // Distant forested mountain ridges gliding far beneath the flight path!
+      drawPrim(PRIM.box,M4.trs(0,-40,-100,0,0,0,460,4,340),"#1d2d35",{rough:0.95});
+      for (let mi=-4; mi<=4; mi++) {
+        const mx = mi*44 + Math.sin(game.time*0.08+mi)*10;
+        const mz = -165 - Math.abs(mi)*6;
+        const mh = 26 + ((mi*17)%16+16)%16;
+        drawPrim(PRIM.sphere,M4.trs(mx,-26,mz,0,0,0,62,mh*2,38),"#1f303a",{rough:0.95});
+      }
+      // Sunlit multi-puff volumetric cloud clusters!
+      for(const c of game.sky.clouds) {
+        drawPrim(PRIM.sphere,M4.trs(c.x, c.y, c.z, 0,0,0, c.s*2.1, c.s*0.72, c.s*1.2),"#f8e5d4",{rough:0.9,em:"#f5be95",emStr:0.20});
+        drawPrim(PRIM.sphere,M4.trs(c.x-c.s*0.7, c.y-c.s*0.18, c.z+c.s*0.2, 0,0,0, c.s*1.4, c.s*0.58, c.s*1.0),"#dce2eb",{rough:0.92});
+        drawPrim(PRIM.sphere,M4.trs(c.x+c.s*0.75, c.y+c.s*0.10, c.z-c.s*0.2, 0,0,0, c.s*1.3, c.s*0.62, c.s*0.95),"#fff1e3",{rough:0.9});
+      }
+      // Speed-line wind streaks rushing past!
+      for(const st of game.sky.streaks) {
+        drawPrim(PRIM.box,M4.trs(st.x,st.y,st.z,0,0,0,0.08,0.08,st.len),"#fff5e4",{em:"#fde68a",emStr:0.85,alpha:0.45});
+      }
+      // Multi-layer glowing Boost Gates (gold outer + cyan spinning inner chevron ring!)
+      for(const r of game.sky.rings) if(!r.hit) {
+        drawPrim(PRIM.torus,M4.trs(r.x,r.y,r.z,0,0,game.time*1.6,3.4,3.4,3.4),"#fbbf24",{em:"#fbbf24",emStr:1.2});
+        drawPrim(PRIM.torus,M4.trs(r.x,r.y,r.z,0,0,-game.time*3.2,2.55,2.55,1.6),"#38bdf8",{em:"#38bdf8",emStr:1.15,alpha:0.65});
+      }
+      // Sleek AI Interceptor Fighter Drones (swept wings + visor + twin glowing thrusters!)
+      for(const dr of game.sky.drones){
+        const fl=dr.flash>0?0.85:0, rxTilt=Math.sin(game.time*4+dr.sway)*0.22;
+        drawPrim(PRIM.box,M4.trs(dr.x,dr.y,dr.z,0,0,rxTilt,1.15,0.45,2.5),"#1b2636",{met:0.88,flash:fl});
+        drawPrim(PRIM.box,M4.trs(dr.x,dr.y,dr.z-0.1,0,0,rxTilt,4.0,0.14,1.05),"#2c3e54",{met:0.88,flash:fl});
+        drawPrim(PRIM.box,M4.trs(dr.x,dr.y+0.26,dr.z+0.55,0,0,rxTilt,0.62,0.28,0.95),"#f43f5e",{em:"#f43f5e",emStr:1.3,flash:fl});
+        drawPrim(PRIM.sphere,M4.trs(dr.x-0.55,dr.y,dr.z-1.25,0,0,0,0.34,0.34,0.65),"#38bdf8",{em:"#38bdf8",emStr:1.35});
+        drawPrim(PRIM.sphere,M4.trs(dr.x+0.55,dr.y,dr.z-1.25,0,0,0,0.34,0.34,0.65),"#38bdf8",{em:"#38bdf8",emStr:1.35});
+      }
+      // First-Person Luxury Gulfstream Jet Wingtips & Sleek Glare-Shield Framing!
+      const jx = p.x, jy = p.y;
+      drawPrim(PRIM.box,M4.trs(jx, jy-2.2, -3.8, 0,0,bank*1.8, 5.2, 0.35, 1.4),"#0f1b2b",{met:0.75});
+      drawPrim(PRIM.box,M4.trs(jx-3.6, jy-1.35, -5.2, 0.08, -0.32, bank*2.0+0.06, 4.6, 0.14, 1.6),"#dce3eb",{met:0.78});
+      drawPrim(PRIM.box,M4.trs(jx+3.6, jy-1.35, -5.2, 0.08,  0.32, bank*2.0-0.06, 4.6, 0.14, 1.6),"#dce3eb",{met:0.78});
+      drawPrim(PRIM.box,M4.trs(jx-5.8, jy-0.85, -5.8, 0, -0.32, bank*2.0+0.25, 0.18, 1.25, 0.65),"#e8edf2",{met:0.78});
+      drawPrim(PRIM.box,M4.trs(jx+5.8, jy-0.85, -5.8, 0,  0.32, bank*2.0-0.25, 0.18, 1.25, 0.65),"#e8edf2",{met:0.78});
+      drawPrim(PRIM.sphere,M4.trs(jx-5.9, jy-0.25, -5.8, 0,0,0, 0.18,0.18,0.18),"#ff3b4d",{em:"#ff3b4d",emStr:1.5});
+      drawPrim(PRIM.sphere,M4.trs(jx+5.9, jy-0.25, -5.8, 0,0,0, 0.18,0.18,0.18),"#22e56b",{em:"#22e56b",emStr:1.5});
     } else {
       const cam=[p.x+sh, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.055:0), p.z], d=getAimDir();
       curVP=M4.mul(M4.persp(fov,w/h,0.2,420),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
@@ -1974,7 +2281,7 @@
     const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
     const nextNode = activeNodes.find(n=>!n.done);
     const distStr = nextNode ? ` → ${Math.round(Math.hypot(nextNode.x-p.x,nextNode.z-p.z))}m` : (game.boss && game.door3Open ? ` → ${Math.round(Math.hypot(game.boss.x-p.x,game.boss.z-p.z))}m` : "");
-    const objStr = game.mode==="hq_hub" ? (!game.metDario ? `Meet CEO Dario in Right-Wing Office → ${Math.round(Math.hypot(23-p.x,-2-p.z))}m` : "Visit Dario [E], Check Jail, or Take Stairs to Jet!") :
+    const objStr = game.mode==="hq_hub" ? (!game.metDario ? `Meet CEO Dario in East Glass Office → ${Math.round(Math.hypot(42-p.x,-26-p.z))}m` : "Visit Dario/Armory [E], Jail (West), Bedroom (SE), or Stairs → Jet!") :
       (game.mode==="skydive" ? "Steer [WASD] through 3 hoops → GPU Pile!" :
       (game.mode==="sky" ? (game.sky.nextMode==="deploy" ? `Flying to ${LEVELS[game.sky.destLevel].title}…` : "Return to HQ & Jail!") :
       (game.heliEscape && game.heliEscape.active ? "STEAL JENSEN'S HELICOPTER [E]!" :
@@ -2004,19 +2311,26 @@
     const glLayer = document.getElementById("goonLabelLayer"); glLayer.innerHTML = "";
     if (game.mode === "hq_hub") {
       const hqTags = [
-        { x:23, y:3.3, z:-2.0, name:"CEO DARIO AMODEI", sub:game.metDario?"[E] GUNSMITH & ARMORY":"[E] MEET FOR BRIEFING!", col:game.metDario?"#38bdf8":"#fbbf24" },
-        { x:0, y:16.4, z:-66, name:"C.L.A.U.D.E. STEALTH JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
-        { x:39, y:43.5, z:-86, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" },
-        { x:23, y:3.5, z:16, name:"INTEL OFFICES", sub:"SUB-LEVEL 4B", col:"#cbd5e1" },
-        { x:-7.5, y:3.2, z:14, name:"ELEVATOR", sub:"[E] UP TO HANGAR 01", col:"#22d3ee" },
+        { x:42, y:3.6, z:-26.0, maxD:95, name:"CEO DARIO AMODEI", sub:game.metDario?"[E] GUNSMITH & ARMORY":"[E] MEET FOR BRIEFING!", col:game.metDario?"#38bdf8":"#fbbf24" },
+        { x:42, y:3.3, z:2.0, maxD:58, name:"ARMORY & GUNSMITH", sub:"[E] MOD 3-GUN LOADOUT", col:"#fbbf24" },
+        { x:0, y:18.6, z:-82, maxD:140, name:"GULFSTREAM G650 JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
+        { x:58, y:56.0, z:-134, maxD:170, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" },
+        { x:-12, y:3.4, z:16, maxD:46, name:"ELEVATOR", sub:"[E] UP TO HANGAR 01", col:"#22d3ee" },
+        { x:-28, y:3.2, z:6, maxD:40, name:"CONTAINMENT JAIL", sub:`${game.completed.size}/6 CAPTURED`, col:"#fb7185" },
       ];
+      // Distance-culled individual jail cell nameplates (d < 26m) so labels NEVER pile up!
       for (let i=0; i<6; i++) {
-        const caught = game.completed.has(i);
-        hqTags.push({ x:-23.5, y:4.2, z:22-i*8.2, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
+        const caught = game.completed.has(i), cz = 34 - i*11.5;
+        hqTags.push({ x:-46.0, y:5.2, z:cz, maxD:26, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
       }
-      if (game.trophies.has("JOE BIDEN SAVED")) hqTags.push({ x:20, y:2.2, z:32, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
-      if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-23.5, y:3.1, z:22-1*8.2+1.85, name:"PALM BEACH PETE", sub:"\"Let me out, I'm just a chill dude from Florida!\"", col:"#fbbf24" });
+      if (game.trophies.has("JOE BIDEN SAVED")) {
+        hqTags.push({ x:46.2, y:2.9, z:44.0, maxD:34, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
+      } else {
+        hqTags.push({ x:44.0, y:3.2, z:44.0, maxD:32, name:"GUEST BEDROOM", sub:"RESERVED FOR JOE BIDEN", col:"#cbd5e1" });
+      }
+      if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-46.0, y:3.4, z:34 - 1*11.5 + 2.4, maxD:22, name:"PALM BEACH PETE", sub:"\"Just a chill dude from Florida!\"", col:"#fbbf24" });
       for (const t of hqTags) {
+        if (Math.hypot(t.x - p.x, t.z - p.z) > (t.maxD || 50)) continue;
         const s = M4.project(curVP, t.x, t.y, t.z, window.innerWidth, window.innerHeight); if (!s) continue;
         const tag = document.createElement("div"); tag.className="g-tag";
         tag.style.left=`${s[0]}px`; tag.style.top=`${s[1]}px`;
@@ -2115,17 +2429,53 @@
     if(game.mode!=="playing"&&game.mode!=="sky")return; const dir=Math.sign(e.deltaY);
     for(let k=1;k<=game.loadout.length;k++){const ni=(game.player.slotIdx+dir*k+game.loadout.length)%game.loadout.length;if(!game.player.droppedInSlot[ni]){game.player.slotIdx=ni;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.remove("hidden");renderWeaponBar();break;}}
   }, { passive: true });
+  const tryLockKeys = () => {
+    try {
+      if (navigator.keyboard && navigator.keyboard.lock) {
+        navigator.keyboard.lock(["KeyW","KeyA","KeyS","KeyD","ControlLeft","ControlRight","ShiftLeft","ShiftRight","Space"]).catch(()=>{});
+      }
+    } catch(_) {}
+  };
+  const toggleFullscreen = () => {
+    try {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => { tryLockKeys(); lockPointer(); }).catch(()=>{});
+      } else {
+        document.exitFullscreen().catch(()=>{});
+      }
+    } catch(_) {}
+  };
+  document.addEventListener("fullscreenchange", () => {
+    const b = document.getElementById("btnFullscreen");
+    if (document.fullscreenElement) {
+      tryLockKeys();
+      if (b) b.textContent = "⛶ Exit FS";
+      showToast("FULLSCREEN LOCK ON — Ctrl+W won't close tab!", 2.2);
+    } else {
+      if (navigator.keyboard && navigator.keyboard.unlock) try { navigator.keyboard.unlock(); } catch(_) {}
+      if (b) b.textContent = "⛶ Fullscreen";
+    }
+  });
+  window.addEventListener("beforeunload", e => {
+    if (["playing","hq_hub","sky","skydive","inv"].includes(game.mode)) {
+      e.preventDefault();
+      e.returnValue = "Leave C.L.A.U.D.E. mission?";
+      return e.returnValue;
+    }
+  });
+
   window.addEventListener("keydown", e => {
     game.keys[e.code]=true;
-    if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code) || (e.ctrlKey && ["KeyW","KeyA","KeyS","KeyD"].includes(e.code))) e.preventDefault();
+    if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code) || ((e.ctrlKey || e.metaKey) && ["KeyW","KeyA","KeyS","KeyD","KeyR","KeyQ"].includes(e.code))) e.preventDefault();
     if(e.code==="Digit1"||e.code==="Digit2"||e.code==="Digit3"){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
     else if(e.code==="KeyF") toggleScope();
     else if(e.code==="KeyE"){
       if(game.mode==="inv")closeInventory();
       else if(game.mode==="hq_hub"&&game.nearInteract){
         if(game.nearInteract.kind==="plane") startSkyTransit("deploy", game.selectedSector);
-        else if(game.nearInteract.kind==="elev_up"){game.player.x=-10;game.player.y=12;game.player.z=-50;showToast("▲ HANGAR 01 — AIRBASE & TOWER",1.8);}
-        else if(game.nearInteract.kind==="elev_dn"){game.player.x=-7.5;game.player.y=0;game.player.z=14;showToast("▼ SUB-LEVEL 4B — UNDERGROUND AGENCY",1.8);}
+        else if(game.nearInteract.kind==="elev_up"){game.player.x=-14;game.player.y=12;game.player.z=-58;game.player.vy=0;game.player.onGround=true;showToast("▲ HANGAR 01 — GULFSTREAM AIRBASE & TOWER",1.8);}
+        else if(game.nearInteract.kind==="elev_dn"){game.player.x=-12;game.player.y=0;game.player.z=16;game.player.vy=0;game.player.onGround=true;showToast("▼ SUB-LEVEL 4B — UNDERGROUND AGENCY",1.8);}
+        else if(game.nearInteract.kind==="armory") openArmory();
         else if(!game.metDario){game.metDario=true;startBriefing();}
         else openArmory();
       } else if(game.mode==="playing"&&game.nearInteract){
@@ -2177,6 +2527,10 @@
   document.getElementById("btnTitleLore").addEventListener("click", ()=>{SFX.init();game.metDario=true;startBriefing();});
   document.getElementById("btnTitleSky").addEventListener("click", ()=>{SFX.init();startSkyTransit("armory");lockPointer();});
   document.getElementById("btnToggleMuteStart").addEventListener("click", e=>{SFX.init();const m=SFX.toggleMute();e.currentTarget.textContent=m?"🔇":"🔊";document.getElementById("btnToggleMuteTitle").textContent=m?"🔇":"🔊";});
+  const btnFs = document.getElementById("btnFullscreen");
+  if (btnFs) btnFs.addEventListener("click", toggleFullscreen);
+  const btnFsTitle = document.getElementById("btnTitleFs");
+  if (btnFsTitle) btnFsTitle.addEventListener("click", toggleFullscreen);
   document.getElementById("btnSkipToHq").addEventListener("click", ()=>{SFX.init();openArmory(0);});
   document.getElementById("btnWalkHqTitle").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
   document.getElementById("btnWalkHq").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
