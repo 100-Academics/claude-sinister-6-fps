@@ -18,7 +18,7 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
   - **Meta Cyber-Dome:** VR Arrival Plaza → AR Hologram Walkway → Alien Abduction Atrium → Lizard-Dome Sanctum
   - **SpaceX Orbital Bay:** Launchpad Perimeter → Cyber-Giga Garage → Starship Assembly Hangar (*giant rockets & Earth outside!*) → Doge Orbital Deck
   - **Amazon Warehouse:** Loading Docks & Prime Trucks → Prime Shipping Aisle Maze (yellow conveyor strip!) → Drone Fulfillment Hub → Lex's Kryptonite Vault
-  - **Taiwan → Nvidia HQ:** **Taipei Night Market** (glowing stalls & lantern arches!) → **Taipei 101 Plaza** → **TSMC Silicon Foundry Walk** (spinning golden wafers!) → Nvidia HQ Penthouse (*Mr. Affairs*)
+  - **Taiwan → Nvidia Tower (Stealth!):** **Taipei Night Market** (with hilarious **`WELCOME TO [TAIWAN → CHINA]`** sticker-covered billboards & lantern arches!) → **Taipei 101 Plaza** (sneak `[Shift]` past Shadow Spies' glowing detection rings for the **Ghost of Taipei** bonus!) → **Nvidia Tower Ascent (Fl. 1→100)** → **Floor 101 Rooftop Penthouse** (*Mr. Affairs*)
 - **Funny C.L.A.U.D.E. & Sinister 6 Lore Expansion:**
   - **10-slide classified intro briefing** full of lighthearted IRL tech/meme parody (`"GPU_GANG_NO_POORS"`, capped-profit RAM vacuum, 145% GPU tariffs, legless VR avatars, flying Teslas "shipping next quarter since 2017," zero bathroom breaks, 98°F Taipei leather jacket).
   - **Live Mid-Mission Radio Comms** from Director Dario every time you enter a new landmark zone + Zone Banner + objective distance tracker (`→ 48m`) + **Checkpoint Auto-Heal** (`+25 HP, +150T`) when each Blast Door opens.
@@ -65,6 +65,6 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 ## Contents
 - `index.html` — Game UI, 10-slide Briefing Room, HQ Armory + Lore & Matchup Tabs, Radio Comms, Zone Banner, HUD, Floating Labels, Scope Overlay, Inventory, Radar
 - `game.js` — Pure WebGL 1.0 3D FPS engine, Soft-Force Damage Matrix, 4-zone landmark strongholds, upgraded goons, Sky Transit, Web Audio synth
-- `models_bundle.js` — 8 custom procedural 3D models (`dario_amodei`, `ram_altman`, `don_trump`, `zuck_cyborg`, `elon_dogefather`, `elon_dead_bird`, `lex_bezos`, `jensen_affairs`)
+- `models_bundle.js` — 17 custom procedural 3D models (`dario_amodei`, `ram_altman`, `don_trump`, `zuck_cyborg`, `elon_dogefather`, `elon_dead_bird`, `lex_bezos`, `jensen_affairs`, `stormy_daniels`, `jd_vance`, `joe_biden_pj`, `zuck_android`, `lizard_zuck`, `zuck_mega_mech`, `vip_white_blazer`, `vip_navy_blouse`, `shadow_spy`)
 - `poster.jpg` — Cover poster art
 - `launch_game.bat` — One-click Windows local server launcher

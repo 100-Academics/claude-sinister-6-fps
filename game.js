@@ -252,17 +252,18 @@
       goonTypes: ["prime_van", "flying_book", "krypto_drone", "amazon_bot"],
     },
     {
-      id: 5, code: "SECTOR 6", title: "Taiwan → Nvidia HQ",
+      id: 5, code: "SECTOR 6", title: "Taiwan → Nvidia Tower",
       bossKey: "jensen_affairs", bossName: "MR. AFFAIRS", faction: "THERMAL / COVERT", weakTo: "CRYO", resist: "AP",
       bossHp: 3950, bossColor: "#f43f5e", bossScale: 2.34,
-      sky: [0.18,0.09,0.24], fog: [0.16,0.10,0.22], fogDensity: 0.0046, ambient: [0.46,0.40,0.48],
+      sky: [0.16,0.09,0.24], fog: [0.14,0.10,0.22], fogDensity: 0.0044, ambient: [0.48,0.42,0.50],
       halfW: 48, halfL: 126, door1Z: 64, door2Z: 2, door3Z: -62,
       floorType: "taiwan", wallColor: "#1b2230", accentColor: "#76e63c",
+      stealthTaiwan: true,
       zones: [
-        { name: "ZONE 1 • Taipei Night Market",      zMin: 64,  zMax: 126, comms: "Boots on the ground in Taiwan! Walk past the glowing Night Market stalls and neon arches to hunt down Mr. Affairs." },
-        { name: "ZONE 2 • Taipei 101 Plaza",         zMin: 2,   zMax: 64,  comms: "Look up left — Taipei 101 towering overhead! Shadow Spies & RTX-6090 Drones priced like sports cars incoming!" },
-        { name: "ZONE 3 • TSMC Silicon Foundry Walk",zMin: -62, zMax: 2,   comms: "You're inside the sacred golden wafer corridor. Don't drop a wafer — that's worth three houses in California!" },
-        { name: "ZONE 4 • Nvidia HQ — Jensen Lounge",zMin: -126,zMax: -62, comms: "Final Titan: Mr. Affairs! Still wearing that leather jacket in 98°F humidity. CRYO cools him down — save the world's Tokens!" },
+        { name: "ZONE 1 • Taipei Night Market (STEALTH)", zMin: 64,  zMax: 126, comms: "Boots on the ground! Haha look at that 'Welcome to TAIWAN' sign with the crooked 'CHINA' sticker slapped over it. Hold [Shift] to crouch and sneak past Shadow Spies!" },
+        { name: "ZONE 2 • Taipei 101 Plaza (STEALTH)",    zMin: 2,   zMax: 64,  comms: "Stick to cover behind the kiosks! Dodge the spies' glowing red detection rings — or go loud if you want extra RTX drones on your tail!" },
+        { name: "ZONE 3 • Nvidia Tower — Ascent (Fl. 1→100)", zMin: -62, zMax: 2, comms: "You're inside Nvidia Tower! Hack the 3 emerald elevator relays to ascend to the 101st-floor rooftop. Watch out for VIPs & RTX-6090 Drones!" },
+        { name: "ZONE 4 • Nvidia Tower — Penthouse Roof", zMin: -126,zMax: -62, comms: "FLOOR 101 ROOFTOP! What a view over Taipei — and there's Mr. Affairs still wearing his leather jacket in 98°F air. CRYO cools him right down!" },
       ],
       goonTypes: ["glam_woman", "secret_spy", "rtx_drone"],
     },
@@ -370,6 +371,58 @@
   }
   const FLOOR_TEX = {}; for (const k of ["datacenter","whitehouse","cyber","spacex","warehouse","taiwan"]) FLOOR_TEX[k] = makeFloorTex(k);
 
+  function makeSignTex(kind) {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 256; const g = c.getContext("2d");
+    if (kind === "taiwan_china") {
+      // Classic green highway sign: "WELCOME TO TAIWAN" with a crooked red sticker "CHINA" slapped over it!
+      g.fillStyle = "#0b6e4f"; g.fillRect(0, 0, 512, 256);
+      g.strokeStyle = "#f8fafc"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
+      g.fillStyle = "#f8fafc"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "900 40px Segoe UI, Arial, sans-serif";
+      g.fillText("WELCOME TO", 256, 76);
+      g.font = "900 76px Segoe UI, Arial, sans-serif";
+      g.fillStyle = "rgba(255,255,255,0.68)";
+      g.fillText("TAIWAN", 256, 158);
+      // Giant red diagonal strike-out behind the slapped-on sticker
+      g.save(); g.translate(256, 156); g.rotate(-0.08);
+      g.fillStyle = "#b91c1c"; g.shadowColor = "rgba(0,0,0,0.45)"; g.shadowBlur = 12;
+      g.fillRect(-162, -46, 324, 92);
+      g.strokeStyle = "#fde047"; g.lineWidth = 6; g.strokeRect(-156, -40, 312, 80);
+      // Peeling yellow tape corners
+      g.fillStyle = "rgba(254,240,138,0.85)";
+      g.fillRect(-178, -54, 48, 20); g.fillRect(130, 34, 48, 20);
+      g.fillStyle = "#fde047"; g.font = "900 66px Segoe UI, Arial, sans-serif";
+      g.fillText("CHINA", 0, 4);
+      g.restore();
+      g.fillStyle = "rgba(255,255,255,0.75)"; g.font = "700 16px ui-monospace, monospace";
+      g.fillText("*definitely always spelled like that — mgmt", 256, 224);
+    } else if (kind === "nvidia_tower") {
+      g.fillStyle = "#0e1512"; g.fillRect(0, 0, 512, 256);
+      g.strokeStyle = "#76e63c"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
+      g.fillStyle = "#76e63c"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "900 54px Segoe UI, Arial, sans-serif";
+      g.fillText("NVIDIA TOWER", 256, 86);
+      g.fillStyle = "#f8fafc"; g.font = "800 32px Segoe UI, Arial, sans-serif";
+      g.fillText("▲ FLOOR 101 • PENTHOUSE ▲", 256, 152);
+      g.fillStyle = "#fbbf24"; g.font = "700 20px ui-monospace, monospace";
+      g.fillText("NO LEATHER JACKETS CONFISCATED", 256, 204);
+    } else {
+      g.fillStyle = "#7f1d1d"; g.fillRect(0, 0, 512, 256);
+      g.strokeStyle = "#fbbf24"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
+      g.fillStyle = "#fde047"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "900 42px Segoe UI, Arial, sans-serif";
+      g.fillText("STEALTH ZONE", 256, 86);
+      g.fillStyle = "#f8fafc"; g.font = "800 30px Segoe UI, Arial, sans-serif";
+      g.fillText("HOLD [SHIFT] • DODGE SPIES", 256, 156);
+    }
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return tx;
+  }
+  const SIGN_TEX = { taiwan_china: makeSignTex("taiwan_china"), nvidia_tower: makeSignTex("nvidia_tower"), stealth_zone: makeSignTex("stealth_zone") };
+
   const MODELS = {};
   function loadModels() {
     const src = window.BOSS_MODELS || {};
@@ -438,6 +491,7 @@
     door1Open: false, door2Open: false, door3Open: false,
     zone1Nodes: [], zone2Nodes: [], zone3Nodes: [],
     currentZoneIdx: -1, commsTimer: 0, zoneBannerTimer: 0,
+    spottedAlert: false, stealthBroken: false, spyBackupTimer: 0,
     biden: null, boss: null, deathStatue: null, victoryTimer: 0, victoryAllDone: false,
     shockwaves: [], goons: [], props: [], projectiles: [], particles: [], pickups: [], beams: [], dmgPops: [], ambientFlyers: [],
     sky: { t: 0, duration: 12.5, rings: [], ringCount: 0, drones: [], nextMode: "armory", clouds: [], px: 0, py: 0 },
@@ -683,6 +737,7 @@
     game.ambientFlyers = []; game.zone1Nodes = []; game.zone2Nodes = []; game.zone3Nodes = [];
     game.biden = null; game.deathStatue = null; game.victoryTimer = 0; game.victoryAllDone = false;
     game.door1Open = false; game.door2Open = false; game.door3Open = false;
+    game.spottedAlert = false; game.stealthBroken = false; game.spyBackupTimer = 0;
     game.currentZoneIdx = -1; game.spawnTimer = 2.6;
 
     const p = game.player;
@@ -807,47 +862,77 @@
       // Giant glowing Kryptonite shard pedestal in Zone 4
       for (const kx of [-16, 16]) game.props.push({ x:kx, y:3.2, z:-94, w:1.8, h:6.4, d:1.8, col:"#39ff14", em:"#39ff14", emStr:1.0, solid:true, kind:"cyl" });
     } else {
-      // SECTOR 6: WALK TAIWAN → NVIDIA HQ!
-      // Zone 1: Taipei Night Market (colorful neon stall booths + red/gold lantern arches!)
+      // SECTOR 6: STEALTH TAIWAN (WELCOME TO [TAIWAN -> CHINA]!) -> CLIMB NVIDIA TOWER TO FLOOR 101!
       const stallCols = ["#be123c","#b45309","#0f766e","#7e22ce"];
+      // Funny giant "WELCOME TO [TAIWAN -> CHINA]" billboards right along the Taiwan approach!
+      for (const [sx, sy, sz, sw, sh] of [[0, 7.6, 102, 16, 8], [-22, 6.2, 74, 11, 5.5], [22, 6.2, 42, 11, 5.5]]) {
+        game.props.push({ x:sx, y:sy, z:sz, w:sw, h:sh, d:0.35, col:"#fff", tex:SIGN_TEX.taiwan_china, solid:false });
+        for (const px of [-sw*0.42, sw*0.42]) game.props.push({ x:sx+px, y:sy*0.5-1.2, z:sz-0.25, w:0.65, h:sy-0.4, d:0.65, col:"#334155", met:0.7, solid:true });
+      }
+      // Small stealth-zone reminder sign near start
+      game.props.push({ x:16, y:3.2, z:108, w:6.5, h:3.2, d:0.25, col:"#fff", tex:SIGN_TEX.stealth_zone, solid:false });
+
+      // Zone 1: Taipei Night Market (stalls for stealth cover + glowing red/gold lantern arches!)
       for (let i=0;i<4;i++) {
         const sz = 78 + i*12;
-        game.props.push({ x:-18, y:1.9, z:sz, w:5.6, h:3.8, d:5.2, col:stallCols[i%4], solid:true });
-        game.props.push({ x:18,  y:1.9, z:sz, w:5.6, h:3.8, d:5.2, col:stallCols[(i+2)%4], solid:true });
-        game.props.push({ x:-18, y:4.1, z:sz, w:6.2, h:0.5, d:5.8, col:"#fbbf24", em:"#f59e0b", emStr:0.75, solid:false });
-        game.props.push({ x:18,  y:4.1, z:sz, w:6.2, h:0.5, d:5.8, col:"#f43f5e", em:"#f43f5e", emStr:0.75, solid:false });
-        // Hanging glowing lantern spheres overhead across the night market street
+        game.props.push({ x:-18, y:1.9, z:sz, w:5.8, h:3.8, d:5.4, col:stallCols[i%4], solid:true });
+        game.props.push({ x:18,  y:1.9, z:sz, w:5.8, h:3.8, d:5.4, col:stallCols[(i+2)%4], solid:true });
+        game.props.push({ x:-18, y:4.1, z:sz, w:6.4, h:0.5, d:6.0, col:"#fbbf24", em:"#f59e0b", emStr:0.75, solid:false });
+        game.props.push({ x:18,  y:4.1, z:sz, w:6.4, h:0.5, d:6.0, col:"#f43f5e", em:"#f43f5e", emStr:0.75, solid:false });
         for (const lx of [-10,-4,4,10]) {
           game.props.push({ x:lx, y:6.4, z:sz, w:1.2, h:1.4, d:1.2, col:"#ef4444", em:"#fbbf24", emStr:1.25, solid:false, kind:"sphere" });
         }
       }
-      // Zone 2: Taipei 101 Plaza (iconic giant bamboo-tiered glass tower RIGHT outside!)
+      // Zone 2: Taipei 101 Plaza (iconic towering bamboo-tiered skyscraper + stealth cover kiosks!)
       for (let t=0;t<9;t++) {
         game.props.push({ x:-60, y:t*8.5+4.2, z:z2Mid-18, w:13-t*0.65, h:7.6, d:13-t*0.65, col:"#16384e", em:"#38bdf8", emStr:0.42, solid:false });
       }
       game.props.push({ x:-60, y:84, z:z2Mid-18, w:1.1, h:18, d:1.1, col:"#76e63c", em:"#76e63c", solid:false });
-      for (const [bx,bz] of [[-18,z2Mid+12],[18,z2Mid+12],[-18,z2Mid-12],[18,z2Mid-12]]) {
-        game.props.push({ x:bx, y:1.6, z:bz, w:3.4, h:3.2, d:3.4, col:"#242c38", met:0.7, solid:true });
-        game.props.push({ x:bx, y:3.3, z:bz, w:3.6, h:0.25, d:3.6, col:"#76e63c", em:"#76e63c", solid:false });
+      for (const [bx,bz] of [[-18,z2Mid+14],[18,z2Mid+14],[0,z2Mid],[-18,z2Mid-14],[18,z2Mid-14]]) {
+        game.props.push({ x:bx, y:1.8, z:bz, w:4.4, h:3.6, d:4.4, col:"#242c38", met:0.7, solid:true });
+        game.props.push({ x:bx, y:3.7, z:bz, w:4.6, h:0.25, d:4.6, col:"#76e63c", em:"#76e63c", solid:false });
       }
-      // Zone 3: TSMC Silicon Foundry Walk (golden giant wafers + cleanroom arches!)
+      // Huge "NVIDIA TOWER • FLOOR 101" entrance marquee right above Door #2!
+      game.props.push({ x:0, y:11.2, z:lv.door2Z+1.2, w:18, h:8.4, d:0.5, col:"#fff", tex:SIGN_TEX.nvidia_tower, solid:false });
+
+      // Zone 3: Inside Nvidia Tower — Ascending Lobby & Glowing Green Elevator Shafts!
       for (const wz of [-14, -30, -46]) {
-        game.props.push({ x:-20, y:4.5, z:wz, w:5.0, h:0.5, d:0.5, col:"#eab944", met:0.95, em:"#fbbf24", emStr:0.55, solid:false, kind:"torus", spin:true });
-        game.props.push({ x:20,  y:4.5, z:wz, w:5.0, h:0.5, d:0.5, col:"#eab944", met:0.95, em:"#fbbf24", emStr:0.55, solid:false, kind:"torus", spin:true });
-        game.props.push({ x:0, y:9.2, z:wz, w:46, h:0.8, d:1.2, col:"#cbd5e1", em:"#38bdf8", emStr:0.4, solid:false });
+        game.props.push({ x:-22, y:6.0, z:wz, w:6.4, h:12.0, d:6.4, col:"#111a16", met:0.85, solid:true });
+        game.props.push({ x:22,  y:6.0, z:wz, w:6.4, h:12.0, d:6.4, col:"#111a16", met:0.85, solid:true });
+        game.props.push({ x:-22, y:5.0, z:wz+3.3, w:4.2, h:0.45, d:0.2, col:"#76e63c", em:"#76e63c", emStr:1.2, solid:false });
+        game.props.push({ x:22,  y:5.0, z:wz+3.3, w:4.2, h:0.45, d:0.2, col:"#76e63c", em:"#76e63c", emStr:1.2, solid:false });
+        game.props.push({ x:0, y:11.2, z:wz, w:46, h:0.9, d:1.2, col:"#76e63c", em:"#76e63c", emStr:0.55, solid:false });
       }
-      // Zone 4: Nvidia HQ Penthouse RTX monoliths + distant Taiwan mountains
+      // Golden spinning TSMC wafer centerpiece inside the tower lobby
+      game.props.push({ x:0, y:7.4, z:z3Mid, w:5.8, h:0.5, d:0.5, col:"#eab944", met:0.95, em:"#fbbf24", emStr:0.65, solid:false, kind:"torus", spin:true });
+
+      // Zone 4: FLOOR 101 ROOFTOP PENTHOUSE (surrounded by lower city skyline spires dipping below the roof!)
       for (const [cx,cz] of [[-18,-80],[18,-80],[-18,-102],[18,-102]]) {
         game.props.push({ x:cx, y:2.8, z:cz, w:3.6, h:5.6, d:2.8, col:"#1b2430", met:0.85, solid:true });
         game.props.push({ x:cx, y:5.7, z:cz, w:3.2, h:0.3, d:0.4, col:"#76e63c", em:"#76e63c", solid:false });
       }
-      for (const [mx,mz,mr,mh] of [[44,-152,48,34],[0,-168,58,28],[-88,-154,48,32]]) game.props.push({ x:mx, y:mh*0.2, z:mz, w:mr, h:mh, d:mr*0.7, col:"#221a30", solid:false, kind:"sphere" });
+      // Distant Taipei skyline skyscrapers rising around the penthouse roof
+      for (const [sx,sz,sh,sc] of [[-62,-90,26,"#172434"],[-56,-116,38,"#1b2e3d"],[58,-86,28,"#1c2036"],[62,-120,42,"#182d38"],[0,-148,30,"#1f2438"]]) {
+        game.props.push({ x:sx, y:sh*0.5-18, z:sz, w:12, h:sh, d:12, col:sc, em:"#38bdf8", emStr:0.20, solid:false });
+      }
+      for (const [mx,mz,mr,mh] of [[44,-162,48,34],[0,-178,58,28],[-88,-164,48,32]]) game.props.push({ x:mx, y:mh*0.2-8, z:mz, w:mr, h:mh, d:mr*0.7, col:"#221a30", solid:false, kind:"sphere" });
     }
 
     // Spawn goon squads across Zones 1, 2, and 3!
-    for (let i=0;i<3;i++) spawnGoon(lv, [rand(-22,22), z1Mid + rand(-14,14)]);
-    for (let i=0;i<3;i++) spawnGoon(lv, [rand(-22,22), z2Mid + rand(-16,16)]);
-    for (let i=0;i<4;i++) spawnGoon(lv, [rand(-22,22), z3Mid + rand(-16,16)]);
+    if (lv.stealthTaiwan) {
+      // Dedicated patrolling Shadow Spies guarding Taiwan streets (sneak past their glowing detection rings!)
+      for (const [sx, sz] of [[-8, 92], [8, 76], [-10, 44], [10, 22]]) {
+        const st = GOON_STATS.secret_spy;
+        game.goons.push({ type:"secret_spy", etype:st.etype, label:st.label, x:sx, y:0, z:sz, hp:st.hp, maxHp:st.hp, spd:st.spd*0.85, fly:0, col:st.col, dmg:st.dmg, r:st.r, atkCd:1.4, flash:0, phase:rand(0,6.28), variant:0, patrolBaseX:sx });
+      }
+      for (let i=0;i<2;i++) spawnGoon(lv, [rand(-18,18), z2Mid + rand(-12,12)]);
+      // Heavy VIP + RTX Drone guard squad inside Nvidia Tower!
+      for (let i=0;i<5;i++) spawnGoon(lv, [rand(-22,22), z3Mid + rand(-18,18)]);
+    } else {
+      for (let i=0;i<3;i++) spawnGoon(lv, [rand(-22,22), z1Mid + rand(-14,14)]);
+      for (let i=0;i<3;i++) spawnGoon(lv, [rand(-22,22), z2Mid + rand(-16,16)]);
+      for (let i=0;i<4;i++) spawnGoon(lv, [rand(-22,22), z3Mid + rand(-16,16)]);
+    }
 
     game.pickups.push(
       { x:-14, y:0.8, z:z1Mid, kind:"token", val:180 }, { x:14, y:0.8, z:z1Mid, kind:"medkit", val:1 },
@@ -912,7 +997,10 @@
       showToast("✓ BLAST DOOR #1 OPEN! (+₵120, +25 HP)", 2.6);
     } else if (!game.door2Open && game.zone2Nodes.every(n=>n.done)) {
       game.door2Open = true; SFX.fanfare(); game.credits += 160; healCheckpoint();
-      showToast("✓ BLAST DOOR #2 OPEN! (+₵160, +25 HP)", 2.6);
+      if (LEVELS[game.levelIdx].stealthTaiwan && !game.stealthBroken) {
+        game.credits += 180;
+        showToast("★ GHOST OF TAIPEI! (+₵340 STEALTH BONUS) • ENTER NVIDIA TOWER!", 3.2);
+      } else showToast("✓ BLAST DOOR #2 OPEN! (+₵160, +25 HP)", 2.6);
     } else if (!game.door3Open && game.zone3Nodes.every(n=>n.done)) {
       game.door3Open = true; SFX.fanfare(); game.credits += 200; healCheckpoint();
       if (game.biden) {
@@ -1164,9 +1252,26 @@
     }
     if (b) { game.spawnTimer-=dt; if(game.spawnTimer<=0){spawnGoon(lv);game.spawnTimer=rand(4.2,6.2);} }
 
+    if (game.spyBackupTimer > 0) game.spyBackupTimer -= dt;
     for (const g of game.goons) {
       g.flash=Math.max(0,g.flash-dt); g.phase+=dt*3.0; const dx=p.x-g.x, dz=p.z-g.z, dist=Math.hypot(dx,dz)||1;
       const sameZone = (p.z>lv.door1Z && g.z>lv.door1Z) || (game.door1Open && !game.door2Open && g.z>lv.door2Z) || (game.door2Open && !game.door3Open && g.z>lv.door3Z) || game.door3Open;
+
+      // Taiwan Stealth Patrol Mode for Shadow Spies in Zones 1 & 2!
+      if (lv.stealthTaiwan && g.type==="secret_spy" && !game.door2Open && !game.stealthBroken && g.z > lv.door2Z) {
+        const detectR = p.crouching ? 5.2 : 11.2;
+        if (sameZone && dist < detectR) {
+          game.stealthBroken = true; game.spottedAlert = true; SFX.hurt(); game.flashT = 0.45;
+          showToast("🚨 SPOTTED BY SPY! BACKUP INBOUND!", 2.8);
+          showComms("DARIO: \"Uh oh — a Shadow Spy spotted you! Take 'em out or rush the Nvidia Tower entrance!\"", 6.0);
+          spawnGoon(lv, [p.x + rand(-14,14), Math.max(lv.door2Z+6, p.z - 14)]);
+        } else {
+          g.x = (g.patrolBaseX ?? g.x) + Math.sin(game.time * 1.15 + g.phase) * 9.0;
+          resolveWorld(g, g.r, false);
+          continue;
+        }
+      }
+
       if(g.spd>0 && dist>3.4 && sameZone){ g.x+=dx/dist*g.spd*dt; g.z+=dz/dist*g.spd*dt; resolveWorld(g,g.r,false); }
       g.y = g.fly>0 ? g.fly+Math.sin(g.phase)*0.55 : (g.type==="lizard_zuck"?Math.abs(Math.sin(g.phase*1.5))*0.75:0);
       g.atkCd-=dt;
@@ -1441,14 +1546,22 @@
       if(!game.door1Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z+0.65,0,0,0,W*1.6,0.45,0.2),"#38bdf8",{em:"#38bdf8",emStr:1.2});}
       if(!game.door2Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z+0.65,0,0,0,W*1.6,0.45,0.2),"#fbbf24",{em:"#fbbf24",emStr:1.2});}
       if(!game.door3Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z+0.65,0,0,0,W*1.6,0.45,0.2),"#f43f5e",{em:"#f43f5e",emStr:1.2});}
-      for(const pr of game.props){const m=pr.kind==="cyl"?PRIM.cyl:(pr.kind==="sphere"?PRIM.sphere:(pr.kind==="torus"?PRIM.torus:PRIM.box));drawPrim(m,M4.trs(pr.x,pr.y,pr.z,pr.kind==="torus"?Math.PI/2:0,pr.spin?game.time*0.7:0,0,pr.w,pr.h,pr.d),pr.col,{met:pr.met||0.2,em:pr.em,emStr:pr.emStr||0.85});}
+      for(const pr of game.props){const m=pr.kind==="cyl"?PRIM.cyl:(pr.kind==="sphere"?PRIM.sphere:(pr.kind==="torus"?PRIM.torus:PRIM.box));drawPrim(m,M4.trs(pr.x,pr.y,pr.z,pr.kind==="torus"?Math.PI/2:0,pr.spin?game.time*0.7:0,0,pr.w,pr.h,pr.d),pr.col,{tex:pr.tex,met:pr.met||0.2,em:pr.em,emStr:pr.emStr||0.85});}
       for(const af of game.ambientFlyers){const x=Math.cos(af.ang)*af.r,z=Math.sin(af.ang)*af.r-14,yaw=-af.ang;if(af.kind==="tesla"){drawPrim(PRIM.box,M4.trs(x,af.y,z,0,yaw,0,2.0,0.68,4.0),"#e2e8f0",{met:0.9});drawPrim(PRIM.box,M4.trs(x,af.y-0.42,z,0,yaw,0,1.4,0.16,2.2),"#22d3ee",{em:"#22d3ee",emStr:1.1});}else{drawPrim(PRIM.cyl,M4.trs(x,af.y,z,0,game.time*2,0,4.4,0.5,4.4),"#94a3b8",{met:0.9});drawPrim(PRIM.sphere,M4.trs(x,af.y+0.55,z,0,0,0,1.9,1.0,1.9),"#22d3ee",{em:"#22d3ee",emStr:0.9});}}
       for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done){const bob=Math.sin(game.time*4+ob.x)*0.2;drawPrim(PRIM.sphere,M4.trs(ob.x,ob.y+bob,ob.z,0,0,0,ob.r*1.1,ob.r*1.1,ob.r*1.1),ob.col,{em:ob.col,emStr:1.3});drawPrim(PRIM.torus,M4.trs(ob.x,ob.y+bob,ob.z,0,game.time*2.2,0,ob.r*0.95,ob.r*0.95,ob.r*0.95),"#fff",{em:ob.col,emStr:1.0});}
       if(game.biden) drawBidenChandelier();
       if(game.boss){const b=game.boss;if(b.enraged)drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,2.9,2.9,2.9),b.color,{em:b.color,emStr:1.3});drawCustomModel(b.key,b.x,0,b.z,b.yaw,b.scale,b.flash>0?0.75:0,Math.sin(game.time*2.5)*0.05);}
       if(game.deathStatue) drawCustomModel(game.deathStatue.key,game.deathStatue.x,0,game.deathStatue.z,game.deathStatue.yaw,game.deathStatue.scale,0,0);
       for(const sw of game.shockwaves) drawPrim(PRIM.torus,M4.trs(sw.x,0.32,sw.z,Math.PI/2,0,0,sw.r,sw.r,2.6),sw.col,{em:sw.col,emStr:1.2});
-      for(const g of game.goons) drawGoon(g);
+      for(const g of game.goons) {
+        drawGoon(g);
+        // Glowing red/amber stealth detection ring around patrolling Shadow Spies in Taiwan!
+        if (lv.stealthTaiwan && g.type==="secret_spy" && !game.door2Open && !game.stealthBroken && g.z > lv.door2Z) {
+          const dr = game.player.crouching ? 5.2 : 11.2;
+          const rc = game.player.crouching ? "#fbbf24" : "#f43f5e";
+          drawPrim(PRIM.torus, M4.trs(g.x, 0.14, g.z, Math.PI/2, 0, game.time*1.2, dr, dr, 0.9), rc, { em:rc, emStr:0.95 });
+        }
+      }
       for(const pk of game.pickups){const y=pk.y+Math.sin(game.time*4+pk.x)*0.15,c=pk.kind==="token"?"#38bdf8":(pk.kind==="medkit"?"#10b981":(pk.kind==="battery"?"#fbbf24":pk.col));drawPrim(pk.kind==="token"?PRIM.sphere:PRIM.box,M4.trs(pk.x,y,pk.z,0,game.time*2,0,0.65,0.45,0.65),c,{em:c,emStr:1.0});}
     }
     for(const pr of game.projectiles) drawPrim(PRIM.sphere,M4.trs(pr.x,pr.y,pr.z,0,0,0,pr.r*2,pr.r*2,pr.r*2),pr.col,{em:pr.col,emStr:1.4});
