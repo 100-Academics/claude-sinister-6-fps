@@ -2577,7 +2577,8 @@
       for(const [wx,wz,sx,sz] of [
         [-58,  8, 1.8,106],  // West outer wall
         [ 58,  8, 1.8,106],  // East outer wall
-        [  0, 60, 118,1.8],  // South outer wall (behind spawn)
+        [-33, 60,  52,1.8],  // South-West outer wall (left of laser gate doorway!)
+        [ 33, 60,  52,1.8],  // South-East outer wall (right of laser gate doorway!)
         [-34,-44,  49,1.8],  // North-West wall (left of grand stairs)
         [ 34,-44,  49,1.8],  // North-East wall (right of grand stairs)
       ]) {
@@ -2587,8 +2588,11 @@
         drawPrim(PRIM.box,M4.trs(wx,5.6,wz,0,0,0,sx+0.16,0.35,sz+0.16),"#38bdf8",{em:"#38bdf8",emStr:0.55});
         drawPrim(PRIM.box,M4.trs(wx,10.9,wz,0,0,0,sx+0.16,0.5,sz+0.16),"#94a3b8",{met:0.6});
       }
-      // Vertical structural pilasters along South, East & North walls
-      for (const px of [-46,-32,-18,-4,10,24,38,52]) {
+      // Overhead concrete header above open South entrance doorway (x in [-7, 7], y in [6.6, 11.4])
+      drawPrim(PRIM.box,M4.trs(0,9.0,60,0,0,0,15.6,4.8,1.8),"#334861",{rough:0.72});
+      drawPrim(PRIM.box,M4.trs(0,10.9,60,0,0,0,15.8,0.5,1.96),"#94a3b8",{met:0.6});
+      // Vertical structural pilasters along South, East & North walls (framing the doorway cleanly!)
+      for (const px of [-46,-32,-18,-8.0,8.0,24,38,52]) {
         drawPrim(PRIM.box,M4.trs(px,5.7,58.8,0,0,0,1.4,11.4,1.2),"#435a75",{met:0.45});
         if (Math.abs(px) > 12) drawPrim(PRIM.box,M4.trs(px,5.7,-42.8,0,0,0,1.4,11.4,1.2),"#435a75",{met:0.45});
       }
@@ -2618,24 +2622,29 @@
         drawPrim(PRIM.cyl,M4.trs(lx,3.4,78,0,0,0,0.28,6.8,0.28),"#334155",{met:0.75});
         drawPrim(PRIM.box,M4.trs(lx,6.9,78,0,0,0,1.4,0.26,0.7),"#fef3c7",{em:"#fde68a",emStr:0.95});
       }
-      // Clear unobstructed monument exterior sign!
-      drawPrim(PRIM.box,M4.trs(21,3.5,67,0,0,0,11.5,5.6,0.9),"#fff",{tex:SIGN_TEX.claude_exterior});
+      // Clear unobstructed C.L.A.U.D.E. HQ exterior marquee centered right ABOVE the laser gate!
+      drawPrim(PRIM.box,M4.trs(0,9.0,61.18,0,0,0,13.6,4.2,0.45),"#fff",{tex:SIGN_TEX.claude_exterior});
       drawPrim(PRIM.box,M4.trs(-11,1.7,66,0,0,0,3.8,3.4,3.8),"#334155",{met:0.65});
       drawPrim(PRIM.box,M4.trs(-11,2.2,66,0,0,0,4.0,1.2,2.4),"#0f172a",{met:0.85});
       if (MODELS.cfbi_agent) drawCustomModel("cfbi_agent", -5.5, 0, 65.5, 0, 1.24, 0, 0);
-      // Sliding steel doors + LASER SECURITY WALL (vanishes immediately once ID verified!)
+      // Side emitter pylons framing the laser security gate (x = +-7.3)
+      for (const ex of [-7.3, 7.3]) {
+        drawPrim(PRIM.box,M4.trs(ex,3.3,60.9,0,0,0,0.85,6.6,1.15),"#1e293b",{met:0.85});
+        drawPrim(PRIM.box,M4.trs(ex,3.3,61.48,0,0,0,0.32,5.8,0.16),game.hqGate.idChecked?"#34d399":"#f43f5e",{em:game.hqGate.idChecked?"#34d399":"#f43f5e",emStr:1.5});
+      }
+      // Sliding steel doors + LASER SECURITY WALL (brightly visible right in front of spawn, turns off on ID scan!)
       const slide = game.hqGate.openFrac * 6.8;
-      drawPrim(PRIM.box,M4.trs(-3.5-slide,3.2,60.0,0,0,0,7.0,6.4,0.5),"#1e2e40",{met:0.85});
-      drawPrim(PRIM.box,M4.trs( 3.5+slide,3.2,60.0,0,0,0,7.0,6.4,0.5),"#1e2e40",{met:0.85});
-      drawPrim(PRIM.box,M4.trs(0,6.7,60.4,0,0,0,15.6,0.5,0.6),game.hqGate.idChecked?"#34d399":"#f43f5e",{em:game.hqGate.idChecked?"#34d399":"#f43f5e",emStr:1.1});
+      drawPrim(PRIM.box,M4.trs(-3.5-slide,3.2,59.85,0,0,0,7.0,6.4,0.5),"#1e2e40",{met:0.85});
+      drawPrim(PRIM.box,M4.trs( 3.5+slide,3.2,59.85,0,0,0,7.0,6.4,0.5),"#1e2e40",{met:0.85});
+      drawPrim(PRIM.box,M4.trs(0,6.7,60.9,0,0,0,15.6,0.5,0.6),game.hqGate.idChecked?"#34d399":"#f43f5e",{em:game.hqGate.idChecked?"#34d399":"#f43f5e",emStr:1.25});
       if (!game.hqGate.idChecked) {
         for (let lx = -5.6; lx <= 5.6; lx += 1.6) {
-          drawPrim(PRIM.cyl,M4.trs(lx,3.2,60.45,0,0,0,0.09,6.2,0.09),"#f43f5e",{em:"#f43f5e",emStr:1.4});
+          drawPrim(PRIM.cyl,M4.trs(lx,3.25,61.05,0,0,0,0.18,6.5,0.18),"#ff1f4b",{em:"#ff1f4b",emStr:1.6});
         }
-        for (const ly of [1.4, 3.0, 4.6]) {
-          drawPrim(PRIM.box,M4.trs(0,ly,60.45,0,0,0,13.6,0.12,0.12),"#f43f5e",{em:"#f43f5e",emStr:1.3});
+        for (const ly of [1.2, 2.6, 4.0, 5.4]) {
+          drawPrim(PRIM.box,M4.trs(0,ly,61.05,0,0,0,14.2,0.18,0.18),"#ff1f4b",{em:"#ff1f4b",emStr:1.6});
         }
-        drawPrim(PRIM.box,M4.trs(0,3.2,60.45,0,0,0,13.6,6.2,0.06),"#f43f5e",{em:"#f43f5e",emStr:0.45,alpha:0.18});
+        drawPrim(PRIM.box,M4.trs(0,3.25,61.05,0,0,0,14.2,6.4,0.08),"#f43f5e",{em:"#f43f5e",emStr:0.55,alpha:0.24});
       }
       drawPrim(PRIM.box,M4.trs(26,1.1,76,0,0.4,0,2.8,1.5,5.8),"#12171e",{met:0.85});
       drawPrim(PRIM.box,M4.trs(26,2.1,75.4,0,0.4,0,2.5,0.9,3.2),"#0f172a",{met:0.9});
@@ -3388,7 +3397,7 @@
   function updateHUD() {
     if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="skydive" && game.mode!=="hq_hub" && game.mode!=="dialogue" && game.mode!=="zuck_transform") return;
     const p=game.player, lv=LEVELS[game.levelIdx];
-    const zLabel = game.mode==="hq_hub" ? `CONTAINMENT JAIL (${game.completed.size}/6 CAPTURED)` :
+    const zLabel = game.mode==="hq_hub" ? (p.z > 60 && p.y < 6 ? "EXTERIOR SECURITY GATE" : (p.y > 9 ? "HANGAR 01 AIRBASE" : `SUB-LEVEL 4B (${game.completed.size}/6 CAPTURED)`)) :
                    (game.mode==="skydive" ? `ALTITUDE ${Math.max(0,Math.round(game.skydive.alt))}m • HOOPS ${game.skydive.hoopsHit}/3` :
                    (game.mode==="sky" ? "AIRSPACE • TAKEOFF & INTERCEPT" : (lv.zones && game.currentZoneIdx>=0 ? lv.zones[game.currentZoneIdx].name : "ZONE 1")));
     document.getElementById("zoneText").textContent = zLabel;
@@ -3546,7 +3555,7 @@
       const d = document.createElement("div");
       if (!kind) {
         d.className = "w-slot empty";
-        d.innerHTML = `<div class="w-key">[${5+pi}]</div><div class="w-name" style="color:var(--muted)">EMPTY</div><div class="w-meta">[E] Pack</div>`;
+        d.innerHTML = `<div class="w-key">[${5+pi}]</div><div class="w-name" style="color:var(--muted)">EMPTY</div><div class="w-meta">[I] Pack</div>`;
       } else {
         const pm = PACK_META[kind];
         d.className = "w-slot";
@@ -3639,7 +3648,7 @@
   }
 
   // Input
-  const lockPointer = () => { try { canvas.requestPointerLock && canvas.requestPointerLock(); } catch(_){} };
+  const lockPointer = () => { try { const pr = canvas.requestPointerLock && canvas.requestPointerLock(); if (pr && typeof pr.catch === "function") pr.catch(()=>{}); } catch(_){} };
   const unlockPointer = () => { try { document.pointerLockElement && document.exitPointerLock(); } catch(_){} };
   document.addEventListener("pointerlockchange", () => { game.pointerLocked = document.pointerLockElement === canvas; });
   canvas.addEventListener("contextmenu", e=>e.preventDefault());
