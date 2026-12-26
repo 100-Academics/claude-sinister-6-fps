@@ -1332,13 +1332,14 @@
   // -------------------------------------------------------------------------
   // Walkable 3D C.L.A.U.D.E. HQ Hangar, Sinister 6 Jail Room & Stealth Plane!
   // -------------------------------------------------------------------------
-  function enterHqHub() {
+  function enterHqHub(insideLobby = false) {
     hideModals(); game.mode = "hq_hub"; game.player.scoped = false;
-    // Spawn OUTSIDE the C.L.A.U.D.E. compound entrance plaza! Walk up for auto-ID check.
-    game.player.x = 0; game.player.y = 0; game.player.z = 88; game.player.vy = 0; game.player.vx = 0; game.player.yaw = 0; game.player.pitch = 0;
+    // First visit starts OUTSIDE (auto-ID laser gate); returning from a mission spawns right inside the LOBBY!
+    game.player.x = 0; game.player.y = 0; game.player.z = insideLobby ? 46 : 88;
+    game.player.vy = 0; game.player.vx = 0; game.player.yaw = 0; game.player.pitch = 0;
     game.player.onGround = true; game.player.crouching = false; game.player.eyeH = 1.72;
     game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens;
-    game.hqGate = { idChecked: false, openFrac: 0 };
+    game.hqGate = insideLobby ? { idChecked: true, openFrac: 1 } : { idChecked: false, openFrac: 0 };
     document.getElementById("hud").classList.remove("hidden");
     document.getElementById("weaponBar").classList.remove("hidden");
     document.getElementById("controlsHint").classList.remove("hidden");
@@ -1348,10 +1349,10 @@
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("lvlTitle").textContent = "C.L.A.U.D.E. HQ & AIRBASE";
-    document.getElementById("zoneText").textContent = `EXTERIOR ENTRANCE (${game.completed.size}/6 LOCKED UP)`;
+    document.getElementById("zoneText").textContent = insideLobby ? `HQ LOBBY (${game.completed.size}/6 LOCKED UP)` : `EXTERIOR ENTRANCE (${game.completed.size}/6 LOCKED UP)`;
     document.getElementById("commsBox").style.opacity = "0";
     renderWeaponBar();
-    showToast("WALK FORWARD TO C.L.A.U.D.E. HQ SECURITY GATE!", 3.0);
+    showToast(insideLobby ? "WELCOME BACK TO C.L.A.U.D.E. HQ LOBBY!" : "WALK TO SECURITY GATE — ID CARD IN [I] INV!", 3.0);
   }
   function startJetTakeoff(destLevel = game.selectedSector) {
     game.mode = "jet_takeoff";
@@ -1862,8 +1863,8 @@
         if (sk.destLevel === 5) startSkydiveTaiwan();
         else { buildLevel(sk.destLevel); showToast(`✈ AUTO-LANDED — EXPLORE ${LEVELS[sk.destLevel].title.toUpperCase()}!`, 2.8); }
       } else {
-        enterHqHub();
-        showToast("ARRIVED AT C.L.A.U.D.E. HQ & CONTAINMENT JAIL!", 2.5);
+        enterHqHub(true);
+        showToast("WELCOME BACK TO C.L.A.U.D.E. HQ LOBBY!", 2.5);
       }
     }
   }
@@ -1895,52 +1896,46 @@
 
     // Determine exact floor height (outside z>60, underground y=0, stairs y=0->12, topside airbase y=12!)
     let floorY = 0;
-    if (p.z < -22 && p.z > -50 && p.y >= -0.5) {
-      if (Math.abs(p.x) <= 8.2) {
-        floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
-      } else {
-        // Side wall of stair shaft (smooth clamp along X/Z without jarring teleport!)
-        if (Math.abs(p.x) < 10.5 && p.z > -46 && p.z < -23) p.x = (p.x >= 0 ? 10.5 : -10.5);
-        else p.z = (p.y < 6 ? -21.8 : -50.2);
-        floorY = (p.y < 6 ? 0 : 12);
-      }
-    } else if (p.z <= -50 && p.y > 6) {
+    if (p.z <= -50 && p.y >= 7.0) {
       floorY = 12;
-      // Wide Area 51 exterior airbase bounds!
       p.x = clamp(p.x, -86, 86);
-      p.z = clamp(p.z, -188, -50);
-      // Solid topside obstacles (Control Tower, Radomes, Fuel Truck!)
-      for (const [ox,oz,hx,hz] of [[60,-134,5.0,5.0],[-60,-138,7.0,7.0],[-60,-104,5.2,5.2],[26,-74,2.4,5.2]]) {
+      p.z = clamp(p.z, -188, -49.5);
+      for (const [ox,oz,hx,hz] of [[60,-104,5.0,5.0],[-60,-158,7.0,7.0],[-60,-104,5.2,5.2],[26,-74,2.4,5.2]]) {
         const dx=p.x-ox, dz=p.z-oz;
         if (Math.abs(dx)<hx && Math.abs(dz)<hz) {
           if (hx-Math.abs(dx) < hz-Math.abs(dz)) p.x = ox + Math.sign(dx||1)*hx;
           else p.z = oz + Math.sign(dz||1)*hz;
         }
       }
+    } else if (p.z < -22 && p.z > -50.5) {
+      if (Math.abs(p.x) <= 8.2) {
+        floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
+      } else {
+        p.x = (p.x >= 0 ? 8.1 : -8.1);
+        floorY = clamp((-22 - p.z) / 28 * 12, 0, 12);
+      }
     } else {
       floorY = 0;
       p.x = clamp(p.x, -44.2, 55.5);
       p.z = clamp(p.z, -41.5, 96.0);
-      // South compound outer wall (z=60): wide automatic sliding doorway x in [-7, +7] once ID verified!
+      // South compound outer wall (z=60): laser wall + sliding door open once ID verified!
       if (Math.abs(p.z - 60) < 1.1 && (Math.abs(p.x) > 7 || game.hqGate.openFrac < 0.7)) {
         p.z = (p.z > 60 ? 61.1 : 58.9);
       }
-      // Comprehensive solid furniture collision across HQ (desks, workbench, sofas, War Table, crates!)
+      // Solid furniture collision — tightened around Dario's desk so you can walk RIGHT behind it!
       const hqSolids = [
-        [0, 4, 5.2, 5.2],           // Central Ops War Table
-        [0, 40, 5.4, 1.8],          // Lobby reception counter
-        [-28, 6, 2.2, 3.8],         // Jail guard desk
-        [42, -23.0, 4.1, 1.9],      // Dario executive main desk
-        [44.8, -25.2, 1.8, 2.6],    // Dario L-return desk
-        [52.5, -24.0, 2.0, 4.6],    // Dario visitor sofa
-        [46.2, 0.5, 2.0, 4.4],      // Armory gunsmith workbench
-        [36.5, -7.6, 2.0, 1.8],     // Armory crate 1
-        [36.5, 8.6, 2.0, 1.8],      // Armory crate 2
-        [48.5, -8.0, 2.0, 1.8],     // Armory crate 3
-        [27, 26, 3.2, 1.8], [39, 26, 3.2, 1.8], [27, 16, 3.2, 1.8], [39, 16, 3.2, 1.8], // Analyst desks
-        [39.0, 50.0, 1.8, 1.8],     // Bedroom armchair
-        [44.5, 36.2, 3.4, 1.3],     // Bedroom carved bookcase
-        [48.4, 39.9, 1.6, 1.6], [48.4, 48.1, 1.6, 1.6], // Nightstands
+        [0, 4, 4.8, 4.8],           // Central Ops War Table
+        [0, 40, 5.2, 1.4],          // Lobby reception counter
+        [-28, 6, 1.8, 3.2],         // Jail guard desk
+        [42, -23.0, 3.3, 1.15],     // Dario main walnut desk (wide walkway West & behind!)
+        [44.8, -25.2, 0.95, 1.85],  // Dario L-return desk
+        [52.5, -24.0, 1.6, 4.0],    // Dario visitor sofa
+        [46.2, 0.5, 1.6, 3.9],      // Armory gunsmith workbench
+        [36.5, -7.6, 1.6, 1.4], [36.5, 8.6, 1.6, 1.4], [48.5, -8.0, 1.6, 1.4],
+        [27, 26, 2.7, 1.4], [39, 26, 2.7, 1.4], [27, 16, 2.7, 1.4], [39, 16, 2.7, 1.4],
+        [39.0, 50.0, 1.5, 1.5],     // Bedroom armchair
+        [44.5, 36.2, 3.0, 1.1],     // Bedroom bookcase
+        [48.4, 39.9, 1.3, 1.3], [48.4, 48.1, 1.3, 1.3],
       ];
       for (const [ox,oz,hx,hz] of hqSolids) {
         const dx=p.x-ox, dz=p.z-oz;
@@ -2000,9 +1995,9 @@
     p.y += p.vy * dt;
     if (p.y <= floorY) { p.y = floorY; p.vy = 0; p.onGround = true; }
     else if (p.y > floorY + 0.35) p.onGround = false;
-    // Keep head below underground ceiling slab (y=11.0) except inside the open stairwell shaft
-    const inShaft = (p.z < -21 && p.z > -51 && Math.abs(p.x) <= 9.5);
-    if (!inShaft && p.y < 10 && p.y + p.eyeH > 10.35) { p.y = 10.35 - p.eyeH; if (p.vy > 0) p.vy = 0; }
+    // Smoothly rise above underground ceiling when climbing inside stair shaft!
+    const inShaft = (p.z < -21 && p.z > -52 && Math.abs(p.x) <= 9.5);
+    if (!inShaft && p.y < 10 && p.y + p.eyeH > 10.4) { p.y = 10.4 - p.eyeH; if (p.vy > 0) p.vy = 0; }
 
     game.nearInteract = null;
     if (p.y < 4 && Math.hypot(p.x - 42, p.z - (-26)) < 7.2) game.nearInteract = { kind:"dario" };
@@ -2413,34 +2408,52 @@
           drawPrim(PRIM.box,M4.trs(lx,10.92,lz,0,0,0,11.5,0.18,1.5),"#e0f2fe",{em:"#bae6fd",emStr:0.95});
         }
       }
-      // Directional glowing floor guide strips from Spawn Lobby!
-      drawPrim(PRIM.box,M4.trs(  0,0.03, 14,0,0,0, 1.4,0.06,68),"#22d3ee",{em:"#22d3ee",emStr:0.55});
-      drawPrim(PRIM.box,M4.trs(-18,0.03,  6,0,0,0,34,0.06, 1.2),"#fb7185",{em:"#fb7185",emStr:0.55});
-      drawPrim(PRIM.box,M4.trs( 20,0.03,-16,0,0,0,36,0.06, 1.2),"#fbbf24",{em:"#fbbf24",emStr:0.55});
-      drawPrim(PRIM.box,M4.trs( 18,0.03, 44,0,0,0,32,0.06, 1.2),"#60a5fa",{em:"#60a5fa",emStr:0.5});
+      // Subtle inlaid floor guide lines (clean thin lines instead of chunky glowing slabs!)
+      drawPrim(PRIM.box,M4.trs(  0,0.02, 14,0,0,0, 0.35,0.04,64),"#38bdf8",{em:"#38bdf8",emStr:0.45});
+      drawPrim(PRIM.box,M4.trs(-18,0.02,  6,0,0,0,34,0.04, 0.32),"#fb7185",{em:"#fb7185",emStr:0.45});
+      drawPrim(PRIM.box,M4.trs( 18,0.02,-19,0,0,0,26,0.04, 0.32),"#fbbf24",{em:"#fbbf24",emStr:0.45});
+      drawPrim(PRIM.box,M4.trs( 18,0.02, 44,0,0,0,30,0.04, 0.32),"#60a5fa",{em:"#60a5fa",emStr:0.4});
 
-      // OUTSIDE COMPOUND PLAZA (z=60..98) + AUTO-ID SLIDING SECURITY GATE (NO weird cyan lobby arch!)
-      drawPrim(PRIM.box,M4.trs(0,-0.5,80,0,0,0,118,1,42),"#2b313a",{rough:0.88}); // Asphalt courtyard
-      for (let lx=-42; lx<=42; lx+=14) {
+      // OUTSIDE COMPOUND PLAZA (z=60..98) + LASER SECURITY GATE + AUTO-ID CHECK!
+      drawPrim(PRIM.box,M4.trs(0,-0.5,80,0,0,0,118,1,42),"#2b313a",{rough:0.88});
+      for (const lx of [-42,-28,-16,16,28,42]) {
         drawPrim(PRIM.cyl,M4.trs(lx,3.4,78,0,0,0,0.28,6.8,0.28),"#334155",{met:0.75});
         drawPrim(PRIM.box,M4.trs(lx,6.9,78,0,0,0,1.4,0.26,0.7),"#fef3c7",{em:"#fde68a",emStr:0.95});
       }
-      // Monument exterior sign + security guard booth outside!
-      drawPrim(PRIM.box,M4.trs(14,3.4,67,0,0,0,11.5,5.6,0.9),"#fff",{tex:SIGN_TEX.claude_exterior});
+      // Clear unobstructed monument exterior sign!
+      drawPrim(PRIM.box,M4.trs(21,3.5,67,0,0,0,11.5,5.6,0.9),"#fff",{tex:SIGN_TEX.claude_exterior});
       drawPrim(PRIM.box,M4.trs(-11,1.7,66,0,0,0,3.8,3.4,3.8),"#334155",{met:0.65});
       drawPrim(PRIM.box,M4.trs(-11,2.2,66,0,0,0,4.0,1.2,2.4),"#0f172a",{met:0.85});
       if (MODELS.cfbi_agent) drawCustomModel("cfbi_agent", -5.5, 0, 65.5, 0, 1.24, 0, 0);
-      // Sliding automatic steel entrance doors at z=60 (x in [-7,7])
+      // Sliding steel doors + LASER SECURITY WALL (vanishes immediately once ID verified!)
       const slide = game.hqGate.openFrac * 6.8;
       drawPrim(PRIM.box,M4.trs(-3.5-slide,3.2,60.0,0,0,0,7.0,6.4,0.5),"#1e2e40",{met:0.85});
       drawPrim(PRIM.box,M4.trs( 3.5+slide,3.2,60.0,0,0,0,7.0,6.4,0.5),"#1e2e40",{met:0.85});
-      drawPrim(PRIM.box,M4.trs(0,6.7,60.4,0,0,0,15.6,0.5,0.6),game.hqGate.idChecked?"#34d399":"#f59e0b",{em:game.hqGate.idChecked?"#34d399":"#f59e0b",emStr:1.05});
-      // Armored black Agency SUV parked outside!
-      drawPrim(PRIM.box,M4.trs(24,1.1,76,0,0.4,0,2.8,1.5,5.8),"#12171e",{met:0.85});
-      drawPrim(PRIM.box,M4.trs(24,2.1,75.4,0,0.4,0,2.5,0.9,3.2),"#0f172a",{met:0.9});
-      // ZONE A: Clean Reception Lobby (NO floating cyan rectangle arch!)
-      drawPrim(PRIM.box,M4.trs(0,0.72,40,0,0,0,9.5,1.44,2.2),"#1e2e40",{met:0.55});
-      drawPrim(PRIM.box,M4.trs(0,1.46,40,0,0,0,9.8,0.14,2.5),"#38bdf8",{em:"#38bdf8",emStr:0.65});
+      drawPrim(PRIM.box,M4.trs(0,6.7,60.4,0,0,0,15.6,0.5,0.6),game.hqGate.idChecked?"#34d399":"#f43f5e",{em:game.hqGate.idChecked?"#34d399":"#f43f5e",emStr:1.1});
+      if (!game.hqGate.idChecked) {
+        for (let lx = -5.6; lx <= 5.6; lx += 1.6) {
+          drawPrim(PRIM.cyl,M4.trs(lx,3.2,60.45,0,0,0,0.09,6.2,0.09),"#f43f5e",{em:"#f43f5e",emStr:1.4});
+        }
+        for (const ly of [1.4, 3.0, 4.6]) {
+          drawPrim(PRIM.box,M4.trs(0,ly,60.45,0,0,0,13.6,0.12,0.12),"#f43f5e",{em:"#f43f5e",emStr:1.3});
+        }
+        drawPrim(PRIM.box,M4.trs(0,3.2,60.45,0,0,0,13.6,6.2,0.06),"#f43f5e",{em:"#f43f5e",emStr:0.45,alpha:0.18});
+      }
+      drawPrim(PRIM.box,M4.trs(26,1.1,76,0,0.4,0,2.8,1.5,5.8),"#12171e",{met:0.85});
+      drawPrim(PRIM.box,M4.trs(26,2.1,75.4,0,0.4,0,2.5,0.9,3.2),"#0f172a",{met:0.9});
+      // FANCY DECORATIVE MARBLE & WALNUT LOBBY RECEPTION DESK (monitors, lamp, orchid, brass trim!)
+      drawPrim(PRIM.box,M4.trs(0,0.72,40,0,0,0,9.6,1.44,1.9),"#4a301e",{rough:0.45}); // Walnut front
+      drawPrim(PRIM.box,M4.trs(0,1.48,40,0,0,0,10.0,0.18,2.2),"#ece7de",{rough:0.30}); // White marble top!
+      drawPrim(PRIM.box,M4.trs(0,0.18,40.98,0,0,0,9.2,0.22,0.12),"#d4af37",{met:0.88}); // Brass plinth trim
+      drawPrim(PRIM.box,M4.trs(0,0.88,40.98,0,0,0,8.2,0.12,0.08),"#fde68a",{em:"#fbbf24",emStr:0.9}); // Warm front glow
+      for (const mx of [-2.2, 2.2]) {
+        drawPrim(PRIM.box,M4.trs(mx,1.88,40.1,0,0,0,1.3,0.76,0.08),"#0f172a",{met:0.8});
+        drawPrim(PRIM.box,M4.trs(mx,1.88,40.15,0,0,0,1.18,0.64,0.04),"#38bdf8",{em:"#38bdf8",emStr:0.65});
+      }
+      drawPrim(PRIM.cyl,M4.trs(0,1.82,40.0,0,0,0,0.45,0.52,0.45),"#f8fafc",{rough:0.35}); // Orchid pot
+      drawPrim(PRIM.sphere,M4.trs(0,2.28,40.0,0,0,0,0.68,0.46,0.68),"#f472b6",{rough:0.6}); // Floral centerpiece!
+      drawPrim(PRIM.cyl,M4.trs(-3.8,1.86,39.9,0,0,0,0.18,0.6,0.18),"#d4af37",{met:0.9}); // Brass desk lamp
+      drawPrim(PRIM.cyl,M4.trs(-3.8,2.24,39.9,0,0,0,0.72,0.45,0.72),"#fef3c7",{em:"#fbbf24",emStr:1.1});
       // CLEAN FRAMED STEEL ARCHWAY at base of stairs (z=-21.2) — sign NEVER clips through stairs!
       for (const ax of [-8.8, 8.8]) drawPrim(PRIM.box,M4.trs(ax,5.6,-21.2,0,0,0,1.2,11.2,1.6),"#334155",{met:0.8});
       drawPrim(PRIM.box,M4.trs(0,10.6,-21.2,0,0,0,18.8,1.2,1.8),"#27384d",{met:0.8});
@@ -2833,24 +2846,26 @@
         drawPrim(PRIM.box, M4.trs(wx, 31.2, wz, 0,0,0, 6.4, 3.2, 6.4), "#1e293b", { met:0.8 });
         drawPrim(PRIM.box, M4.trs(wx, 31.4, wz, 0,0,0, 6.6, 1.4, 6.6), "#fde68a", { em:"#fbbf24", emStr:0.45 });
       }
-      // Rear Hangar Control Bulkhead (z=-48) — COOL tactical shutters, Flight Departure Board & Catwalk!
-      drawPrim(PRIM.box, M4.trs(0, 22.0, -47.5, 0,0,0, 74, 20.0, 1.6), "#2c3846", { met:0.65 });
-      drawPrim(PRIM.box, M4.trs(0, 22.0, -48.5, 0,0,0, 22, 8.8, 0.4), "#fff", { tex:SIGN_TEX.departure_board });
-      drawPrim(PRIM.box, M4.trs(0, 16.2, -49.2, 0,0,0, 68, 0.4, 2.8), "#334155", { met:0.8 }); // Catwalk deck
-      for (const sx of [-24, 24]) {
-        drawPrim(PRIM.box, M4.trs(sx, 16.5, -48.4, 0,0,0, 14, 9.0, 0.35), "#475569", { met:0.75 }); // Blast shutters
-        drawPrim(PRIM.sphere, M4.trs(sx, 21.8, -48.7, 0,0,0, 0.9, 0.9, 0.9), "#f59e0b", { em:"#fbbf24", emStr:Math.sin(game.time*4+sx)>0?1.3:0.25 });
-      }
       // Elevator pad topside
       drawPrim(PRIM.box, M4.trs(-14, 12.14, -58, 0,0,0, 4.2, 0.28, 4.2), "#fbbf24", { em:"#fbbf24", emStr:0.95 });
-      // MASSIVE STEEL HANGAR 01 ARCH BAYS
-      for (const hz of [-54, -72, -90, -108]) {
-        drawPrim(PRIM.box, M4.trs(-36, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs( 36, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs(0, 32.0, hz, 0,0,0, 74, 2.0, 2.6), "#27374b", { met:0.8 });
-        drawPrim(PRIM.box, M4.trs(0, 30.8, hz, 0,0,0, 46, 0.35, 0.8), "#e0f2fe", { em:"#bae6fd", emStr:0.95 });
+      // EXPANDED HANGAR 01 (88m wide x 86m deep, OPEN stair exit — NO wall blocking stairs!)
+      drawPrim(PRIM.box, M4.trs(-42, 22.0, -96, 0,0,0, 1.4, 20.0, 86), "#323d4b", { met:0.65 }); // West hangar wall
+      drawPrim(PRIM.box, M4.trs( 42, 22.0, -96, 0,0,0, 1.4, 20.0, 86), "#323d4b", { met:0.65 }); // East hangar wall
+      // Flight Departure Ops Board mounted cleanly on West hangar wall!
+      drawPrim(PRIM.box, M4.trs(-41.0, 20.0, -78, 0, Math.PI/2, 0, 20.0, 8.2, 0.4), "#fff", { tex:SIGN_TEX.departure_board });
+      // Tool carts, spare turbine engine & fuel pallets inside expanded Hangar 01!
+      drawPrim(PRIM.box, M4.trs(-30, 13.0, -68, 0,0,0, 3.2, 2.0, 5.2), "#b91c1c", { met:0.65 }); // Red tool cart
+      drawPrim(PRIM.cyl, M4.trs(-28, 13.8, -86, Math.PI/2, 0, 0, 3.2, 5.2, 3.2), "#cbd5e1", { met:0.88 }); // Spare turbofan!
+      // Tall arched Hangar 01 roof trusses (wide clear portal over stairwell!)
+      for (const hz of [-54, -74, -94, -114, -134]) {
+        drawPrim(PRIM.box, M4.trs(-41, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs( 41, 22.0, hz, 0,0,0, 2.2, 20, 2.2), "#334155", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(0, 33.2, hz, 0,0,0, 84, 2.0, 2.6), "#27374b", { met:0.8 });
+        drawPrim(PRIM.box, M4.trs(0, 31.9, hz, 0,0,0, 56, 0.35, 0.8), "#e0f2fe", { em:"#bae6fd", emStr:0.95 });
       }
-      drawPrim(PRIM.box, M4.trs(0, 34.5, -54, 0,0,0, 22, 8.8, 0.7), "#fff", { tex:SIGN_TEX.hangar_01 });
+      drawPrim(PRIM.box, M4.trs(0, 37.8, -53.2, 0,0,0, 24, 9.0, 0.7), "#fff", { tex:SIGN_TEX.hangar_01 }); // Clear ABOVE beam!
+      // Safety stairwell railings on Hangar deck beside open ramp (x=+-9, z=-50..-34)
+      for (const rx of [-9.2, 9.2]) drawPrim(PRIM.box, M4.trs(rx, 13.0, -48, 0,0,0, 0.3, 2.0, 8.0), "#fbbf24", { em:"#fbbf24", emStr:0.5 });
       // Runway centerline & edge approach lights stretching far north!
       for (let rz=-64; rz>=-186; rz-=9) {
         drawPrim(PRIM.box, M4.trs(-11, 12.10, rz, 0,0,0, 0.7, 0.18, 2.4), "#38bdf8", { em:"#38bdf8", emStr:1.25 });
@@ -3038,15 +3053,54 @@
       for(const af of game.ambientFlyers){const x=Math.cos(af.ang)*af.r,z=Math.sin(af.ang)*af.r-14,yaw=-af.ang;if(af.kind==="tesla"){drawPrim(PRIM.box,M4.trs(x,af.y,z,0,yaw,0,2.0,0.68,4.0),"#e2e8f0",{met:0.9});drawPrim(PRIM.box,M4.trs(x,af.y-0.42,z,0,yaw,0,1.4,0.16,2.2),"#22d3ee",{em:"#22d3ee",emStr:1.1});}else{drawPrim(PRIM.cyl,M4.trs(x,af.y,z,0,game.time*2,0,4.4,0.5,4.4),"#94a3b8",{met:0.9});drawPrim(PRIM.sphere,M4.trs(x,af.y+0.55,z,0,0,0,1.9,1.0,1.9),"#22d3ee",{em:"#22d3ee",emStr:0.9});}}
       for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done){const bob=Math.sin(game.time*4+ob.x)*0.2;drawPrim(PRIM.sphere,M4.trs(ob.x,ob.y+bob,ob.z,0,0,0,ob.r*1.1,ob.r*1.1,ob.r*1.1),ob.col,{em:ob.col,emStr:1.3});drawPrim(PRIM.torus,M4.trs(ob.x,ob.y+bob,ob.z,0,game.time*2.2,0,ob.r*0.95,ob.r*0.95,ob.r*0.95),"#fff",{em:ob.col,emStr:1.0});}
       if(game.biden) drawBidenChandelier();
-      // Palm Beach Pete & CFBI Raid Mini-Quest rendering in White House!
+    // PALACE-GRADE WHITE HOUSE INTERIOR (Cross Hall, West/East Wings, Oval Office!)
+    if (lv.floorType === "whitehouse") {
+      // Enclosed bright cream-ivory coffered ceiling over Zones 3 & 4 (NO outdoor blue sky inside!)
+      drawPrim(PRIM.box, M4.trs(0, 11.4, -64, 0,0,0, lv.halfW*2, 0.8, 152), "#efeae0", { rough:0.8 });
+      for (let gz = -112; gz <= 4; gz += 24) {
+        // Tiered crystal-and-gold chandeliers hanging from the Cross Hall ceiling!
+        drawPrim(PRIM.cyl, M4.trs(0, 10.6, gz, 0,0,0, 0.16, 1.4, 0.16), "#d4af37", { met:0.9 });
+        drawPrim(PRIM.torus, M4.trs(0, 9.7, gz, Math.PI/2, 0, 0, 2.2, 2.2, 0.7), "#fbbf24", { met:0.9, em:"#fef08a", emStr:0.85 });
+        drawPrim(PRIM.torus, M4.trs(0, 9.2, gz, Math.PI/2, 0, 0, 1.3, 1.3, 0.5), "#fef9c3", { em:"#fde68a", emStr:1.1 });
+      }
+      // Gold border stripes flanking the royal crimson Cross Hall carpet!
+      drawPrim(PRIM.box, M4.trs(-4.65, 0.05, -56, 0,0,0, 0.35, 0.08, 138), "#d4af37", { met:0.85 });
+      drawPrim(PRIM.box, M4.trs( 4.65, 0.05, -56, 0,0,0, 0.35, 0.08, 138), "#d4af37", { met:0.85 });
+      // Gilt framed Presidential portraits & red velvet gilt benches along Cross Hall walls!
+      for (const [px, pz, pc] of [[-21.2, -38, "#2c3e50"], [-21.2, -48, "#4a2c1a"], [21.2, -38, "#1d3557"], [21.2, -48, "#5c341d"]]) {
+        drawPrim(PRIM.box, M4.trs(px, 4.4, pz, 0,0,0, 0.25, 3.8, 2.8), "#d4af37", { met:0.88 });
+        drawPrim(PRIM.box, M4.trs(px+(px<0?0.1: -0.1), 4.4, pz, 0,0,0, 0.14, 3.1, 2.1), pc, { rough:0.65 });
+        drawPrim(PRIM.box, M4.trs(px+(px<0?1.2:-1.2), 0.72, pz, 0,0,0, 1.2, 0.75, 2.8), "#9f1239", { rough:0.75 });
+      }
+      // Tall white & gold draped windows + American/Presidential flags behind the Oval Office Resolute Desk!
+      for (const wx of [-12, 0, 12]) {
+        drawPrim(PRIM.box, M4.trs(wx, 5.6, -136.4, 0,0,0, 5.4, 8.2, 0.35), "#bae6fd", { em:"#e0f2fe", emStr:0.55 });
+        for (const dx of [-3.1, 3.1]) drawPrim(PRIM.box, M4.trs(wx+dx, 5.6, -136.0, 0,0,0, 1.3, 8.6, 0.55), "#c59b27", { rough:0.7 });
+      }
+      // Flanking cream Oval Office sofas + wooden coffee table + orange floral centerpiece!
+      for (const sx of [-9.5, 9.5]) {
+        drawPrim(PRIM.box, M4.trs(sx, 0.72, -104, 0,0,0, 2.4, 0.85, 7.2), "#ede6d6", { rough:0.85 });
+        drawPrim(PRIM.box, M4.trs(sx+(sx<0?-1.0:1.0), 1.4, -104, 0,0,0, 0.65, 1.4, 7.2), "#dfd6c2", { rough:0.85 });
+      }
+      drawPrim(PRIM.box, M4.trs(0, 0.62, -104, 0,0,0, 3.4, 0.85, 5.2), "#5c341d", { rough:0.45 });
+      drawPrim(PRIM.sphere, M4.trs(0, 1.25, -104, 0,0,0, 1.3, 0.9, 1.3), "#fb923c", { rough:0.7 }); // Floral centerpiece!
+      // Light-Blue Queens' / Lincoln Canopy Guest Alcove in East Wing corner!
+      drawPrim(PRIM.box, M4.trs(62, 0.08, -42, 0,0,0, 16, 0.12, 16), "#e8eef5", { rough:0.8 });
+      drawPrim(PRIM.box, M4.trs(64, 0.75, -44, 0,0,0, 6.2, 1.1, 4.8), "#f8fafc", { rough:0.85 }); // Mattress
+      drawPrim(PRIM.box, M4.trs(62.2, 1.18, -44, 0,0,0, 2.4, 0.2, 5.0), "#93c5fd", { rough:0.85 }); // Pale blue quilt
+      drawPrim(PRIM.box, M4.trs(67.2, 4.2, -44, 0,0,0, 0.5, 8.2, 5.6), "#bae6fd", { rough:0.8 }); // Canopy drape!
+    }
+    // Fancy Cream & Gold French-Door VIP Sunroom (replacing dark flat box!)
       if (game.peteQuest) {
         const pq = game.peteQuest;
         if (!pq.hasKey) {
           drawPrim(PRIM.torus, M4.trs(pq.keyX, 1.15+Math.sin(game.time*4)*0.2, pq.keyZ, 0, game.time*3, 0, 0.72, 0.72, 0.72), "#fbbf24", { em:"#fbbf24", emStr:1.5 });
         }
         if (!pq.unlocked) {
-          drawPrim(PRIM.box, M4.trs(pq.roomX, 2.5, pq.roomZ+5.0, 0,0,0, 9.6, 5.0, 0.4), "#1e293b", { met:0.8 });
-          drawPrim(PRIM.box, M4.trs(pq.roomX, 2.5, pq.roomZ+5.25, 0,0,0, 6.0, 0.4, 0.2), "#fbbf24", { em:"#fbbf24", emStr:1.2 });
+          drawPrim(PRIM.box, M4.trs(pq.roomX, 3.0, pq.roomZ+5.0, 0,0,0, 10.6, 6.0, 0.55), "#f5f1e8", { rough:0.5 }); // Cream French door frame
+          drawPrim(PRIM.box, M4.trs(pq.roomX-2.3, 3.0, pq.roomZ+5.25, 0,0,0, 3.8, 4.8, 0.16), "#bae6fd", { em:"#e0f2fe", emStr:0.35, alpha:0.55 });
+          drawPrim(PRIM.box, M4.trs(pq.roomX+2.3, 3.0, pq.roomZ+5.25, 0,0,0, 3.8, 4.8, 0.16), "#bae6fd", { em:"#e0f2fe", emStr:0.35, alpha:0.55 });
+          drawPrim(PRIM.box, M4.trs(pq.roomX, 6.1, pq.roomZ+5.15, 0,0,0, 11.2, 0.55, 0.75), "#d4af37", { met:0.88 }); // Gold lintel!
         }
         if (!pq.escorted && MODELS.palm_beach_pete) {
           drawCustomModel("palm_beach_pete", pq.roomX, 0.15, pq.roomZ, Math.atan2(p.x-pq.roomX, p.z-pq.roomZ), 1.24, 0, 0);
@@ -3284,8 +3338,20 @@
     document.getElementById("darioFocusControls").classList.remove("hidden");
     document.getElementById("darioProg").textContent = `1 / ${DARIO_OFFICE_LINES.length}`;
     document.getElementById("btnDarioNext").textContent = "Next ▸";
-    addSpeechBubble(42.0, 3.65, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[0], "dario", 999);
+    addSpeechBubble(42.0, 4.18, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[0], "dario", 999);
     saveProgress();
+  }
+  function advanceDarioDialogue() {
+    if (game.darioSlide >= DARIO_OFFICE_LINES.length - 1) {
+      closeDarioFocus();
+      showToast("NEXT STEP: VISIT THE ARMORY NEXT DOOR [E], THEN HANGAR 01!", 4.2);
+      return;
+    }
+    game.darioSlide++;
+    document.getElementById("darioProg").textContent = `${game.darioSlide+1} / ${DARIO_OFFICE_LINES.length}`;
+    document.getElementById("btnDarioNext").textContent = (game.darioSlide >= DARIO_OFFICE_LINES.length - 1) ? "Next: Armory ▸" : "Next ▸";
+    addSpeechBubble(42.0, 4.18, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[game.darioSlide], "dario", 999);
+    SFX.hit();
   }
   function closeDarioFocus() {
     game.bubbles = game.bubbles.filter(b => b.kind !== "dario");
@@ -3405,6 +3471,8 @@
   window.addEventListener("keydown", e => {
     game.keys[e.code]=true;
     if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code) || ((e.ctrlKey || e.metaKey) && ["KeyW","KeyA","KeyS","KeyD","KeyR","KeyQ"].includes(e.code))) e.preventDefault();
+    // Press SPACE or ENTER to advance CEO Dario's speech bubble conversation!
+    if (game.mode === "dialogue" && (e.code === "Space" || e.code === "Enter")) { advanceDarioDialogue(); return; }
     if(["Digit1","Digit2","Digit3","Digit4"].includes(e.code)){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.reloading=false;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
     else if(e.code==="Digit5"||e.code==="Digit6"){const pi=Number(e.code.slice(5))-5;const kind=game.packSlots[pi];if(kind)usePackItem(kind);else showToast(`SLOT [${5+pi}] EMPTY — ASSIGN IN [E] INV`,1.2);}
     else if(e.code==="KeyF") toggleScope();
@@ -3510,19 +3578,7 @@
   ]) {
     document.getElementById(id).addEventListener("click", ()=>{game.packSlots[pi]=kind;SFX.hit();saveProgress();renderWeaponBar();openInventory();});
   }
-  document.getElementById("btnDarioNext").addEventListener("click", ()=>{
-    if (game.darioSlide >= DARIO_OFFICE_LINES.length - 1) {
-      // Briefing complete! Move directly to the next step (Armory before fighting Sinister 6!)
-      closeDarioFocus();
-      showToast("NEXT STEP: VISIT THE ARMORY NEXT DOOR [E], THEN HANGAR 01!", 4.2);
-      return;
-    }
-    game.darioSlide++;
-    document.getElementById("darioProg").textContent = `${game.darioSlide+1} / ${DARIO_OFFICE_LINES.length}`;
-    document.getElementById("btnDarioNext").textContent = (game.darioSlide >= DARIO_OFFICE_LINES.length - 1) ? "Next: Armory ▸" : "Next ▸";
-    addSpeechBubble(42.0, 3.65, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[game.darioSlide], "dario", 999);
-    SFX.hit();
-  });
+  document.getElementById("btnDarioNext").addEventListener("click", advanceDarioDialogue);
   document.getElementById("btnDarioArmory").addEventListener("click", ()=>{closeDarioFocus();openArmory();});
   document.getElementById("btnDarioClose").addEventListener("click", closeDarioFocus);
 
