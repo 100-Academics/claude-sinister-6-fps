@@ -494,7 +494,7 @@
   // Game State
   // -------------------------------------------------------------------------
   const game = {
-    mode: "briefing", slideIdx: 0, typeChars: 0, typeTimer: 0,
+    mode: "title", slideIdx: 0, typeChars: 0, typeTimer: 0, metDario: false,
     levelIdx: 0, selectedSector: 0,
     credits: 300, score: 0, kills: 0,
     completed: new Set(), trophies: new Set(),
@@ -589,13 +589,28 @@
   // -------------------------------------------------------------------------
   // Briefing & HQ Armory UI
   // -------------------------------------------------------------------------
+  function showTitleScreen() {
+    game.mode = "title"; unlockPointer(); hideModals();
+    document.getElementById("titleScreen").classList.remove("hidden");
+    document.getElementById("hud").classList.add("hidden");
+    document.getElementById("crosshairWrap").classList.add("hidden");
+    document.getElementById("scopeOverlay").classList.add("hidden");
+    document.getElementById("skyHud").classList.add("hidden");
+    document.getElementById("interactPrompt").classList.add("hidden");
+    document.getElementById("bossBarWrap").classList.add("hidden");
+    document.getElementById("goonLabelLayer").innerHTML = "";
+    document.getElementById("commsBox").style.opacity = "0";
+    document.getElementById("zoneBanner").style.opacity = "0";
+  }
+
   function startBriefing() {
     game.mode = "briefing"; game.slideIdx = 0; game.typeChars = 0;
-    hideModals();
+    hideModals(); unlockPointer();
     document.getElementById("briefingScreen").classList.remove("hidden");
     document.getElementById("hud").classList.add("hidden");
     document.getElementById("crosshairWrap").classList.add("hidden");
     document.getElementById("scopeOverlay").classList.add("hidden");
+    document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("goonLabelLayer").innerHTML = "";
     document.getElementById("commsBox").style.opacity = "0";
     document.getElementById("zoneBanner").style.opacity = "0";
@@ -1026,8 +1041,10 @@
     document.getElementById("zoneText").textContent = `SUB-LEVEL 4B (${game.completed.size}/6 LOCKED UP)`;
     document.getElementById("commsBox").style.opacity = "0";
     renderWeaponBar();
-    showToast("C.L.A.U.D.E. HQ — EXPLORE OFFICES, JAIL & HANGAR UPSTAIRS!", 3.0);
-    showComms("DARIO: \"Welcome to our underground agency! Offices on the right, Containment Jail on the left, security guards on patrol — and take the stairs straight up to Hangar 01 & the Control Tower!\"", 7.5);
+    showToast(game.metDario ? "C.L.A.U.D.E. HQ — CHECK JAIL, OFFICES & HANGAR 01!" : "FIND CEO DARIO IN THE RIGHT-WING OFFICES!", 3.2);
+    showComms(game.metDario
+      ? "DARIO: \"Welcome back, Agent! Offices on the right, Containment Jail on the left — head up the stairs to Hangar 01 when you're ready to take off!\""
+      : "SECURITY: \"Welcome to C.L.A.U.D.E. HQ! Walk right into the Executive Office and press [E] to meet Director Dario Amodei for your mission briefing.\"", 7.5);
   }
 
   function startSkyTransit(nextMode, destLevel = game.selectedSector) {
@@ -1441,7 +1458,7 @@
     }
     p.eyeH = 1.72;
     game.nearInteract = null;
-    if (p.y < 3 && Math.hypot(p.x, p.z - 4) < 5.2) game.nearInteract = { kind:"dario" };
+    if (p.y < 3 && Math.hypot(p.x - 23, p.z - (-2)) < 5.8) game.nearInteract = { kind:"dario" };
     else if (p.y > 9 && Math.hypot(p.x, p.z - (-66)) < 7.8) game.nearInteract = { kind:"plane" };
     else if (p.y < 3 && Math.hypot(p.x - (-7.5), p.z - 14) < 3.6) game.nearInteract = { kind:"elev_up" };
     else if (p.y > 9 && Math.hypot(p.x - (-10), p.z - (-50)) < 4.0) game.nearInteract = { kind:"elev_dn" };
@@ -1449,7 +1466,8 @@
     if (game.nearInteract) {
       prEl.textContent = game.nearInteract.kind==="plane" ? `[E] BOARD STEALTH JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!` :
                          (game.nearInteract.kind==="elev_up" ? "[E] ELEVATOR UP TO HANGAR 01" :
-                         (game.nearInteract.kind==="elev_dn" ? "[E] ELEVATOR DOWN TO UNDERGROUND AGENCY" : "[E] TALK TO DARIO • OPEN HQ GUNSMITH & ARMORY"));
+                         (game.nearInteract.kind==="elev_dn" ? "[E] ELEVATOR DOWN TO UNDERGROUND AGENCY" :
+                         (game.metDario ? "[E] TALK TO CEO DARIO • OPEN GUNSMITH & ARMORY" : "[E] MEET CEO DARIO AMODEI (START BRIEFING)")));
       prEl.classList.remove("hidden");
     } else prEl.classList.add("hidden");
   }
@@ -1763,10 +1781,14 @@
         drawCustomModel("joe_biden_pj", 20, 0.85, 32, -0.6, 1.25, 0, 0, -1.46);
       }
 
-      // CENTER: Dario Amodei & Holo-Desk
-      drawPrim(PRIM.box, M4.trs(0, 0.6, 5.4, 0,0,0, 3.8, 1.2, 1.4), "#162436", { met:0.75 });
-      drawPrim(PRIM.box, M4.trs(0, 1.25, 5.4, 0,0,0, 3.4, 0.08, 1.1), "#38bdf8", { em:"#38bdf8", emStr:0.9 });
-      drawCustomModel("dario_amodei", 0, 0, 3.2, Math.atan2(p.x, p.z-3.2), 1.35, 0, 0);
+      // RIGHT WING EXECUTIVE OFFICE: CEO DARIO AMODEI & HOLO-DESK!
+      drawPrim(PRIM.box, M4.trs(23, 0.08, -2, 0,0,0, 12, 0.16, 10), "#10283d", { em:"#38bdf8", emStr:0.22 });
+      drawPrim(PRIM.box, M4.trs(23, 0.65, 0.6, 0,0,0, 4.8, 1.3, 1.5), "#162436", { met:0.75 });
+      drawPrim(PRIM.box, M4.trs(23, 1.32, 0.6, 0,0,0, 4.2, 0.08, 1.2), "#d97757", { em:"#d97757", emStr:0.95 });
+      if (!game.metDario) {
+        drawPrim(PRIM.torus, M4.trs(23, 0.25 + Math.sin(game.time*3)*0.12, 2.8, Math.PI/2, 0, game.time*2.2, 2.0, 2.0, 1.2), "#fbbf24", { em:"#fbbf24", emStr:1.3 });
+      }
+      drawCustomModel("dario_amodei", 23, 0.16, -2.0, Math.atan2(p.x-23, p.z-(-2)), 1.38, 0, 0);
 
       // SOLDIERS & SECURITY GUARDS ON PATROL (Underground + Hangar!)
       if (MODELS.cfbi_agent) {
@@ -1952,7 +1974,7 @@
     const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
     const nextNode = activeNodes.find(n=>!n.done);
     const distStr = nextNode ? ` → ${Math.round(Math.hypot(nextNode.x-p.x,nextNode.z-p.z))}m` : (game.boss && game.door3Open ? ` → ${Math.round(Math.hypot(game.boss.x-p.x,game.boss.z-p.z))}m` : "");
-    const objStr = game.mode==="hq_hub" ? "Walk to Jet [E] or Inspect Jail Cells" :
+    const objStr = game.mode==="hq_hub" ? (!game.metDario ? `Meet CEO Dario in Right-Wing Office → ${Math.round(Math.hypot(23-p.x,-2-p.z))}m` : "Visit Dario [E], Check Jail, or Take Stairs to Jet!") :
       (game.mode==="skydive" ? "Steer [WASD] through 3 hoops → GPU Pile!" :
       (game.mode==="sky" ? (game.sky.nextMode==="deploy" ? `Flying to ${LEVELS[game.sky.destLevel].title}…` : "Return to HQ & Jail!") :
       (game.heliEscape && game.heliEscape.active ? "STEAL JENSEN'S HELICOPTER [E]!" :
@@ -1982,10 +2004,10 @@
     const glLayer = document.getElementById("goonLabelLayer"); glLayer.innerHTML = "";
     if (game.mode === "hq_hub") {
       const hqTags = [
-        { x:0, y:3.2, z:3.2, name:"DIRECTOR DARIO", sub:"[E] GUNSMITH & ARMORY", col:"#38bdf8" },
+        { x:23, y:3.3, z:-2.0, name:"CEO DARIO AMODEI", sub:game.metDario?"[E] GUNSMITH & ARMORY":"[E] MEET FOR BRIEFING!", col:game.metDario?"#38bdf8":"#fbbf24" },
         { x:0, y:16.4, z:-66, name:"C.L.A.U.D.E. STEALTH JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
         { x:39, y:43.5, z:-86, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" },
-        { x:23, y:3.5, z:4, name:"INTEL OFFICES", sub:"SUB-LEVEL 4B", col:"#cbd5e1" },
+        { x:23, y:3.5, z:16, name:"INTEL OFFICES", sub:"SUB-LEVEL 4B", col:"#cbd5e1" },
         { x:-7.5, y:3.2, z:14, name:"ELEVATOR", sub:"[E] UP TO HANGAR 01", col:"#22d3ee" },
       ];
       for (let i=0; i<6; i++) {
@@ -2065,7 +2087,7 @@
     const b2=document.createElement("button"); b2.className="btn btn-secondary"; b2.textContent="← HQ Armory"; b2.addEventListener("click",()=>openArmory());
     bs.appendChild(b1); bs.appendChild(b2); document.getElementById("endModal").classList.remove("hidden");
   }
-  function hideModals() { for(const id of ["briefingScreen","armoryModal","invModal","endModal"]) document.getElementById(id).classList.add("hidden"); }
+  function hideModals() { for(const id of ["titleScreen","briefingScreen","armoryModal","invModal","endModal"]) document.getElementById(id).classList.add("hidden"); }
   function togglePause() {
     if(game.mode==="playing"||game.mode==="sky"||game.mode==="skydive"||game.mode==="hq_hub"){game.prevMode=game.mode;game.mode="paused";unlockPointer();document.getElementById("endTag").textContent="PAUSED";document.getElementById("endTitle").textContent="ON HOLD";document.getElementById("endBody").textContent="Return to HQ Armory anytime to swap your 3-gun loadout & upgrade mods.";document.getElementById("endStats").textContent=`₵ ${game.credits} • SCORE ${game.score} • HP ${Math.ceil(game.player.hp)}`;const bs=document.getElementById("endButtons");bs.innerHTML="";const br=document.createElement("button");br.className="btn btn-primary";br.textContent="▶ Resume";br.addEventListener("click",()=>{document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode;lockPointer();});const bh=document.createElement("button");bh.className="btn btn-gold";bh.textContent="⚙ HQ Armory";bh.addEventListener("click",()=>openArmory());bs.appendChild(br);bs.appendChild(bh);document.getElementById("endModal").classList.remove("hidden");}
     else if(game.mode==="paused"){document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode||"playing";lockPointer();}
@@ -2103,6 +2125,7 @@
         if(game.nearInteract.kind==="plane") startSkyTransit("deploy", game.selectedSector);
         else if(game.nearInteract.kind==="elev_up"){game.player.x=-10;game.player.y=12;game.player.z=-50;showToast("▲ HANGAR 01 — AIRBASE & TOWER",1.8);}
         else if(game.nearInteract.kind==="elev_dn"){game.player.x=-7.5;game.player.y=0;game.player.z=14;showToast("▼ SUB-LEVEL 4B — UNDERGROUND AGENCY",1.8);}
+        else if(!game.metDario){game.metDario=true;startBriefing();}
         else openArmory();
       } else if(game.mode==="playing"&&game.nearInteract){
         if(game.nearInteract.kind==="heli"){
@@ -2148,6 +2171,11 @@
     if(game.typeChars<full.length){game.typeChars=full.length;document.getElementById("dialogueText").textContent=full;return;}
     if(game.slideIdx<BRIEFING_SLIDES.length-1){game.slideIdx++;game.typeChars=0;updateBriefingUI();} else openArmory(0);
   });
+  document.getElementById("btnStartPlay").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
+  document.getElementById("btnTitleArmory").addEventListener("click", ()=>{SFX.init();openArmory(0);});
+  document.getElementById("btnTitleLore").addEventListener("click", ()=>{SFX.init();game.metDario=true;startBriefing();});
+  document.getElementById("btnTitleSky").addEventListener("click", ()=>{SFX.init();startSkyTransit("armory");lockPointer();});
+  document.getElementById("btnToggleMuteStart").addEventListener("click", e=>{SFX.init();const m=SFX.toggleMute();e.currentTarget.textContent=m?"🔇":"🔊";document.getElementById("btnToggleMuteTitle").textContent=m?"🔇":"🔊";});
   document.getElementById("btnSkipToHq").addEventListener("click", ()=>{SFX.init();openArmory(0);});
   document.getElementById("btnWalkHqTitle").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
   document.getElementById("btnWalkHq").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
@@ -2155,7 +2183,7 @@
   document.getElementById("btnQuickDeploy").addEventListener("click", ()=>{SFX.init();buildLevel(game.selectedSector);lockPointer();});
   document.getElementById("btnDeploy").addEventListener("click", ()=>{SFX.init();startSkyTransit("deploy", game.selectedSector);lockPointer();});
   document.getElementById("btnPlaySky").addEventListener("click", ()=>{SFX.init();startSkyTransit("armory");lockPointer();});
-  document.getElementById("btnToggleMuteTitle").addEventListener("click", e=>{SFX.init();e.currentTarget.textContent=SFX.toggleMute()?"🔇":"🔊";});
+  document.getElementById("btnToggleMuteTitle").addEventListener("click", e=>{SFX.init();const m=SFX.toggleMute();e.currentTarget.textContent=m?"🔇":"🔊";document.getElementById("btnToggleMuteStart").textContent=m?"🔇":"🔊";});
   document.getElementById("btnBuyMed").addEventListener("click", ()=>{if(game.credits>=90){game.credits-=90;game.player.medkits++;SFX.upgrade();renderArmory();}});
   document.getElementById("btnBuyBat").addEventListener("click", ()=>{if(game.credits>=80){game.credits-=80;game.player.batteries++;SFX.upgrade();renderArmory();}});
   document.getElementById("btnCloseInv").addEventListener("click", closeInventory);
@@ -2164,7 +2192,7 @@
   document.getElementById("btnUseShield").addEventListener("click", ()=>{if(game.player.shields>0){game.player.shields--;game.player.shieldTimer=6;SFX.ring();openInventory();}});
 
   loadModels();
-  startBriefing();
+  showTitleScreen();
   let lastT = performance.now();
   function loop(now) { const dt=Math.min(0.05,(now-lastT)*0.001); lastT=now; update(dt); render(); requestAnimationFrame(loop); }
   requestAnimationFrame(loop);

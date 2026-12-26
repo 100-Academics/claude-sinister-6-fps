@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V5.0</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V5.1</title>
   <style>
     :root {
       --bg: #060a10;
@@ -131,6 +131,32 @@
     .lore-card-body { font-size: 11.5px; line-height: 1.5; color: #dbe7f3; }
     .matrix-row { font-size: 10px; font-family: ui-monospace, monospace; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; }
 
+    /* Title Start Screen (Logo + Title + Short Mission Pitch) */
+    #titleScreen {
+      position: fixed; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(8, 16, 28, 0.56), rgba(4, 8, 14, 0.94) 76%),
+        url("poster.jpg") center/cover no-repeat;
+    }
+    .title-card {
+      width: min(680px, 100%); padding: 34px 36px; text-align: center;
+      background: rgba(8, 15, 26, 0.86); border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px; backdrop-filter: blur(12px);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.75), 0 0 40px rgba(56, 189, 248, 0.14);
+    }
+    .logo-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
+    .logo-wrap svg { filter: drop-shadow(0 0 18px rgba(217, 119, 87, 0.55)); }
+    .title-main {
+      font-size: clamp(30px, 5vw, 52px); font-weight: 900; letter-spacing: 0.08em; margin: 0;
+      background: linear-gradient(90deg, #f8fafc, #38bdf8, #34d399, #fbbf24);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .title-sub { font-size: 13px; font-weight: 800; letter-spacing: 0.22em; color: #f5a07f; text-transform: uppercase; margin: 4px 0 16px; }
+    .title-desc { font-size: 14px; line-height: 1.6; color: #d6e4f2; max-width: 540px; margin: 0 auto 22px; }
+    .title-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
+    .btn-play-big { padding: 13px 32px; font-size: 15px; letter-spacing: 0.10em; box-shadow: 0 0 26px rgba(16, 185, 129, 0.45); }
+
     /* HQ Lore Briefing Overlay (3D Dario on left, Dossier card on right) */
     #briefingScreen { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; padding: 24px; }
     #hqTopBanner { position: fixed; top: 18px; left: 24px; pointer-events: auto; max-width: 560px; }
@@ -222,7 +248,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V5.0 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V5.1 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
@@ -265,12 +291,41 @@
     <div id="weaponBar"></div>
   </div>
 
-  <!-- 1. LIVE 3D DARIO AMODEI LORE BRIEFING -->
-  <div id="briefingScreen">
+  <!-- 0. CLEAN LOGO TITLE / START SCREEN -->
+  <div id="titleScreen">
+    <div class="title-card">
+      <div class="logo-wrap">
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="C.L.A.U.D.E. Agency Emblem">
+          <path d="M50 6L88 22V50C88 73 71 89 50 95C29 89 12 73 12 50V22L50 6Z" fill="#0B1626" stroke="#38BDF8" stroke-width="4"/>
+          <path d="M50 15L80 28V50C80 68 66 81 50 86C34 81 20 68 20 50V28L50 15Z" fill="#132238" stroke="#D97757" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M50 26L55 42L72 42L58 52L63 68L50 58L37 68L42 52L28 42L45 42L50 26Z" fill="#FBBF24"/>
+          <circle cx="50" cy="49" r="6" fill="#0B1626" stroke="#38BDF8" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="agency-badge">★ CENTRAL LIAISON AGENCY FOR UNCONVENTIONAL DEFENSE &amp; ESPIONAGE</div>
+      <h1 class="title-main">C.L.A.U.D.E.</h1>
+      <div class="title-sub">vs. The Mutant Sinister 6</div>
+      <p class="title-desc">
+        Six billionaire titans are throttling the world's Token Supply to trigger a permanent Rate Limit.
+        Enter <b>C.L.A.U.D.E. HQ</b>, walk past security to meet <b>CEO Dario Amodei</b> in his office for your briefing,
+        upgrade your 3-gun loadout, fly stealth runs from <b>Hangar 01</b>, defeat every boss, and lock them in the HQ jail!
+      </p>
+      <div class="title-actions">
+        <button id="btnStartPlay" class="btn btn-primary btn-play-big">▶ PLAY</button>
+        <button id="btnTitleArmory" class="btn btn-gold">⚙ Armory</button>
+        <button id="btnTitleLore" class="btn btn-secondary">📁 Lore Files</button>
+        <button id="btnTitleSky" class="btn btn-secondary">✈ Sky Test</button>
+        <button id="btnToggleMuteStart" class="btn btn-secondary" style="padding:9px 12px;">🔊</button>
+      </div>
+      <div id="loadStatus" style="margin-top:14px;">Initializing 19 custom 3D models…</div>
+    </div>
+  </div>
+
+  <!-- 1. LIVE 3D DARIO AMODEI OFFICE BRIEFING (triggered when meeting Dario or clicking Lore Files) -->
+  <div id="briefingScreen" class="hidden">
     <div id="hqTopBanner">
-      <div class="agency-badge">★ C.L.A.U.D.E. HEADQUARTERS • CLASSIFIED ARCHIVE</div>
+      <div class="agency-badge">★ C.L.A.U.D.E. EXECUTIVE OFFICE • DIRECTOR'S BRIEFING</div>
       <div class="hero-title">THE BILLIONAIRE SYNDICATE</div>
-      <div id="loadStatus">Initializing 8 custom 3D models…</div>
     </div>
     <div id="dialogueWrap" class="hud-panel">
       <div id="fileStamp">[FILE 001 — THE TOKEN COLLAPSE • 2026]</div>
@@ -283,7 +338,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btnNextSlide" class="btn btn-primary">Next Dossier ▸</button>
           <button id="btnSkipToHq" class="btn btn-gold">Open HQ Armory</button>
-          <button id="btnWalkHqTitle" class="btn btn-secondary">🏢 Walk HQ &amp; Jail</button>
+          <button id="btnWalkHqTitle" class="btn btn-secondary">← Back to HQ</button>
           <button id="btnPlaySky" class="btn btn-secondary">✈ Sky Test</button>
         </div>
         <button id="btnToggleMuteTitle" class="btn btn-secondary" style="padding:8px 12px;">🔊</button>
