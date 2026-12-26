@@ -207,6 +207,7 @@
     {
       id: 2, code: "SECTOR 3", title: "Meta Cyber-Dome",
       bossKey: "zuck_cyborg", bossName: "ZUCK-9000", faction: "CYBER / ALIEN", weakTo: "EMP", resist: "AP",
+      onPhase2Swap: "zuck_mega_mech",
       bossHp: 2650, bossColor: "#22d3ee", bossScale: 2.30,
       sky: [0.03,0.07,0.18], fog: [0.04,0.10,0.22], fogDensity: 0.0056, ambient: [0.34,0.46,0.58],
       halfW: 48, halfL: 120, door1Z: 60, door2Z: 0, door3Z: -60,
@@ -697,7 +698,7 @@
       hp: Math.round(lv.bossHp * (0.85 + armorScale * 0.15)),
       maxHp: Math.round(lv.bossHp * (0.85 + armorScale * 0.15)),
       scale: lv.bossScale, color: lv.bossColor,
-      flash: 0, atkTimer: 1.9, shockTimer: 6.2, strafeDir: 1, enraged: false, onDeathSwap: lv.onDeathSwap || null,
+      flash: 0, atkTimer: 1.9, shockTimer: 6.2, strafeDir: 1, enraged: false, onDeathSwap: lv.onDeathSwap || null, onPhase2Swap: lv.onPhase2Swap || null, mechActive: false,
     };
 
     const z1Mid = (lv.door1Z + lv.halfL) * 0.5;
@@ -958,7 +959,7 @@
       else {
         for (const ob of [...game.zone1Nodes, ...game.zone2Nodes, ...game.zone3Nodes]) if (!ob.done) check(ob.x,ob.y,ob.z,ob.r+0.7,()=>hitObjective(ob));
         for (const g of [...game.goons]) check(g.x,g.y+1.1,g.z,g.r+0.8,()=>{ const s=calcSoftDamage(wId,LEVELS[game.levelIdx],g.etype); damageGoon(g,s.effDmg,s.facTag); });
-        if (game.boss && game.door3Open) check(game.boss.x,game.boss.y+2.5,game.boss.z,2.7,()=>damageBoss(st.effDmg,st.facTag));
+        if (game.boss && game.door3Open) check(game.boss.x,game.boss.y+(game.boss.mechActive?4.4:2.5),game.boss.z,game.boss.mechActive?4.2:2.7,()=>damageBoss(st.effDmg,st.facTag));
       }
       return;
     }
@@ -1006,7 +1007,19 @@
     const popTxt = facTag==="SUPER"?`${dmg} SUPER!`:(facTag==="STRONG"?`${dmg} STRONG!`:(facTag==="OLD MOD"?`${dmg} OLD MOD!`:(facTag==="RESIST"?`${dmg} RESIST`:`${dmg}`)));
     const popCol = facTag==="SUPER"?"#34d399":(facTag==="STRONG"?"#67e8f9":(facTag==="OLD MOD"?"#fb923c":(facTag==="RESIST"?"#94a3b8":"#fb7185")));
     addDmgPop(b.x+rand(-0.8,0.8), b.y+4.1, b.z, popTxt, popCol);
-    if (!b.enraged && b.hp < b.maxHp*0.5) { b.enraged=true; SFX.boom(); showToast(`⚠ ${b.name} ENRAGED — PHASE 2!`, 2.4); spawnBurst(b.x,b.y+2.2,b.z,b.color,34,12); }
+    if (!b.enraged && b.hp < b.maxHp*(b.onPhase2Swap?0.70:0.50)) {
+      b.enraged=true; SFX.boom(); game.flashT=0.65;
+      if (b.onPhase2Swap && MODELS[b.onPhase2Swap]) {
+        b.key = b.onPhase2Swap; b.scale = 2.65; b.mechActive = true; b.name = "MEGA-ZUCK MECH";
+        document.getElementById("bossName").textContent = b.name;
+        showToast("⚠ ZUCK BOARDED THE GIGANTIC ANDROID MECH!", 3.2);
+        showComms("DARIO: \"WHOA!! ZUCK-9000 JUST CLIMBED INSIDE A GIGANTIC ANDROID ROBOT MECH! Hit him with EMP & aim for the cockpit!\"", 7.5);
+        spawnBurst(b.x,b.y+3.2,b.z,b.color,48,15);
+      } else {
+        showToast(`⚠ ${b.name} ENRAGED — PHASE 2!`, 2.4);
+        spawnBurst(b.x,b.y+2.2,b.z,b.color,34,12);
+      }
+    }
     if (b.hp<=0) {
       b.hp=0; SFX.fanfare(); SFX.boom(); spawnBurst(b.x,b.y+2.2,b.z,b.color,52,16);
       game.flashT=0.7; game.score+=2000; game.credits+=380; game.kills++;
@@ -1191,7 +1204,7 @@
           let hit=false;
           for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done&&Math.hypot(pr.x-ob.x,pr.y-ob.y,pr.z-ob.z)<ob.r+0.7){hitObjective(ob);pr.life=0;hit=true;break;}
           if(!hit) for(const g of [...game.goons]) if(Math.hypot(pr.x-g.x,pr.y-(g.y+1.1),pr.z-g.z)<g.r+0.65){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);else{const s=calcSoftDamage(pr.wId??0,LEVELS[game.levelIdx],g.etype);damageGoon(g,s.effDmg,s.facTag);}pr.life=0;hit=true;break;}
-          if(!hit&&game.boss&&game.door3Open&&Math.hypot(pr.x-game.boss.x,pr.y-(game.boss.y+2.5),pr.z-game.boss.z)<2.75){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageBoss(pr.dmg,pr.facTag);pr.life=0;hit=true;}
+          if(!hit&&game.boss&&game.door3Open&&Math.hypot(pr.x-game.boss.x,pr.y-(game.boss.y+(game.boss.mechActive?4.4:2.5)),pr.z-game.boss.z)<(game.boss.mechActive?4.2:2.75)){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageBoss(pr.dmg,pr.facTag);pr.life=0;hit=true;}
           if(!hit&&(Math.abs(pr.x)>hW||Math.abs(pr.z)>hL)){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);pr.life=0;}
         }
       } else if(Math.hypot(pr.x-p.x,pr.y-eyeY,pr.z-p.z)<(p.crouching?0.85:1.15)){hurtPlayer(pr.dmg);pr.life=0;}
@@ -1241,7 +1254,9 @@
   function drawGoon(g) {
     const f = g.flash>0?0.85:0, yaw = Math.atan2(game.player.x-g.x, game.player.z-g.z);
     const sx = Math.sin(yaw), cx = Math.cos(yaw);
-    if (g.type==="biped_bot"||g.type==="cyber_robot"||g.type==="optimus_bot"||g.type==="amazon_bot") {
+    if (g.type==="cyber_robot" && MODELS.zuck_android) {
+      drawCustomModel("zuck_android", g.x, g.y, g.z, yaw, 1.24, f, Math.abs(Math.sin(g.phase*2.2))*0.06);
+    } else if (g.type==="biped_bot"||g.type==="cyber_robot"||g.type==="optimus_bot"||g.type==="amazon_bot") {
       const mc = g.type==="amazon_bot"?"#f59e0b":(g.type==="cyber_robot"?"#dce6f2":(g.type==="optimus_bot"?"#f1f5f9":"#64748b"));
       const vc = g.type==="cyber_robot"?"#22d3ee":(g.type==="amazon_bot"?"#39ff14":"#f43f5e");
       drawBiped(g, yaw, f, mc, "#94a3b8", { met:0.88, hmet:0.88, visor:vc, visorEm:vc, core:vc, pauldron:mc, antenna:true, pants:"#334155" });
@@ -1285,12 +1300,13 @@
       drawPrim(PRIM.sphere, M4.trs(g.x, 1.66, g.z, 0, yaw, 0, 0.20, 0.20, 0.20), "#594032", { flash:f }); // curly tuft
       drawPrim(PRIM.sphere, M4.trs(g.x+sx*0.42, 1.12, g.z+cx*0.42, 0, 0, 0, 0.24, 0.20, 0.18), "#38bdf8", { em:"#38bdf8", emStr:0.8, flash:f }); // pacifier
     } else if (g.type==="lizard_zuck") {
-      const sw = Math.sin(g.phase*3)*0.4;
-      drawPrim(PRIM.box, M4.trs(g.x, g.y+1.06, g.z, 0.12, yaw, 0, 0.86, 1.18, 0.62), "#16a34a", { flash:f });
-      drawPrim(PRIM.sphere, M4.trs(g.x+sx*0.18, g.y+1.90, g.z+cx*0.18, 0, yaw, 0, 0.66, 0.56, 1.38), "#22c55e", { flash:f }); // long snout
-      drawPrim(PRIM.sphere, M4.trs(g.x+sx*0.44, g.y+2.02, g.z+cx*0.44, 0, 0, 0, 0.36, 0.18, 0.18), "#facc15", { em:"#facc15", emStr:0.9, flash:f });
-      drawPrim(PRIM.box, M4.trs(g.x-sx*0.85, g.y+0.55, g.z-cx*0.85, -0.35, yaw+sw*0.4, 0, 0.26, 0.26, 1.65), "#15803d", { flash:f });
-      for (let i=0;i<5;i++) drawPrim(PRIM.cyl, M4.trs(g.x-sx*0.36, g.y+0.68+i*0.26, g.z-cx*0.36, -0.5, yaw, 0, 0.14, 0.32, 0.18), "#84cc16", { flash:f });
+      if (MODELS.lizard_zuck) drawCustomModel("lizard_zuck", g.x, g.y, g.z, yaw, 1.18, f, Math.abs(Math.sin(g.phase*3.0))*0.10);
+      else {
+        const sw = Math.sin(g.phase*3)*0.4;
+        drawPrim(PRIM.box, M4.trs(g.x, g.y+1.06, g.z, 0.12, yaw, 0, 0.86, 1.18, 0.62), "#16a34a", { flash:f });
+        drawPrim(PRIM.sphere, M4.trs(g.x+sx*0.18, g.y+1.90, g.z+cx*0.18, 0, yaw, 0, 0.66, 0.56, 1.38), "#22c55e", { flash:f });
+        drawPrim(PRIM.box, M4.trs(g.x-sx*0.85, g.y+0.55, g.z-cx*0.85, -0.35, yaw+sw*0.4, 0, 0.26, 0.26, 1.65), "#15803d", { flash:f });
+      }
     } else if (g.type==="ufo_saucer") {
       drawPrim(PRIM.cyl, M4.trs(g.x, g.y, g.z, 0, game.time*2.2, 0, 3.6, 0.48, 3.6), "#94a3b8", { met:0.92, flash:f });
       drawPrim(PRIM.sphere, M4.trs(g.x, g.y+0.46, g.z, 0, 0, 0, 1.65, 0.96, 1.65), "#22d3ee", { em:"#22d3ee", emStr:0.9, flash:f });
