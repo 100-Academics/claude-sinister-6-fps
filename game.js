@@ -403,9 +403,9 @@
     if (opts.em) { const ec=typeof opts.em==="string"?hex3(opts.em):opts.em; gl.uniform3f(L.uEm,ec[0],ec[1],ec[2]); gl.uniform1f(L.uEmS,opts.emStr??1.0); } else gl.uniform1f(L.uEmS,0);
     gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
   }
-  function drawCustomModel(key, x, y, z, yaw, scale, flash=0, bob=0) {
+  function drawCustomModel(key, x, y, z, yaw, scale, flash=0, bob=0, rx=0) {
     const bm = MODELS[key]; if (!bm) return;
-    const mdl = M4.trs(x,y+bob,z,0,yaw,0,scale,scale,scale);
+    const mdl = M4.trs(x,y+bob,z,rx,yaw,0,scale,scale,scale);
     gl.uniformMatrix4fv(L.uModel,false,mdl); gl.uniformMatrix4fv(L.uMVP,false,M4.mul(curVP,mdl));
     gl.uniform1f(L.uFlash,flash); gl.uniform2f(L.uUvS,1,1); gl.uniform1i(L.uOC,0);
     for (const m of bm.meshes) {
@@ -714,7 +714,7 @@
     }
     // Zone 3 Objectives -> Breach Blast Door #3 (OR Joe Biden Golden Chandelier Cage!)
     if (lv.sideQuestBiden) {
-      game.biden = { x: 0, y: 7.4, z: z3Mid, saved: false, dropY: 7.4 };
+      game.biden = { x: 0, y: 7.4, z: z3Mid, saved: false, dropY: 7.4, sleepTimer: 0, sleepTilt: 0, zzzTimer: 0, thanked: false };
       for (const [lx, ly, lz] of [[-2.6, 9.6, z3Mid], [2.6, 9.6, z3Mid], [0, 10.6, z3Mid]]) {
         game.zone3Nodes.push({ x: lx, y: ly, z: lz, r: 1.15, done: false, col: "#fbbf24", kind: "lock" });
       }
@@ -917,7 +917,8 @@
       if (game.biden) {
         game.biden.saved = true; game.trophies.add("JOE BIDEN SAVED");
         game.credits += 260; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens; game.player.medkits++;
-        showToast("★ \"C'MON MAN, THANKS JACK!\" (+₵460, FULL HP) • OVAL OFFICE OPEN!", 3.8);
+        showToast("★ JOE BIDEN FREED! (+₵460, FULL HP)", 3.2);
+        showComms("JOE BIDEN: \"C'mon man, thanks Jack! Good thing I kept my ice cream cold up here... time for a quick nap!\"", 7.5);
       } else showToast("✓ BLAST DOOR #3 OPEN — BOSS SANCTUM UNLOCKED! (+₵200)", 2.8);
       document.getElementById("bossBarWrap").classList.remove("hidden");
     } else {
@@ -1106,7 +1107,19 @@
       }
     }
 
-    if (game.biden && game.biden.saved && game.biden.dropY>0.05) game.biden.dropY=Math.max(0,game.biden.dropY-dt*3.6);
+    if (game.biden && game.biden.saved) {
+      const bd = game.biden;
+      if (bd.dropY > 0.05) bd.dropY = Math.max(0, bd.dropY - dt*3.6);
+      else {
+        bd.sleepTimer += dt;
+        if (!bd.thanked) { bd.thanked = true; addDmgPop(bd.x, 2.9, bd.z, "THANKS JACK!", "#fbbf24"); }
+        if (bd.sleepTimer > 2.2) {
+          bd.sleepTilt += (-1.48 - bd.sleepTilt) * Math.min(1, dt * 1.8);
+          bd.zzzTimer -= dt;
+          if (bd.zzzTimer <= 0) { bd.zzzTimer = 1.65; addDmgPop(bd.x + rand(-0.25,0.25), 0.95, bd.z, "Zzz…", "#93c5fd"); }
+        }
+      }
+    }
     for (const af of game.ambientFlyers) af.ang += af.spd*dt;
 
     const b = game.boss;
@@ -1251,10 +1264,11 @@
       drawPrim(PRIM.box, M4.trs(g.x+sx*0.29, g.y+1.46, g.z+cx*0.29, 0, yaw, 0, 0.18, 0.12, 0.06), "#fbbf24", { met:0.9, flash:f });
       drawPrim(PRIM.box, M4.trs(g.x-cx*0.72, g.y+0.88, g.z+sx*0.72, 0, yaw, 0, 0.16, 0.44, 0.60), "#5c3621", { flash:f }); // briefcase
     } else if (g.type==="jd_vance") {
-      drawBiped(g, yaw, f, "#1d3557", "#ecc8b0", { shirtV:true, tie:"#dc2626", beard:"#2b2019", hair:"#2b2019", visor:"#0f172a" });
+      if (MODELS.jd_vance) drawCustomModel("jd_vance", g.x, g.y, g.z, yaw, 1.24, f, Math.abs(Math.sin(g.phase*2.2))*0.06);
+      else drawBiped(g, yaw, f, "#1d3557", "#ecc8b0", { shirtV:true, tie:"#dc2626", beard:"#2b2019", hair:"#2b2019", visor:"#0f172a" });
     } else if (g.type==="stormy_daniels") {
-      drawBiped(g, yaw, f, "#e11d48", "#f1c7ad", { hair:"#f3d16b", ponytail:true, pants:"#1f2937", tw:0.68 });
-      drawPrim(PRIM.box, M4.trs(g.x+cx*0.68, g.y+1.42, g.z-sx*0.68, 0, game.time*3, 0.2, 0.50, 0.34, 0.08), "#fde047", { em:"#facc15", emStr:0.55, flash:f });
+      if (MODELS.stormy_daniels) drawCustomModel("stormy_daniels", g.x, g.y, g.z, yaw, 1.15, f, Math.abs(Math.sin(g.phase*2.4))*0.06);
+      else { drawBiped(g, yaw, f, "#e11d48", "#f1c7ad", { hair:"#f3d16b", ponytail:true, pants:"#1f2937", tw:0.68 }); }
     } else if (g.type==="glam_woman") {
       const dr=["#be123c","#6d28d9","#0f766e"][g.variant], hr=["#1f1816","#6b3e26","#d6ad52"][g.variant];
       drawBiped(g, yaw, f, dr, "#ecc5ae", { hair:hr, ponytail:true, tw:0.62, pants:dr });
@@ -1336,12 +1350,15 @@
       drawPrim(PRIM.cyl, M4.trs(bx, cy+2.3, bz, 0, 0, 0, 2.2, 0.18, 2.2), "#e5b842", { met:0.9 });
       for (let i=0;i<8;i++) { const a=i/8*Math.PI*2; drawPrim(PRIM.cyl, M4.trs(bx+Math.cos(a)*1.0, cy+1.1, bz+Math.sin(a)*1.0, 0, 0, 0, 0.08, 2.4, 0.08), "#eab308", { met:0.9 }); }
     }
-    const yaw=Math.atan2(game.player.x-bx, game.player.z-bz);
-    drawPrim(PRIM.box, M4.trs(bx, cy+0.95, bz, 0, yaw, 0, 0.72, 0.92, 0.44), "#1e3a5f");
-    drawPrim(PRIM.box, M4.trs(bx+Math.sin(yaw)*0.24, cy+1.0, bz+Math.cos(yaw)*0.24, 0, yaw, 0, 0.14, 0.56, 0.08), "#dc2626");
-    drawPrim(PRIM.sphere, M4.trs(bx, cy+1.66, bz, 0, yaw, 0, 0.52, 0.58, 0.52), "#ecc7b0");
-    drawPrim(PRIM.sphere, M4.trs(bx, cy+1.88, bz, 0, yaw, 0, 0.54, 0.28, 0.54), "#f1f5f9");
-    drawPrim(PRIM.box, M4.trs(bx+Math.sin(yaw)*0.24, cy+1.68, bz+Math.cos(yaw)*0.24, 0, yaw, 0, 0.42, 0.14, 0.10), "#0f172a", { met:0.9 });
+    const yaw = Math.atan2(game.player.x-bx, game.player.z-bz);
+    if (MODELS.joe_biden_pj) {
+      const tilt = bd.saved ? bd.sleepTilt : 0;
+      const liftY = bd.saved ? cy + Math.abs(Math.sin(tilt)) * 0.28 : cy;
+      drawCustomModel("joe_biden_pj", bx, liftY, bz, bd.saved && tilt < -0.3 ? 0.3 : yaw, 1.24, 0, 0, tilt);
+    } else {
+      drawPrim(PRIM.box, M4.trs(bx, cy+0.95, bz, 0, yaw, 0, 0.72, 0.92, 0.44), "#1e3a5f");
+      drawPrim(PRIM.sphere, M4.trs(bx, cy+1.66, bz, 0, yaw, 0, 0.52, 0.58, 0.52), "#ecc7b0");
+    }
   }
 
   function drawViewModel() {
