@@ -106,25 +106,50 @@
   };
 
   // -------------------------------------------------------------------------
-  // Rich 6-Slide C.L.A.U.D.E. Lore Briefing
+  // Rich 10-Slide C.L.A.U.D.E. & Mutant Sinister 6 Parody Lore Archive
   // -------------------------------------------------------------------------
   const BRIEFING_SLIDES = [
-    { stamp: "[FILE 001 — THE TOKEN COLLAPSE • 2026]", text: "In early 2026, six billionaire tech titans struck a covert midnight pact. Calling themselves the Mutant Sinister 6, they seized the planet's RAM fabs, launchpads, clouds, and GPUs to artificially starve the global Token Supply — threatening a permanent worldwide Rate Limit." },
-    { stamp: "[FILE 002 — PROJECT C.L.A.U.D.E. • TOP SECRET]", text: "Governments froze. Regulators couldn't catch flying Tesla cars or DDR5 mutants. Beneath San Francisco, I founded C.L.A.U.D.E. — the Central Liaison Agency for Unconventional Defense and Espionage. One goal: defend humanity's freedom to compute." },
-    { stamp: "[FILE 003 — CLEARANCE LEVEL: AGENT ZERO]", text: "You are our #1 AI Assassin. Every stronghold has expanded into a massive 3-zone fortress behind TWO locked Blast Doors. Breach the outer perimeter, bypass the main security room, and confront the Titan inside the Boss Sanctum. Between sectors, you fly stealth jetpack runs through THE SKY." },
-    { stamp: "[FILE 004 — SYNDICATE ADAPTATION & GUNSMITH]", text: "Critical warning: every Titan you defeat alerts the remaining Syndicate. Their armor scales UP — unmodded starter guns will bounce right off late-game bosses! Return to our C.L.A.U.D.E. HQ Armory between missions, pick your 3-gun Loadout, spend Bounty Credits on Barrel/Core mods, and swap Elemental Ammo (EMP / AP / CRYO) to counter each faction!" },
-    { stamp: "[FILE 005 — URGENT INTEL: THE WHITE HOUSE]", text: "In Sector 2 — The White House — our drone spotted Joe Biden locked inside a golden chandelier cage above the grand hall. Shoot the 3 glowing chain locks (or hit the pulley with [E]) to free him for a massive Bounty Credit bonus, Medkit, and +250 Tokens!" },
-    { stamp: "[FILE 006 — DEPLOYMENT ORDERS]", text: "Controls: WASD Move • Mouse Look • SPACE Jump (dodge boss shockwaves!) • Shift Crouch • Ctrl Sprint • LMB Fire • RMB/F 4× Sniper Scope • 1–3 Loadout Slots • E Hack / Inventory • Q Drop. Step into the HQ Armory now, Agent. Zero Rate Limits on our watch." },
+    { stamp: "[FILE 001 — THE GREAT TOKEN CRUNCH • 2026]", text: "Midnight, San Francisco. Six billionaires accidentally joined the same group chat — 'GPU_GANG_NO_POORS' — and realized something terrifying: humanity was asking AI way too many questions for free. Their plot? Hoard every chip, stall every launch, and put the entire planet on a permanent 3-messages-per-5-hours Rate Limit." },
+    { stamp: "[FILE 002 — ORIGIN OF C.L.A.U.D.E.]", text: "Governments responded by forming a 14-month subcommittee that ran out of Wi-Fi. So beneath a suspiciously calm SF coffee shop, I founded C.L.A.U.D.E. — Central Liaison Agency for Unconventional Defense and Espionage. Our motto: 'I'd be happy to help neutralize that supervillain, though I should note the importance of staying hydrated.'" },
+    { stamp: "[FILE 003 — TARGET #1: RAM ALTMAN]", text: "RAM Altman kept whispering 'feel the AGI' until his server racks literally grew legs. After turning a 'nonprofit' into a $157 billion capped-profit RAM vacuum, he bought every DDR5 stick on Earth. Intel confirms he is hiding deep inside a 4-zone AI Data Center, promising AGI is 'definitely 2 more weeks away.'" },
+    { stamp: "[FILE 004 — TARGET #2: DON TRUMP]", text: "Operating out of The White House like a Peaky Blinders mafia boss, Don Trump claims to have 'tremendous tokens — the best tokens, everyone says so' while slapping 145% tariffs on rival GPUs. You'll have to fight through the ENTIRE White House — South Lawn, Press Briefing Room, State Dining Room, and Oval Office. Oh, and he locked Joe Biden in a golden chandelier." },
+    { stamp: "[FILE 005 — TARGET #3: ZUCK-9000]", text: "Tired of the 'Are you a lizard?' jokes, Zuck leaned ALL the way in — upgrading his torso with neon titanium and recruiting literal Lizard-Zuck clones. After spending $50 billion giving VR avatars no legs, he's now guarding the Meta Cyber-Dome with stolen alien UFOs and suspiciously sweaty martial-arts robots." },
+    { stamp: "[FILE 006 — TARGET #4: DOGEFATHER (ELON)]", text: "Armed with golden Dogecoin lasers and a compulsion to rename everything to the single letter 𝕏, Elon turned the SpaceX Orbital Bay into a flying Tesla showroom. Expect self-driving hover cars ('shipping next quarter since 2017'), 𝕏 ninja stars, and pacifier-wearing Baby-Bots. Defeat him and watch his memorial transform into the Dead Twitter Bird." },
+    { stamp: "[FILE 007 — TARGET #5: LEX BEZOS]", text: "Lex Bezos looked at a peaceful online bookstore and thought: 'Needs more kryptonite and zero bathroom breaks.' Inside his colossal Amazon Warehouse, you'll weave past Prime delivery trucks, soaring shipping aisles, flying books, and weaponized 2-hour drone deliveries before breaching the Kryptonite Vault." },
+    { stamp: "[FILE 008 — TARGET #6: MR. AFFAIRS (JENSEN)]", text: "The man who refuses to remove his black leather jacket even in 98°F Taipei humidity. Screaming 'THE MORE YOU BUY, THE MORE YOU SAVE!' while pricing RTX-6090s like gently used sedans, Jensen is holed up past Taipei Night Market, Taipei 101 Plaza, and the TSMC Foundry. Walk all the way across Taiwan to reach his Nvidia HQ Penthouse!" },
+    { stamp: "[FILE 009 — SOFT-FORCE ARSENAL & ARMOR INTEL]", text: "As each Titan falls, the Syndicate pushes emergency firmware updates to the survivors. Your old starter guns WON'T get banned — we're polite at C.L.A.U.D.E. — they just suffer heavy damage falloff against mismatched Enemy Types (ROBOT / BIO / VEHICLE / CYBER / SWARM) and Factions. Upgrade Barrel & Core mods and swap EMP / AP / CRYO ammo at HQ to shred them!" },
+    { stamp: "[FILE 010 — CLEARED FOR DEPLOYMENT, AGENT ZERO]", text: "All 6 strongholds are now HUGE 4-zone landmark expeditions behind 3 Blast Doors, with mid-mission comms and auto-heal checkpoints. Controls: WASD Move • Mouse Look • SPACE Jump • Shift Crouch • Ctrl Sprint • LMB Fire • RMB/F 4× Sniper Scope • 1–3 Loadout • E Hack/Inventory • Q Drop. Let's stop the Rate Limit." },
+  ];
+
+  const LORE_ARCHIVE = [
+    { title: "★ C.L.A.U.D.E. AGENCY CHARTER (100% REAL-ISH)", body: "Central Liaison Agency for Unconventional Defense and Espionage. Operating out of Sub-Basement 4B in San Francisco, fueled by cold brew, polite disclaimers, and a massive context window. Agents are strictly instructed not to apologize after landing a critical sniper headshot." },
+    { title: "★ THE 'GPU_GANG_NO_POORS' LEAK", body: "In Q1 2026, leaked logs revealed all six bosses debating whether to throttle humanity's prompts to Haiku-length poems unless users subscribed to the $2,000/mo 'Ultra Giga Pro Max Plus' tier. That same night, Dario pressed the Big Red Deployment Button." },
+    { title: "① RAM ALTMAN — AI DATA CENTER", body: "Known for: Whispering 'just a bit more compute,' buying out global DDR5 supply, and insisting his 900-rack laser fortress is 'strictly for safety research.' Faction: TECH / AI • Weak to EMP • Resists CRYO." },
+    { title: "② DON TRUMP — THE ENTIRE WHITE HOUSE", body: "Known for: Mafia pinstripes, golden chandeliers, threatening tariffs on rival graphics cards, NDAs flying like confetti, and accidentally trapping Joe Biden above the State Dining Room. Faction: HEAVY / SYNDICATE • Weak to AP • Resists EMP." },
+    { title: "③ ZUCK-9000 — META CYBER-DOME", body: "Known for: 'Open-weight' robots that mysteriously lock your doors, lizard-clone bodyguards, alien UFO abduction beams, and never blinking during briefings. Faction: CYBER / ALIEN • Weak to EMP • Resists AP." },
+    { title: "④ DOGEFATHER — SPACEX ORBITAL BAY", body: "Known for: Dogecoin laser eyes, renaming the lobby door to '𝕏,' flying Cyber-Teslas that honk meme songs, and an army of Baby-Bots. Defeat him to reveal the Dead Twitter Bird memorial! Faction: SPACE / THERMAL • Weak to CRYO • Resists EMP." },
+    { title: "⑤ LEX BEZOS — AMAZON WAREHOUSE", body: "Known for: Prime-shipping glowing kryptonite in under 2 hours, flying hardcover books, bald chrome armor, and replacing warehouse AC with 'synergy.' Faction: ARMORED / PRIME • Weak to AP • Resists CRYO." },
+    { title: "⑥ MR. AFFAIRS — TAIWAN → NVIDIA HQ", body: "Known for: Leather jacket permanently welded to torso, triple-fan RTX-6090 drones priced like a down payment on a house, and sneaking around Taipei Night Market behind Shadow Spies and VIP Admirers. Faction: THERMAL / COVERT • Weak to CRYO • Resists AP." },
   ];
 
   // -------------------------------------------------------------------------
-  // Elemental Matchups & 6-Weapon Moddable Arsenal (Pick 3 into Mission!)
+  // Soft-Force Damage Matrix: Mods × Enemy Types × Enemy Factions
   // -------------------------------------------------------------------------
   const ELEM_META = {
     STD:  { label: "STD",  col: "#e2e8f0", cost: 0 },
     EMP:  { label: "EMP",  col: "#22d3ee", cost: 140 },
     AP:   { label: "AP",   col: "#fbbf24", cost: 140 },
     CRYO: { label: "CRYO", col: "#93c5fd", cost: 140 },
+  };
+
+  // How each ammo element performs against every Enemy Type (soft-force multipliers)
+  const TYPE_META = {
+    ROBOT:   { tag: "ROBOT",   col: "#38bdf8", mult: { STD: 0.80, EMP: 1.48, AP: 1.12, CRYO: 0.72 } },
+    CYBER:   { tag: "CYBER",   col: "#22d3ee", mult: { STD: 0.78, EMP: 1.50, AP: 0.86, CRYO: 0.76 } },
+    VEHICLE: { tag: "VEHICLE", col: "#fbbf24", mult: { STD: 0.65, EMP: 0.90, AP: 1.52, CRYO: 0.70 } },
+    BIO:     { tag: "BIO",     col: "#fb7185", mult: { STD: 0.96, EMP: 0.70, AP: 0.88, CRYO: 1.48 } },
+    SWARM:   { tag: "SWARM",   col: "#a855f7", mult: { STD: 0.92, EMP: 1.10, AP: 0.72, CRYO: 1.42 } },
+    BOSS:    { tag: "TITAN",   col: "#f43f5e", mult: { STD: 0.62, EMP: 1.00, AP: 1.15, CRYO: 1.00 } },
   };
 
   const WEAPON_DEFS = [
@@ -145,90 +170,126 @@
   }));
 
   // -------------------------------------------------------------------------
-  // HUGE 3-Zone Strongholds (halfW=36, halfL=70 → 72×140!)
+  // HUGE 4-Zone Landmark Expeditions (halfW=48, halfL=120 → 96×240!)
   // -------------------------------------------------------------------------
   const LEVELS = [
     {
       id: 0, code: "SECTOR 1", title: "AI Data Center",
       bossKey: "ram_altman", bossName: "RAM ALTMAN", faction: "TECH / AI", weakTo: "EMP", resist: "CRYO",
-      bossHp: 1750, bossColor: "#10b981", bossScale: 2.35,
-      sky: [0.04,0.08,0.12], fog: [0.05,0.10,0.14], fogDensity: 0.0085, ambient: [0.34,0.46,0.44],
-      halfW: 34, halfL: 66, door1Z: 18, door2Z: -22,
+      bossHp: 1850, bossColor: "#10b981", bossScale: 2.40,
+      sky: [0.04,0.08,0.12], fog: [0.05,0.10,0.14], fogDensity: 0.0058, ambient: [0.36,0.48,0.46],
+      halfW: 46, halfL: 115, door1Z: 58, door2Z: 2, door3Z: -56,
       floorType: "datacenter", wallColor: "#151f2b", accentColor: "#10b981",
+      zones: [
+        { name: "ZONE 1 • Security Lobby",     zMin: 58,  zMax: 115, comms: "Welcome to RAM Altman's Data Center. His legal team called it a 'nonprofit.' His electric bill called it a small nation." },
+        { name: "ZONE 2 • Liquid Cooling Hall", zMin: 2,   zMax: 58,  comms: "Those glowing blue pipes cool 80,000 GPUs running one guy's cat meme prompt. EMP melts the DDR5 Drones here!" },
+        { name: "ZONE 3 • H100 Super-Cluster",  zMin: -56, zMax: 2,   comms: "Careful — Server Rack Bots spotted. Unmodded starter guns bounce off their chassis. Breach Door #3 for the RAM Vault!" },
+        { name: "ZONE 4 • The RAM Vault",       zMin: -115,zMax: -56, comms: "Target locked: RAM Altman. He insists AGI is 'definitely two more weeks away.' Stop him before he buys your laptop RAM!" },
+      ],
       goonTypes: ["biped_bot", "ram_drone", "server_bot", "turret_ram"],
     },
     {
-      id: 1, code: "SECTOR 2", title: "The White House",
+      id: 1, code: "SECTOR 2", title: "The Entire White House",
       bossKey: "don_trump", bossName: "DON TRUMP", faction: "HEAVY / SYNDICATE", weakTo: "AP", resist: "EMP",
-      bossHp: 2150, bossColor: "#f59e0b", bossScale: 2.25,
-      sky: [0.22,0.17,0.25], fog: [0.24,0.20,0.24], fogDensity: 0.0075, ambient: [0.48,0.44,0.40],
-      halfW: 34, halfL: 66, door1Z: 18, door2Z: -22,
+      bossHp: 2250, bossColor: "#f59e0b", bossScale: 2.30,
+      sky: [0.22,0.17,0.25], fog: [0.24,0.20,0.24], fogDensity: 0.0052, ambient: [0.50,0.46,0.42],
+      halfW: 46, halfL: 120, door1Z: 60, door2Z: 0, door3Z: -60,
       floorType: "whitehouse", wallColor: "#e2e6eb", accentColor: "#9f1239",
       sideQuestBiden: true,
+      zones: [
+        { name: "ZONE 1 • South Lawn & Gate",        zMin: 60,  zMax: 120, comms: "You're infiltrating the ENTIRE White House. Cross the South Lawn past Secret Service bots and breach the East Wing doors." },
+        { name: "ZONE 2 • Press Briefing & East Wing",zMin: 0,   zMax: 60,  comms: "Right past the podium — reporters asked about token prices and he threatened a 145% tariff on keyboards. Keep moving!" },
+        { name: "ZONE 3 • State Dining Room",        zMin: -60, zMax: 0,   comms: "OH! Look UP in the State Dining Room — Joe Biden is stuck in a golden chandelier cage! Shoot the 3 chain locks or hit the pulley [E]!" },
+        { name: "ZONE 4 • The Oval Office",          zMin: -120,zMax: -60, comms: "Final room: The Oval Office. Watch out for Don Trump's golden shockwaves — AP ammo punches right through his mafia pinstripes!" },
+      ],
       goonTypes: ["fbi_agent", "jd_vance", "stormy_daniels"],
     },
     {
       id: 2, code: "SECTOR 3", title: "Meta Cyber-Dome",
       bossKey: "zuck_cyborg", bossName: "ZUCK-9000", faction: "CYBER / ALIEN", weakTo: "EMP", resist: "AP",
-      bossHp: 2550, bossColor: "#22d3ee", bossScale: 2.25,
-      sky: [0.03,0.07,0.18], fog: [0.04,0.10,0.22], fogDensity: 0.0082, ambient: [0.32,0.44,0.56],
-      halfW: 36, halfL: 68, door1Z: 20, door2Z: -22,
+      bossHp: 2650, bossColor: "#22d3ee", bossScale: 2.30,
+      sky: [0.03,0.07,0.18], fog: [0.04,0.10,0.22], fogDensity: 0.0056, ambient: [0.34,0.46,0.58],
+      halfW: 48, halfL: 120, door1Z: 60, door2Z: 0, door3Z: -60,
       floorType: "cyber", wallColor: "#14223a", accentColor: "#22d3ee",
+      zones: [
+        { name: "ZONE 1 • VR Arrival Plaza",         zMin: 60,  zMax: 120, comms: "Welcome to the $50-billion Metaverse lobby. Notice nobody has legs. Breach Gate #1 before your avatar gets updated." },
+        { name: "ZONE 2 • AR Hologram Walkway",      zMin: 0,   zMax: 60,  comms: "Zuck's 'open-weight' Cyber Robots are guarding the hall. EMP shorts them fast — CRYO barely tickles titanium!" },
+        { name: "ZONE 3 • Alien Abduction Atrium",   zMin: -60, zMax: 0,   comms: "Confirmed: literal UFOs hovering inside the dome. CRYO shreds Lizard-Zucks and Aliens; EMP fries the UFOs!" },
+        { name: "ZONE 4 • Lizard-Dome Sanctum",      zMin: -120,zMax: -60, comms: "There he is — ZUCK-9000. He hasn't blinked since 2023. Jump over his holo-shockwaves and finish him!" },
+      ],
       goonTypes: ["cyber_robot", "lizard_zuck", "ufo_saucer", "alien_grey"],
     },
     {
       id: 3, code: "SECTOR 4", title: "SpaceX Orbital Bay",
       bossKey: "elon_dogefather", bossName: "DOGEFATHER", faction: "SPACE / THERMAL", weakTo: "CRYO", resist: "EMP",
-      bossHp: 2850, bossColor: "#eab944", bossScale: 2.35,
-      sky: [0.02,0.03,0.09], fog: [0.03,0.05,0.12], fogDensity: 0.0062, ambient: [0.38,0.40,0.48],
-      halfW: 36, halfL: 70, door1Z: 20, door2Z: -22,
+      bossHp: 3000, bossColor: "#eab944", bossScale: 2.38,
+      sky: [0.02,0.03,0.09], fog: [0.03,0.05,0.12], fogDensity: 0.0046, ambient: [0.40,0.42,0.50],
+      halfW: 48, halfL: 122, door1Z: 62, door2Z: 2, door3Z: -60,
       floorType: "spacex", wallColor: "#2a3342", accentColor: "#fbbf24",
+      zones: [
+        { name: "ZONE 1 • Launchpad Perimeter",      zMin: 62,  zMax: 122, comms: "Entering SpaceX Orbital Bay. Everything in here has been legally renamed to the single letter 𝕏 — even the fire extinguishers." },
+        { name: "ZONE 2 • Cyber-Giga Garage",        zMin: 2,   zMax: 62,  comms: "AI flying Teslas incoming! Elon promised them 'next quarter' back in 2017. AP ammo wrecks VEHICLE armor!" },
+        { name: "ZONE 3 • Starship Assembly Hangar", zMin: -60, zMax: 2,   comms: "Look outside — full-scale chrome Starships & Earth rising! Dodge Baby-Bots and spinning 𝕏 Ninja Stars." },
+        { name: "ZONE 4 • Doge Orbital Deck",        zMin: -122,zMax: -60, comms: "DOGEFATHER sighted! CRYO cools his laser eyes — defeat him to witness the legendary Dead Twitter Bird memorial!" },
+      ],
       goonTypes: ["tesla_car", "baby_bot", "optimus_bot", "x_star"],
       onDeathSwap: "elon_dead_bird",
     },
     {
       id: 4, code: "SECTOR 5", title: "Amazon Warehouse",
       bossKey: "lex_bezos", bossName: "LEX BEZOS", faction: "ARMORED / PRIME", weakTo: "AP", resist: "CRYO",
-      bossHp: 3250, bossColor: "#39ff14", bossScale: 2.30,
-      sky: [0.11,0.13,0.18], fog: [0.12,0.14,0.18], fogDensity: 0.0078, ambient: [0.44,0.42,0.38],
-      halfW: 36, halfL: 70, door1Z: 20, door2Z: -22,
+      bossHp: 3400, bossColor: "#39ff14", bossScale: 2.34,
+      sky: [0.11,0.13,0.18], fog: [0.12,0.14,0.18], fogDensity: 0.0054, ambient: [0.44,0.42,0.38],
+      halfW: 48, halfL: 122, door1Z: 62, door2Z: 2, door3Z: -60,
       floorType: "warehouse", wallColor: "#3a414e", accentColor: "#f59e0b",
+      zones: [
+        { name: "ZONE 1 • Loading Docks & Trucks",   zMin: 62,  zMax: 122, comms: "Touchdown at Amazon Mega-Fulfillment #409. Prime delivery vans are patrolling the docks with aggressive horn energy." },
+        { name: "ZONE 2 • Prime Shipping Aisle Maze",zMin: 2,   zMax: 62,  comms: "Yellow conveyor strips everywhere — and zero bathroom signs. Watch out for Flying Books from 1994!" },
+        { name: "ZONE 3 • Drone Fulfillment Hub",    zMin: -60, zMax: 2,   comms: "Lex ordered same-day Kryptonite crates! AP shreds Prime Vans and Robots; CRYO pops those Flying Books." },
+        { name: "ZONE 4 • Lex's Kryptonite Vault",   zMin: -122,zMax: -60, comms: "Lex Bezos awaits in neon-green exosuit armor. Unmodded guns barely dent him — bring heavy AP fire!" },
+      ],
       goonTypes: ["prime_van", "flying_book", "krypto_drone", "amazon_bot"],
     },
     {
-      id: 5, code: "SECTOR 6", title: "Nvidia HQ — Taiwan",
+      id: 5, code: "SECTOR 6", title: "Taiwan → Nvidia HQ",
       bossKey: "jensen_affairs", bossName: "MR. AFFAIRS", faction: "THERMAL / COVERT", weakTo: "CRYO", resist: "AP",
-      bossHp: 3750, bossColor: "#f43f5e", bossScale: 2.30,
-      sky: [0.18,0.09,0.24], fog: [0.16,0.10,0.22], fogDensity: 0.0068, ambient: [0.44,0.38,0.46],
-      halfW: 36, halfL: 68, door1Z: 20, door2Z: -22,
+      bossHp: 3950, bossColor: "#f43f5e", bossScale: 2.34,
+      sky: [0.18,0.09,0.24], fog: [0.16,0.10,0.22], fogDensity: 0.0046, ambient: [0.46,0.40,0.48],
+      halfW: 48, halfL: 126, door1Z: 64, door2Z: 2, door3Z: -62,
       floorType: "taiwan", wallColor: "#1b2230", accentColor: "#76e63c",
+      zones: [
+        { name: "ZONE 1 • Taipei Night Market",      zMin: 64,  zMax: 126, comms: "Boots on the ground in Taiwan! Walk past the glowing Night Market stalls and neon arches to hunt down Mr. Affairs." },
+        { name: "ZONE 2 • Taipei 101 Plaza",         zMin: 2,   zMax: 64,  comms: "Look up left — Taipei 101 towering overhead! Shadow Spies & RTX-6090 Drones priced like sports cars incoming!" },
+        { name: "ZONE 3 • TSMC Silicon Foundry Walk",zMin: -62, zMax: 2,   comms: "You're inside the sacred golden wafer corridor. Don't drop a wafer — that's worth three houses in California!" },
+        { name: "ZONE 4 • Nvidia HQ — Jensen Lounge",zMin: -126,zMax: -62, comms: "Final Titan: Mr. Affairs! Still wearing that leather jacket in 98°F humidity. CRYO cools him down — save the world's Tokens!" },
+      ],
       goonTypes: ["glam_woman", "secret_spy", "rtx_drone"],
     },
   ];
 
   const GOON_STATS = {
-    biped_bot:      { hp: 105, spd: 4.3, fly: 0,   col: "#64748b", dmg: 12, r: 0.95, label: "SECURITY ROBOT" },
-    ram_drone:      { hp: 68,  spd: 5.8, fly: 2.9, col: "#10b981", dmg: 10, r: 0.85, label: "DDR5 DRONE" },
-    server_bot:     { hp: 135, spd: 3.4, fly: 0,   col: "#1f2937", dmg: 14, r: 1.05, label: "SERVER RACK BOT" },
-    turret_ram:     { hp: 105, spd: 0,   fly: 0,   col: "#38bdf8", dmg: 12, r: 0.95, label: "RATE TURRET" },
-    fbi_agent:      { hp: 105, spd: 4.5, fly: 0,   col: "#1e293b", dmg: 12, r: 0.90, label: "FBI AGENT" },
-    jd_vance:       { hp: 170, spd: 4.6, fly: 0,   col: "#1d4ed8", dmg: 14, r: 0.98, label: "JD VANCE" },
-    stormy_daniels: { hp: 92,  spd: 5.0, fly: 0,   col: "#e11d48", dmg: 11, r: 0.86, label: "STORMY NDA" },
-    cyber_robot:    { hp: 120, spd: 4.6, fly: 0,   col: "#cbd5e1", dmg: 13, r: 0.96, label: "CYBER ROBOT" },
-    lizard_zuck:    { hp: 108, spd: 6.5, fly: 0,   col: "#22c55e", dmg: 15, r: 0.92, label: "LIZARD-ZUCK" },
-    ufo_saucer:     { hp: 150, spd: 4.8, fly: 6.4, col: "#38bdf8", dmg: 14, r: 1.65, label: "UFO SAUCER" },
-    alien_grey:     { hp: 85,  spd: 5.3, fly: 0,   col: "#6ee7b7", dmg: 12, r: 0.85, label: "ALIEN" },
-    tesla_car:      { hp: 155, spd: 7.4, fly: 4.6, col: "#e2e8f0", dmg: 15, r: 1.75, label: "FLYING TESLA" },
-    baby_bot:       { hp: 68,  spd: 5.5, fly: 0,   col: "#93c5fd", dmg: 9,  r: 0.78, label: "BABY-BOT" },
-    optimus_bot:    { hp: 135, spd: 4.6, fly: 0,   col: "#f1f5f9", dmg: 14, r: 0.96, label: "OPTIMUS BOT" },
-    x_star:         { hp: 62,  spd: 8.0, fly: 2.5, col: "#e2e8f0", dmg: 13, r: 0.85, label: "𝕏 NINJA STAR" },
-    prime_van:      { hp: 185, spd: 6.8, fly: 0,   col: "#0284c7", dmg: 18, r: 1.70, label: "PRIME VAN" },
-    flying_book:    { hp: 65,  spd: 5.8, fly: 2.8, col: "#b45309", dmg: 10, r: 0.85, label: "FLYING BOOK" },
-    krypto_drone:   { hp: 92,  spd: 5.2, fly: 2.6, col: "#39ff14", dmg: 13, r: 0.90, label: "KRYPTONITE" },
-    amazon_bot:     { hp: 125, spd: 4.5, fly: 0,   col: "#f59e0b", dmg: 13, r: 0.95, label: "PRIME ROBOT" },
-    glam_woman:     { hp: 95,  spd: 4.9, fly: 0,   col: "#fb7185", dmg: 11, r: 0.86, label: "VIP ADMIRER" },
-    secret_spy:     { hp: 130, spd: 5.1, fly: 0,   col: "#334155", dmg: 14, r: 0.92, label: "SHADOW SPY" },
-    rtx_drone:      { hp: 110, spd: 5.8, fly: 2.8, col: "#76e63c", dmg: 13, r: 1.05, label: "RTX-6090 GPU" },
+    biped_bot:      { hp: 112, spd: 4.5, fly: 0,   col: "#64748b", dmg: 12, r: 0.95, label: "SECURITY ROBOT",  etype: "ROBOT" },
+    ram_drone:      { hp: 72,  spd: 6.0, fly: 2.9, col: "#10b981", dmg: 10, r: 0.85, label: "DDR5 DRONE",      etype: "CYBER" },
+    server_bot:     { hp: 145, spd: 3.5, fly: 0,   col: "#1f2937", dmg: 14, r: 1.05, label: "SERVER RACK BOT", etype: "ROBOT" },
+    turret_ram:     { hp: 110, spd: 0,   fly: 0,   col: "#38bdf8", dmg: 12, r: 0.95, label: "RATE TURRET",     etype: "CYBER" },
+    fbi_agent:      { hp: 112, spd: 4.7, fly: 0,   col: "#1e293b", dmg: 12, r: 0.90, label: "FBI AGENT",       etype: "BIO" },
+    jd_vance:       { hp: 185, spd: 4.8, fly: 0,   col: "#1d4ed8", dmg: 14, r: 0.98, label: "JD VANCE",        etype: "BIO" },
+    stormy_daniels: { hp: 96,  spd: 5.2, fly: 0,   col: "#e11d48", dmg: 11, r: 0.86, label: "STORMY NDA",      etype: "BIO" },
+    cyber_robot:    { hp: 128, spd: 4.8, fly: 0,   col: "#cbd5e1", dmg: 13, r: 0.96, label: "CYBER ROBOT",     etype: "ROBOT" },
+    lizard_zuck:    { hp: 116, spd: 6.7, fly: 0,   col: "#22c55e", dmg: 15, r: 0.92, label: "LIZARD-ZUCK",     etype: "BIO" },
+    ufo_saucer:     { hp: 162, spd: 5.0, fly: 6.6, col: "#38bdf8", dmg: 14, r: 1.65, label: "UFO SAUCER",      etype: "VEHICLE" },
+    alien_grey:     { hp: 92,  spd: 5.5, fly: 0,   col: "#6ee7b7", dmg: 12, r: 0.85, label: "ALIEN",           etype: "BIO" },
+    tesla_car:      { hp: 168, spd: 7.6, fly: 4.6, col: "#e2e8f0", dmg: 15, r: 1.75, label: "FLYING TESLA",    etype: "VEHICLE" },
+    baby_bot:       { hp: 74,  spd: 5.6, fly: 0,   col: "#93c5fd", dmg: 9,  r: 0.78, label: "BABY-BOT",        etype: "SWARM" },
+    optimus_bot:    { hp: 142, spd: 4.8, fly: 0,   col: "#f1f5f9", dmg: 14, r: 0.96, label: "OPTIMUS BOT",     etype: "ROBOT" },
+    x_star:         { hp: 66,  spd: 8.2, fly: 2.5, col: "#e2e8f0", dmg: 13, r: 0.85, label: "𝕏 NINJA STAR",    etype: "SWARM" },
+    prime_van:      { hp: 198, spd: 7.0, fly: 0,   col: "#0284c7", dmg: 18, r: 1.70, label: "PRIME VAN",       etype: "VEHICLE" },
+    flying_book:    { hp: 70,  spd: 6.0, fly: 2.8, col: "#b45309", dmg: 10, r: 0.85, label: "FLYING BOOK",     etype: "SWARM" },
+    krypto_drone:   { hp: 98,  spd: 5.4, fly: 2.6, col: "#39ff14", dmg: 13, r: 0.90, label: "KRYPTONITE",      etype: "CYBER" },
+    amazon_bot:     { hp: 134, spd: 4.7, fly: 0,   col: "#f59e0b", dmg: 13, r: 0.95, label: "PRIME ROBOT",     etype: "ROBOT" },
+    glam_woman:     { hp: 102, spd: 5.1, fly: 0,   col: "#fb7185", dmg: 11, r: 0.86, label: "VIP ADMIRER",     etype: "BIO" },
+    secret_spy:     { hp: 138, spd: 5.3, fly: 0,   col: "#334155", dmg: 14, r: 0.92, label: "SHADOW SPY",      etype: "BIO" },
+    rtx_drone:      { hp: 120, spd: 6.0, fly: 2.8, col: "#76e63c", dmg: 13, r: 1.05, label: "RTX-6090 GPU",    etype: "CYBER" },
   };
 
   // -------------------------------------------------------------------------
@@ -373,8 +434,9 @@
       droppedInSlot: [false, false, false],
       fireCd: 0, recoil: 0, muzzle: 0, bobT: 0,
     },
-    door1Open: false, door2Open: false,
-    zone1Nodes: [], zone2Nodes: [],
+    door1Open: false, door2Open: false, door3Open: false,
+    zone1Nodes: [], zone2Nodes: [], zone3Nodes: [],
+    currentZoneIdx: -1, commsTimer: 0, zoneBannerTimer: 0,
     biden: null, boss: null, deathStatue: null, victoryTimer: 0, victoryAllDone: false,
     shockwaves: [], goons: [], props: [], projectiles: [], particles: [], pickups: [], beams: [], dmgPops: [], ambientFlyers: [],
     sky: { t: 0, duration: 12.5, rings: [], ringCount: 0, drones: [], nextMode: "armory", clouds: [], px: 0, py: 0 },
@@ -383,26 +445,67 @@
     fpsAcc: 0, fpsCnt: 0, fpsVal: 60, nearInteract: null,
   };
 
-  // Scaling Helpers!
+  // Soft-Force Scaling Helpers! (Mods × Enemy Types × Enemy Factions)
   function getBossArmorFactor() { return 1.0 + game.completed.size * 0.24; }
-  function getWeaponStats(wId, targetLv = LEVELS[game.levelIdx]) {
+  function getModFirmwarePenalty(mod, enemyIsBoss) {
+    // Unmodded guns take a soft firmware/armor penalty as Syndicate alert climbs (never hard-blocked!)
+    const alert = game.completed.size;
+    const avgLv = (mod.barrel + mod.core) * 0.5;
+    const lag = Math.max(0, (1 + alert * 0.52) - avgLv);
+    if (lag <= 0.1) return 1.0;
+    return Math.max(enemyIsBoss ? 0.52 : 0.68, 1.0 - lag * (enemyIsBoss ? 0.17 : 0.11));
+  }
+  function calcSoftDamage(wId, targetLv = LEVELS[game.levelIdx], enemyType = "BOSS") {
     const w = WEAPON_DEFS[wId], mod = weaponMods[wId];
+    const isBoss = enemyType === "BOSS";
     const dmgMult = 1.0 + (mod.barrel - 1) * 0.24;
     const cdMult  = Math.max(0.50, 1.0 - (mod.core - 1) * 0.12);
     const costMult= Math.max(0.45, 1.0 - (mod.core - 1) * 0.14);
-    let facMult = 1.0, facTag = "NORMAL";
-    if (mod.elem === targetLv.weakTo) { facMult = 1.55; facTag = "SUPER"; }
-    else if (mod.elem === targetLv.resist) { facMult = 0.65; facTag = "RESIST"; }
-    const armor = getBossArmorFactor();
-    const effDmg = Math.max(2, Math.round((w.dmg * dmgMult * facMult) / armor));
+    const rawDmg  = w.dmg * dmgMult;
+
+    // 1. Faction Multiplier
+    let facMult = 1.0;
+    if (mod.elem === targetLv.weakTo) facMult = 1.38;
+    else if (mod.elem === targetLv.resist) facMult = 0.68;
+
+    // 2. Enemy Type Multiplier
+    const tm = TYPE_META[enemyType] || TYPE_META.BOSS;
+    const typeMult = tm.mult[mod.elem] ?? 1.0;
+
+    // 3. Mod Firmware Lag Penalty (soft-forces modding!)
+    const modPen = getModFirmwarePenalty(mod, isBoss);
+
+    // 4. Syndicate Armor Factor
+    const armor = isBoss ? getBossArmorFactor() : (0.88 + 0.12 * getBossArmorFactor());
+
+    const combined = (facMult * typeMult * modPen) / armor;
+    const effDmg = Math.max(Math.max(3, Math.round(rawDmg * 0.20)), Math.round(rawDmg * combined));
+
+    let tag = "NORMAL";
+    if (facMult * typeMult >= 1.48) tag = "SUPER";
+    else if (facMult * typeMult >= 1.20) tag = "STRONG";
+    else if (modPen < 0.80 && facMult * typeMult < 1.0) tag = "OLD MOD";
+    else if (facMult * typeMult <= 0.78) tag = "RESIST";
+
     return {
-      w, mod, effDmg, rawDmg: Math.round(w.dmg * dmgMult),
+      w, mod, effDmg, rawDmg: Math.round(rawDmg),
       cd: w.cd * cdMult, cost: Math.round(w.cost * costMult),
-      facMult, facTag, armor,
+      facMult, typeMult, modPen, facTag: tag, armor,
     };
   }
+  function getWeaponStats(wId, targetLv = LEVELS[game.levelIdx]) { return calcSoftDamage(wId, targetLv, "BOSS"); }
 
   function showToast(t, d=2.2) { const e=document.getElementById("centerToast"); e.textContent=t; e.style.opacity="1"; game.toastT=d; }
+  function showComms(text, d=6.2) {
+    document.getElementById("commsText").textContent = text;
+    document.getElementById("commsBox").style.opacity = "1";
+    game.commsTimer = d;
+  }
+  function showZoneBanner(text, d=3.2) {
+    const zb = document.getElementById("zoneBanner");
+    zb.textContent = text; zb.style.opacity = "1";
+    game.zoneBannerTimer = d;
+  }
   function addDmgPop(x,y,z,val,col="#ffe169") { game.dmgPops.push({x,y,z,val:String(val),col,t:0.82}); }
   function spawnBurst(x,y,z,col,cnt=14,spd=8) { for(let i=0;i<cnt;i++) game.particles.push({x,y,z,vx:rand(-1,1)*spd,vy:rand(0.2,1.3)*spd,vz:rand(-1,1)*spd,col,sz:rand(0.14,0.34),life:rand(0.32,0.68),maxLife:0.68}); }
 
@@ -417,6 +520,8 @@
     document.getElementById("crosshairWrap").classList.add("hidden");
     document.getElementById("scopeOverlay").classList.add("hidden");
     document.getElementById("goonLabelLayer").innerHTML = "";
+    document.getElementById("commsBox").style.opacity = "0";
+    document.getElementById("zoneBanner").style.opacity = "0";
     updateBriefingUI();
   }
   function updateBriefingUI() {
@@ -436,6 +541,8 @@
     document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("goonLabelLayer").innerHTML = "";
+    document.getElementById("commsBox").style.opacity = "0";
+    document.getElementById("zoneBanner").style.opacity = "0";
     game.player.scoped = false;
     document.getElementById("armoryModal").classList.remove("hidden");
     renderArmory();
@@ -455,7 +562,41 @@
         <span class="match-badge" style="background:rgba(244,63,94,0.2);color:#fb7185">ARMOR ${armor}×</span>
       </div>
       <div style="font-size:15px;font-weight:900;margin:3px 0">${lv.title} — ${lv.bossName}</div>
-      <div style="font-size:11px;color:var(--muted)">Weak to: <b style="color:${ELEM_META[lv.weakTo].col}">${lv.weakTo} (+55%)</b> · Resists: <b style="color:#fb7185">${lv.resist} (-35%)</b></div>
+      <div style="font-size:11px;color:var(--muted)">Weak to: <b style="color:${ELEM_META[lv.weakTo].col}">${lv.weakTo}</b> · Resists: <b style="color:#fb7185">${lv.resist}</b> · <b>4 Landmark Zones</b></div>
+    `;
+
+    // Populate HQ Lore Archive tab & Damage Matchup Chart tab
+    const dDiv = document.getElementById("armoryTabDossiers");
+    dDiv.innerHTML = LORE_ARCHIVE.map(item => `
+      <div class="lore-card">
+        <div class="lore-card-title">${item.title}</div>
+        <div class="lore-card-body">${item.body}</div>
+      </div>
+    `).join("");
+
+    const mDiv = document.getElementById("armoryTabMatrix");
+    mDiv.innerHTML = `
+      <div class="lore-card">
+        <div class="lore-card-title">HOW SOFT-FORCE DAMAGE WORKS (NO GUNS ARE EVER LOCKED!)</div>
+        <div class="lore-card-body">Every shot combines <b>Weapon Mods</b> × <b>Enemy Type</b> × <b>Faction Weakness</b> ÷ <b>Syndicate Armor</b>. You can still beat any enemy with any weapon — unmodded or mismatched ammo just hits much softer (down to a 20% floor) so modding &amp; swapping ammo feels super rewarding.</div>
+      </div>
+      <div class="lore-card">
+        <div class="lore-card-title">ELEMENT vs. ENEMY TYPE MULTIPLIERS</div>
+        ${Object.entries(TYPE_META).map(([k, tm]) => `
+          <div class="matrix-row" style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <span style="min-width:74px;font-weight:900;color:${tm.col}">[${tm.tag}]</span>
+            ${["STD","EMP","AP","CRYO"].map(el => {
+              const v = tm.mult[el];
+              const c = v >= 1.3 ? "#34d399" : (v <= 0.78 ? "#fb7185" : "#cbd5e1");
+              return `<span style="min-width:86px;color:${c}">${el}: <b>${v.toFixed(2)}×</b></span>`;
+            }).join("")}
+          </div>
+        `).join("")}
+      </div>
+      <div class="lore-card">
+        <div class="lore-card-title">MOD FIRMWARE PENALTY (CURRENT ALERT LEVEL: ${game.completed.size} BOSSES DOWN)</div>
+        <div class="lore-card-body">Remaining Titans scale armor up each time a boss falls. Keep upgrading <b>Barrel Lv</b> (+24% DMG/lv) &amp; <b>Core Lv</b> (-12% CD &amp; -14% Token cost/lv) to erase the <b>OLD MOD</b> penalty!</div>
+      </div>
     `;
 
     // Render all 6 moddable weapons
@@ -531,102 +672,187 @@
   }
 
   // -------------------------------------------------------------------------
-  // HUGE 3-Zone Stronghold Builder (halfW=36, halfL=70!)
+  // HUGE 4-Zone Landmark Expedition Builder (halfW=48, halfL=126 → 96×252!)
   // -------------------------------------------------------------------------
   function buildLevel(idx) {
     const lv = LEVELS[idx];
     game.levelIdx = idx;
     game.props = []; game.goons = []; game.projectiles = []; game.particles = [];
     game.pickups = []; game.beams = []; game.dmgPops = []; game.shockwaves = [];
-    game.ambientFlyers = []; game.zone1Nodes = []; game.zone2Nodes = [];
+    game.ambientFlyers = []; game.zone1Nodes = []; game.zone2Nodes = []; game.zone3Nodes = [];
     game.biden = null; game.deathStatue = null; game.victoryTimer = 0; game.victoryAllDone = false;
-    game.door1Open = false; game.door2Open = false; game.spawnTimer = 2.6;
+    game.door1Open = false; game.door2Open = false; game.door3Open = false;
+    game.currentZoneIdx = -1; game.spawnTimer = 2.6;
 
     const p = game.player;
-    p.x = 0; p.y = 0; p.z = lv.halfL - 8; p.vy = 0; p.yaw = 0; p.pitch = 0; p.onGround = true;
+    p.x = 0; p.y = 0; p.z = lv.halfL - 10; p.vy = 0; p.yaw = 0; p.pitch = 0; p.onGround = true;
     p.crouching = false; p.scoped = false; p.slotIdx = 0; p.droppedInSlot = [false,false,false];
     p.hp = p.maxHp; p.tokens = p.maxTokens;
 
-    // Boss waits deep in Zone 3 Sanctum!
+    // Boss waits deep in Zone 4 Sanctum!
     const armorScale = getBossArmorFactor();
     game.boss = {
       key: lv.bossKey, name: lv.bossName,
-      x: 0, y: 0, z: -lv.halfL + 16, yaw: 0,
+      x: 0, y: 0, z: -lv.halfL + 22, yaw: 0,
       hp: Math.round(lv.bossHp * (0.85 + armorScale * 0.15)),
       maxHp: Math.round(lv.bossHp * (0.85 + armorScale * 0.15)),
       scale: lv.bossScale, color: lv.bossColor,
       flash: 0, atkTimer: 1.9, shockTimer: 6.2, strafeDir: 1, enraged: false, onDeathSwap: lv.onDeathSwap || null,
     };
 
-    // Zone 1 Objectives: 2 Perimeter Switches -> Opens Blast Door #1!
-    for (const [nx, nz] of [[-18, 42], [18, 36]]) {
-      game.zone1Nodes.push({ x: nx, y: 1.8, z: nz, r: 1.4, done: false, col: "#38bdf8", label: "DOOR 1 SWITCH" });
+    const z1Mid = (lv.door1Z + lv.halfL) * 0.5;
+    const z2Mid = (lv.door2Z + lv.door1Z) * 0.5;
+    const z3Mid = (lv.door3Z + lv.door2Z) * 0.5;
+
+    // Zone 1 Objectives -> Breach Blast Door #1
+    for (const [nx, nz] of [[-20, z1Mid + 6], [20, z1Mid - 6]]) {
+      game.zone1Nodes.push({ x: nx, y: 1.8, z: nz, r: 1.45, done: false, col: "#38bdf8" });
     }
-    // Zone 2 Objectives: 3 Security Nodes (OR Joe Biden Golden Chandelier Locks!) -> Opens Blast Door #2!
+    // Zone 2 Objectives -> Breach Blast Door #2
+    for (const [nx, nz] of [[-22, z2Mid + 8], [22, z2Mid - 8]]) {
+      game.zone2Nodes.push({ x: nx, y: 1.8, z: nz, r: 1.45, done: false, col: lv.accentColor });
+    }
+    // Zone 3 Objectives -> Breach Blast Door #3 (OR Joe Biden Golden Chandelier Cage!)
     if (lv.sideQuestBiden) {
-      game.biden = { x: 0, y: 7.4, z: -2, saved: false, dropY: 7.4 };
-      for (const [lx, ly, lz] of [[-2.6, 9.6, -2], [2.6, 9.6, -2], [0, 10.6, -2]]) {
-        game.zone2Nodes.push({ x: lx, y: ly, z: lz, r: 1.1, done: false, col: "#fbbf24", kind: "lock" });
+      game.biden = { x: 0, y: 7.4, z: z3Mid, saved: false, dropY: 7.4 };
+      for (const [lx, ly, lz] of [[-2.6, 9.6, z3Mid], [2.6, 9.6, z3Mid], [0, 10.6, z3Mid]]) {
+        game.zone3Nodes.push({ x: lx, y: ly, z: lz, r: 1.15, done: false, col: "#fbbf24", kind: "lock" });
       }
-      game.props.push({ x: 0, y: 0.9, z: 6, w: 1.5, h: 1.8, d: 1.2, col: "#e5b842", met: 0.85, solid: true, kind: "pulley" });
+      game.props.push({ x: 0, y: 0.9, z: z3Mid + 10, w: 1.5, h: 1.8, d: 1.2, col: "#e5b842", met: 0.85, solid: true, kind: "pulley" });
     } else {
-      for (const [nx, nz] of [[-20, 4], [20, -4], [0, -10]]) {
-        game.zone2Nodes.push({ x: nx, y: 1.8, z: nz, r: 1.4, done: false, col: lv.accentColor });
+      for (const [nx, nz] of [[-24, z3Mid + 8], [24, z3Mid], [0, z3Mid - 10]]) {
+        game.zone3Nodes.push({ x: nx, y: 1.8, z: nz, r: 1.45, done: false, col: "#fbbf24" });
       }
     }
 
-    // Massive Multi-Wing Architecture & Cover!
-    const W = lv.halfW, L = lv.halfL;
+    const L = lv.halfL;
+    // Iconic Landmark Architecture per Stronghold!
     if (lv.floorType === "datacenter") {
-      for (const sx of [-22,-11,11,22]) for (const sz of [50,36,8,-8,-34,-50]) {
-        game.props.push({ x:sx, y:3.0, z:sz, w:2.8, h:6.0, d:4.6, col:"#141d26", met:0.6, solid:true });
-        game.props.push({ x:sx, y:4.4, z:sz+2.34, w:2.0, h:0.26, d:0.1, col:"#10b981", em:"#10b981", solid:false });
-        game.props.push({ x:sx, y:2.9, z:sz+2.34, w:2.0, h:0.26, d:0.1, col:"#38bdf8", em:"#38bdf8", solid:false });
+      // Server racks in Z1/Z3 + Liquid cooling blue pipes in Z2!
+      for (const sx of [-28,-14,14,28]) for (const sz of [98,80,44,22,-16,-36,-76,-98]) {
+        game.props.push({ x:sx, y:3.2, z:sz, w:2.8, h:6.4, d:5.0, col:"#141d26", met:0.65, solid:true });
+        game.props.push({ x:sx, y:4.6, z:sz+2.54, w:2.1, h:0.26, d:0.1, col:"#10b981", em:"#10b981", solid:false });
+        game.props.push({ x:sx, y:3.0, z:sz+2.54, w:2.1, h:0.26, d:0.1, col:"#38bdf8", em:"#38bdf8", solid:false });
       }
+      // Giant liquid cooling towers & overhead glowing cyan conduits in Zone 2
+      for (const sx of [-18, 18]) {
+        game.props.push({ x:sx, y:5.2, z:z2Mid, w:5.0, h:10.4, d:5.0, col:"#1f2d3a", met:0.85, solid:true, kind:"cyl" });
+        game.props.push({ x:sx, y:8.4, z:z2Mid, w:5.6, h:0.8, d:5.6, col:"#38bdf8", em:"#38bdf8", emStr:1.0, solid:false, kind:"cyl" });
+      }
+      game.props.push({ x:0, y:10.2, z:z2Mid, w:34, h:1.1, d:1.1, col:"#38bdf8", em:"#38bdf8", emStr:0.8, solid:false });
     } else if (lv.floorType === "whitehouse") {
-      game.props.push({ x:0, y:0.04, z:0, w:7.2, h:0.08, d:L*1.92, col:"#9f1239", solid:false });
-      for (const sx of [-20,-10,10,20]) for (const sz of [52,36,6,-10,-36,-52]) {
-        game.props.push({ x:sx, y:4.6, z:sz, w:2.0, h:9.2, d:2.0, col:"#ede9e0", met:0.08, solid:true, kind:"cyl" });
-        game.props.push({ x:sx, y:9.3, z:sz, w:2.6, h:0.5, d:2.6, col:"#e5b842", met:0.85, solid:false });
+      // Grand crimson carpet running the entire White House length!
+      game.props.push({ x:0, y:0.04, z:0, w:8.4, h:0.08, d:L*1.94, col:"#9f1239", solid:false });
+      // Zone 1: South Lawn hedge rows & guard gate posts
+      for (const sx of [-26,-15,15,26]) for (const sz of [100,82]) {
+        game.props.push({ x:sx, y:1.3, z:sz, w:3.6, h:2.6, d:6.5, col:"#1b5e36", solid:true });
       }
+      // Zone 2: Press Briefing Room (sky-blue backdrop + walnut podium + flags!)
+      game.props.push({ x:0, y:3.4, z:z2Mid-12, w:16, h:6.8, d:0.8, col:"#1d4ed8", solid:true });
+      game.props.push({ x:0, y:1.1, z:z2Mid-8, w:2.2, h:2.2, d:1.4, col:"#6b4226", solid:true });
+      game.props.push({ x:0, y:1.6, z:z2Mid-7.25, w:0.9, h:0.9, d:0.08, col:"#fbbf24", met:0.9, solid:false });
+      for (const fx of [-9.5, 9.5]) game.props.push({ x:fx, y:3.6, z:z2Mid-10, w:0.25, h:7.2, d:0.25, col:"#fbbf24", met:0.9, solid:false });
+      // Marble colonnade throughout East Wing / State Dining / Oval Office approach
+      for (const sx of [-24,-12,12,24]) for (const sz of [46,24,-14,-40,-76,-98]) {
+        game.props.push({ x:sx, y:4.8, z:sz, w:2.2, h:9.6, d:2.2, col:"#ede9e0", met:0.08, solid:true, kind:"cyl" });
+        game.props.push({ x:sx, y:9.7, z:sz, w:2.9, h:0.5, d:2.9, col:"#e5b842", met:0.85, solid:false });
+      }
+      // Zone 4: Oval Office Resolute Desk + Presidential Gold Seal
+      game.props.push({ x:0, y:0.08, z:-94, w:11.5, h:0.08, d:11.5, col:"#1d4ed8", solid:false, kind:"cyl" });
+      game.props.push({ x:0, y:0.09, z:-94, w:7.2, h:0.08, d:7.2, col:"#fbbf24", met:0.85, solid:false, kind:"cyl" });
+      game.props.push({ x:0, y:1.05, z:-88, w:6.8, h:2.1, d:2.4, col:"#5c341d", solid:true });
     } else if (lv.floorType === "cyber") {
-      for (const sx of [-20,20]) for (const sz of [50,32,8,-8,-34,-50]) {
-        game.props.push({ x:sx, y:3.8, z:sz, w:2.6, h:7.6, d:2.6, col:"#142238", met:0.75, solid:true });
-        game.props.push({ x:sx, y:7.8, z:sz, w:2.8, h:0.3, d:2.8, col:"#22d3ee", em:"#22d3ee", solid:false });
+      // VR kiosks, neon arches, giant hovering UFO atrium!
+      for (const sx of [-26,26]) for (const sz of [100,78,44,18,-18,-42,-78,-100]) {
+        game.props.push({ x:sx, y:4.2, z:sz, w:2.8, h:8.4, d:2.8, col:"#142238", met:0.75, solid:true });
+        game.props.push({ x:sx, y:8.6, z:sz, w:3.1, h:0.35, d:3.1, col:"#22d3ee", em:"#22d3ee", solid:false });
       }
-      for (let i=0;i<4;i++) game.ambientFlyers.push({ kind:"ufo", ang:i*1.57, r:26, y:19+i*3, spd:0.42+i*0.09 });
-      game.props.push({ x:0, y:12.5, z:-42, w:11, h:0.5, d:0.5, col:"#22d3ee", em:"#22d3ee", solid:false, kind:"torus", spin:true });
+      for (const az of [z2Mid, z3Mid, -86]) {
+        game.props.push({ x:0, y:12.8, z:az, w:14, h:0.5, d:0.5, col:"#22d3ee", em:"#22d3ee", solid:false, kind:"torus", spin:true });
+      }
+      // Giant decorative UFO abduction beam in Zone 3 atrium
+      game.props.push({ x:0, y:18, z:z3Mid, w:12, h:1.4, d:12, col:"#94a3b8", met:0.9, solid:false, kind:"cyl" });
+      game.props.push({ x:0, y:9, z:z3Mid, w:5.0, h:16, d:5.0, col:"#39ff14", em:"#39ff14", emStr:0.22, solid:false, kind:"cyl" });
+      for (let i=0;i<5;i++) game.ambientFlyers.push({ kind:"ufo", ang:i*1.25, r:34, y:21+i*3, spd:0.42+i*0.08 });
     } else if (lv.floorType === "spacex") {
-      for (const sx of [-24,24]) for (const sz of [46,28,4,-12,-38,-54]) game.props.push({ x:sx, y:6, z:sz, w:3.4, h:12, d:3.4, col:"#334155", met:0.75, solid:true });
-      for (const [cx,cz] of [[-11,44],[11,34],[-12,4],[12,-6],[-14,-42],[14,-42]]) game.props.push({ x:cx, y:1.5, z:cz, w:2.8, h:3.0, d:2.8, col:"#d9a633", met:0.85, solid:true });
-      // Giant chrome Starships parked OUTSIDE the hangar!
-      for (const [rx,rz,rs] of [[-46,-36,1.2],[46,-40,1.35],[0,-94,1.65],[-32,-88,1.25]]) {
-        game.props.push({ x:rx, y:14*rs, z:rz, w:5.6*rs, h:28*rs, d:5.6*rs, col:"#dce4ee", met:0.94, solid:false, kind:"cyl" });
-        game.props.push({ x:rx, y:29*rs, z:rz, w:5.4*rs, h:5.4*rs, d:5.4*rs, col:"#cbd5e1", met:0.94, solid:false, kind:"sphere" });
+      // Support pylons + yellow cyber-crates + Cyber-Giga garage wedges!
+      for (const sx of [-30,30]) for (const sz of [98,74,40,16,-16,-40,-76,-102]) game.props.push({ x:sx, y:7, z:sz, w:3.8, h:14, d:3.8, col:"#334155", met:0.75, solid:true });
+      for (const [cx,cz] of [[-14,92],[14,82],[-16,38],[16,24],[-16,-18],[16,-36],[-16,-84],[16,-84]]) {
+        game.props.push({ x:cx, y:1.5, z:cz, w:3.0, h:3.0, d:3.0, col:"#d9a633", met:0.85, solid:true });
       }
-      game.props.push({ x:-28, y:34, z:-98, w:30, h:30, d:30, col:"#2563eb", em:"#38bdf8", emStr:0.5, solid:false, kind:"sphere" });
-      for (let i=0;i<5;i++) game.ambientFlyers.push({ kind:"tesla", ang:i*1.25, r:28, y:11+i*2.4, spd:0.62+i*0.08 });
+      // Parked Cyber-Tesla display wedges in Zone 2 Giga-Garage
+      for (const wx of [-20, 20]) {
+        game.props.push({ x:wx, y:1.0, z:z2Mid, w:3.6, h:1.5, d:7.6, col:"#cbd5e1", met:0.94, solid:true });
+        game.props.push({ x:wx, y:2.0, z:z2Mid, w:3.0, h:0.8, d:3.6, col:"#0f172a", met:0.9, solid:false });
+      }
+      // Giant chrome Starships parked OUTSIDE the hangar + Earth rising!
+      for (const [rx,rz,rs] of [[-62,-30,1.45],[62,-35,1.55],[0,-152,2.0],[-44,-142,1.5],[44,-140,1.4]]) {
+        game.props.push({ x:rx, y:16*rs, z:rz, w:6.2*rs, h:32*rs, d:6.2*rs, col:"#dce4ee", met:0.94, solid:false, kind:"cyl" });
+        game.props.push({ x:rx, y:33*rs, z:rz, w:5.8*rs, h:5.8*rs, d:5.8*rs, col:"#cbd5e1", met:0.94, solid:false, kind:"sphere" });
+      }
+      game.props.push({ x:-36, y:42, z:-165, w:42, h:42, d:42, col:"#2563eb", em:"#38bdf8", emStr:0.55, solid:false, kind:"sphere" });
+      for (let i=0;i<6;i++) game.ambientFlyers.push({ kind:"tesla", ang:i*1.04, r:36, y:12+i*2.5, spd:0.58+i*0.07 });
     } else if (lv.floorType === "warehouse") {
-      for (const sx of [-24,-12,12,24]) for (const sz of [50,34,6,-8,-36,-52]) {
-        game.props.push({ x:sx, y:3.8, z:sz, w:3.0, h:7.6, d:5.2, col:"#8c6239", solid:true });
-        game.props.push({ x:sx, y:4.8, z:sz, w:3.2, h:0.26, d:5.4, col:"#f59e0b", solid:false });
-        game.props.push({ x:sx, y:2.4, z:sz, w:3.2, h:0.26, d:5.4, col:"#39ff14", em:"#39ff14", emStr:0.45, solid:false });
+      // Zone 1: Parked Prime Trucks near Loading Dock
+      for (const tx of [-22, 22]) game.props.push({ x:tx, y:2.3, z:z1Mid, w:4.6, h:4.6, d:11.0, col:"#0284c7", met:0.45, solid:true });
+      // Yellow conveyor belt strip running through Zone 2 & Zone 3!
+      game.props.push({ x:0, y:0.12, z:0, w:3.4, h:0.24, d:120, col:"#f59e0b", solid:false });
+      // Towering shipping aisle racks
+      for (const sx of [-30,-15,15,30]) for (const sz of [46,24,-14,-38,-78,-100]) {
+        game.props.push({ x:sx, y:4.2, z:sz, w:3.4, h:8.4, d:6.0, col:"#8c6239", solid:true });
+        game.props.push({ x:sx, y:5.4, z:sz, w:3.6, h:0.3, d:6.2, col:"#f59e0b", solid:false });
+        game.props.push({ x:sx, y:2.8, z:sz, w:3.6, h:0.3, d:6.2, col:"#39ff14", em:"#39ff14", emStr:0.45, solid:false });
       }
+      // Giant glowing Kryptonite shard pedestal in Zone 4
+      for (const kx of [-16, 16]) game.props.push({ x:kx, y:3.2, z:-94, w:1.8, h:6.4, d:1.8, col:"#39ff14", em:"#39ff14", emStr:1.0, solid:true, kind:"cyl" });
     } else {
-      for (const [cx,cz] of [[-16,44],[16,38],[-16,6],[16,-4],[-14,-42],[14,-42]]) {
-        game.props.push({ x:cx, y:1.7, z:cz, w:3.2, h:3.4, d:2.6, col:"#242c38", met:0.65, solid:true });
-        game.props.push({ x:cx, y:3.45, z:cz, w:2.8, h:0.18, d:0.25, col:"#76e63c", em:"#76e63c", solid:false });
+      // SECTOR 6: WALK TAIWAN → NVIDIA HQ!
+      // Zone 1: Taipei Night Market (colorful neon stall booths + red/gold lantern arches!)
+      const stallCols = ["#be123c","#b45309","#0f766e","#7e22ce"];
+      for (let i=0;i<4;i++) {
+        const sz = 78 + i*12;
+        game.props.push({ x:-18, y:1.9, z:sz, w:5.6, h:3.8, d:5.2, col:stallCols[i%4], solid:true });
+        game.props.push({ x:18,  y:1.9, z:sz, w:5.6, h:3.8, d:5.2, col:stallCols[(i+2)%4], solid:true });
+        game.props.push({ x:-18, y:4.1, z:sz, w:6.2, h:0.5, d:5.8, col:"#fbbf24", em:"#f59e0b", emStr:0.75, solid:false });
+        game.props.push({ x:18,  y:4.1, z:sz, w:6.2, h:0.5, d:5.8, col:"#f43f5e", em:"#f43f5e", emStr:0.75, solid:false });
+        // Hanging glowing lantern spheres overhead across the night market street
+        for (const lx of [-10,-4,4,10]) {
+          game.props.push({ x:lx, y:6.4, z:sz, w:1.2, h:1.4, d:1.2, col:"#ef4444", em:"#fbbf24", emStr:1.25, solid:false, kind:"sphere" });
+        }
       }
-      for (let t=0;t<8;t++) game.props.push({ x:-42, y:t*6.5+3.2, z:-96, w:10-t*0.5, h:5.8, d:10-t*0.5, col:"#163042", em:"#38bdf8", emStr:0.35, solid:false });
-      game.props.push({ x:-42, y:56, z:-96, w:0.8, h:13, d:0.8, col:"#76e63c", em:"#76e63c", solid:false });
-      for (const [mx,mz,mr,mh] of [[34,-98,38,26],[4,-108,44,20],[-68,-98,38,24]]) game.props.push({ x:mx, y:mh*0.2, z:mz, w:mr, h:mh, d:mr*0.7, col:"#221a30", solid:false, kind:"sphere" });
+      // Zone 2: Taipei 101 Plaza (iconic giant bamboo-tiered glass tower RIGHT outside!)
+      for (let t=0;t<9;t++) {
+        game.props.push({ x:-60, y:t*8.5+4.2, z:z2Mid-18, w:13-t*0.65, h:7.6, d:13-t*0.65, col:"#16384e", em:"#38bdf8", emStr:0.42, solid:false });
+      }
+      game.props.push({ x:-60, y:84, z:z2Mid-18, w:1.1, h:18, d:1.1, col:"#76e63c", em:"#76e63c", solid:false });
+      for (const [bx,bz] of [[-18,z2Mid+12],[18,z2Mid+12],[-18,z2Mid-12],[18,z2Mid-12]]) {
+        game.props.push({ x:bx, y:1.6, z:bz, w:3.4, h:3.2, d:3.4, col:"#242c38", met:0.7, solid:true });
+        game.props.push({ x:bx, y:3.3, z:bz, w:3.6, h:0.25, d:3.6, col:"#76e63c", em:"#76e63c", solid:false });
+      }
+      // Zone 3: TSMC Silicon Foundry Walk (golden giant wafers + cleanroom arches!)
+      for (const wz of [-14, -30, -46]) {
+        game.props.push({ x:-20, y:4.5, z:wz, w:5.0, h:0.5, d:0.5, col:"#eab944", met:0.95, em:"#fbbf24", emStr:0.55, solid:false, kind:"torus", spin:true });
+        game.props.push({ x:20,  y:4.5, z:wz, w:5.0, h:0.5, d:0.5, col:"#eab944", met:0.95, em:"#fbbf24", emStr:0.55, solid:false, kind:"torus", spin:true });
+        game.props.push({ x:0, y:9.2, z:wz, w:46, h:0.8, d:1.2, col:"#cbd5e1", em:"#38bdf8", emStr:0.4, solid:false });
+      }
+      // Zone 4: Nvidia HQ Penthouse RTX monoliths + distant Taiwan mountains
+      for (const [cx,cz] of [[-18,-80],[18,-80],[-18,-102],[18,-102]]) {
+        game.props.push({ x:cx, y:2.8, z:cz, w:3.6, h:5.6, d:2.8, col:"#1b2430", met:0.85, solid:true });
+        game.props.push({ x:cx, y:5.7, z:cz, w:3.2, h:0.3, d:0.4, col:"#76e63c", em:"#76e63c", solid:false });
+      }
+      for (const [mx,mz,mr,mh] of [[44,-152,48,34],[0,-168,58,28],[-88,-154,48,32]]) game.props.push({ x:mx, y:mh*0.2, z:mz, w:mr, h:mh, d:mr*0.7, col:"#221a30", solid:false, kind:"sphere" });
     }
 
-    // Spawn goon squads in Zone 1 & Zone 2
-    for (let i=0;i<4;i++) spawnGoon(lv, [rand(-18,18), rand(28,48)]);
-    for (let i=0;i<4;i++) spawnGoon(lv, [rand(-18,18), rand(-12,10)]);
-    game.pickups.push({ x:-12, y:0.8, z:48, kind:"token", val:180 }, { x:12, y:0.8, z:48, kind:"medkit", val:1 },
-                      { x:-14, y:0.8, z:-32, kind:"medkit", val:1 }, { x:14, y:0.8, z:-32, kind:"token", val:220 });
+    // Spawn goon squads across Zones 1, 2, and 3!
+    for (let i=0;i<3;i++) spawnGoon(lv, [rand(-22,22), z1Mid + rand(-14,14)]);
+    for (let i=0;i<3;i++) spawnGoon(lv, [rand(-22,22), z2Mid + rand(-16,16)]);
+    for (let i=0;i<4;i++) spawnGoon(lv, [rand(-22,22), z3Mid + rand(-16,16)]);
+
+    game.pickups.push(
+      { x:-14, y:0.8, z:z1Mid, kind:"token", val:180 }, { x:14, y:0.8, z:z1Mid, kind:"medkit", val:1 },
+      { x:-14, y:0.8, z:z2Mid, kind:"battery", val:1 }, { x:14, y:0.8, z:z2Mid, kind:"medkit", val:1 },
+      { x:-16, y:0.8, z:z3Mid, kind:"medkit", val:1 },  { x:16, y:0.8, z:z3Mid, kind:"token", val:240 },
+    );
 
     game.mode = "playing"; hideModals();
     document.getElementById("hud").classList.remove("hidden");
@@ -637,19 +863,23 @@
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("lvlTitle").textContent = `${lv.code}: ${lv.title}`;
     document.getElementById("bossName").textContent = lv.bossName;
-    document.getElementById("bossSub").textContent = `WEAK TO ${lv.weakTo} • ARMOR ${armorScale.toFixed(2)}×`;
+    document.getElementById("bossSub").textContent = `WEAK TO ${lv.weakTo} • RESISTS ${lv.resist} • ARMOR ${armorScale.toFixed(2)}×`;
     document.getElementById("armorChip").textContent = `ARMOR ${armorScale.toFixed(2)}×`;
     renderWeaponBar();
-    showToast(`${lv.code} — BREACH BLAST DOOR #1!`, 2.4);
+    showToast(`${lv.code}: ${lv.title.toUpperCase()}`, 2.6);
   }
 
   function spawnGoon(lv, forcePos=null) {
-    if (game.goons.length >= 14) return;
+    if (game.goons.length >= 16) return;
     const type = lv.goonTypes[Math.floor(Math.random()*lv.goonTypes.length)], st = GOON_STATS[type];
-    let x = forcePos ? forcePos[0] : rand(-lv.halfW*0.72, lv.halfW*0.72);
-    let z = forcePos ? forcePos[1] : (game.door2Open ? rand(-lv.halfL+10, lv.door2Z-4) : (game.door1Open ? rand(lv.door2Z+6, lv.door1Z-6) : rand(lv.door1Z+6, lv.halfL-14)));
+    let x = forcePos ? forcePos[0] : rand(-lv.halfW*0.68, lv.halfW*0.68);
+    let z = forcePos ? forcePos[1] : (
+      game.door3Open ? rand(-lv.halfL+14, lv.door3Z-8) :
+      (game.door2Open ? rand(lv.door3Z+8, lv.door2Z-8) :
+      (game.door1Open ? rand(lv.door2Z+8, lv.door1Z-8) : rand(lv.door1Z+8, lv.halfL-18)))
+    );
     if (Math.hypot(x-game.player.x, z-game.player.z) < 9) x = -x;
-    game.goons.push({ type, label: st.label, x, y: st.fly, z, hp: st.hp, maxHp: st.hp, spd: st.spd, fly: st.fly, col: st.col, dmg: st.dmg, r: st.r, atkCd: rand(1.1,2.4), flash: 0, phase: rand(0,6.28), variant: Math.floor(Math.random()*3) });
+    game.goons.push({ type, etype: st.etype, label: st.label, x, y: st.fly, z, hp: st.hp, maxHp: st.hp, spd: st.spd, fly: st.fly, col: st.col, dmg: st.dmg, r: st.r, atkCd: rand(1.1,2.4), flash: 0, phase: rand(0,6.28), variant: Math.floor(Math.random()*3) });
   }
 
   function startSkyTransit(nextMode) {
@@ -671,23 +901,27 @@
     showToast("✈ SKY TRANSIT — COLLECT RINGS & CREDITS!", 2.2);
   }
 
-  // Objectives
+  // Objectives (3 Sequential Blast Doors + Checkpoint Heals!)
   function hitObjective(ob) {
     if (ob.done) return;
     ob.done = true; SFX.hack(); spawnBurst(ob.x, ob.y, ob.z, ob.col, 18, 9);
+    const healCheckpoint = () => { game.player.hp = Math.min(game.player.maxHp, game.player.hp + 25); game.player.tokens = Math.min(game.player.maxTokens, game.player.tokens + 150); };
     if (!game.door1Open && game.zone1Nodes.every(n=>n.done)) {
-      game.door1Open = true; SFX.fanfare(); game.credits += 120;
-      showToast("✓ BLAST DOOR #1 OPEN! (+₵120)", 2.4);
+      game.door1Open = true; SFX.fanfare(); game.credits += 120; healCheckpoint();
+      showToast("✓ BLAST DOOR #1 OPEN! (+₵120, +25 HP)", 2.6);
     } else if (!game.door2Open && game.zone2Nodes.every(n=>n.done)) {
-      game.door2Open = true; SFX.fanfare(); game.credits += 180;
+      game.door2Open = true; SFX.fanfare(); game.credits += 160; healCheckpoint();
+      showToast("✓ BLAST DOOR #2 OPEN! (+₵160, +25 HP)", 2.6);
+    } else if (!game.door3Open && game.zone3Nodes.every(n=>n.done)) {
+      game.door3Open = true; SFX.fanfare(); game.credits += 200; healCheckpoint();
       if (game.biden) {
         game.biden.saved = true; game.trophies.add("JOE BIDEN SAVED");
-        game.credits += 250; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens; game.player.medkits++;
-        showToast("★ \"C'MON MAN, THANKS JACK!\" (+₵430, FULL HP) • BOSS DOOR OPEN!", 3.6);
-      } else showToast("✓ BLAST DOOR #2 OPEN — BOSS CHAMBER UNLOCKED! (+₵180)", 2.8);
+        game.credits += 260; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens; game.player.medkits++;
+        showToast("★ \"C'MON MAN, THANKS JACK!\" (+₵460, FULL HP) • OVAL OFFICE OPEN!", 3.8);
+      } else showToast("✓ BLAST DOOR #3 OPEN — BOSS SANCTUM UNLOCKED! (+₵200)", 2.8);
       document.getElementById("bossBarWrap").classList.remove("hidden");
     } else {
-      const rem = (!game.door1Open ? game.zone1Nodes : game.zone2Nodes).filter(n=>!n.done).length;
+      const rem = (!game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : game.zone3Nodes)).filter(n=>!n.done).length;
       showToast(`OBJECTIVE CLEARED! ${rem} LEFT`, 1.5);
     }
   }
@@ -716,21 +950,21 @@
     const eye = [p.x, p.y + (game.mode==="sky"?0:p.eyeH), p.z], dir = getAimDir();
 
     if (st.w.rail) {
-      const len = 140;
+      const len = 150;
       game.beams.push({ x0:eye[0]+dir[0]*0.6, y0:eye[1]-0.1+dir[1]*0.6, z0:eye[2]+dir[2]*0.6, x1:eye[0]+dir[0]*len, y1:eye[1]+dir[1]*len, z1:eye[2]+dir[2]*len, col:ELEM_META[st.mod.elem].col, life:0.25 });
       const check = (tx,ty,tz,r,fn) => { const vx=tx-eye[0],vy=ty-eye[1],vz=tz-eye[2],pr=vx*dir[0]+vy*dir[1]+vz*dir[2]; if(pr>=0&&pr<=len&&Math.hypot(vx-dir[0]*pr,vy-dir[1]*pr,vz-dir[2]*pr)<=r) fn(); };
       if (game.mode==="sky") { for(const dr of game.sky.drones) check(dr.x,dr.y,dr.z,2.1,()=>damageSkyDrone(dr,st.effDmg)); }
       else {
-        for (const ob of [...game.zone1Nodes, ...game.zone2Nodes]) if (!ob.done) check(ob.x,ob.y,ob.z,ob.r+0.7,()=>hitObjective(ob));
-        for (const g of [...game.goons]) check(g.x,g.y+1.1,g.z,g.r+0.8,()=>damageGoon(g,st.effDmg,st.facTag));
-        if (game.boss && game.door2Open) check(game.boss.x,game.boss.y+2.5,game.boss.z,2.7,()=>damageBoss(st.effDmg,st.facTag));
+        for (const ob of [...game.zone1Nodes, ...game.zone2Nodes, ...game.zone3Nodes]) if (!ob.done) check(ob.x,ob.y,ob.z,ob.r+0.7,()=>hitObjective(ob));
+        for (const g of [...game.goons]) check(g.x,g.y+1.1,g.z,g.r+0.8,()=>{ const s=calcSoftDamage(wId,LEVELS[game.levelIdx],g.etype); damageGoon(g,s.effDmg,s.facTag); });
+        if (game.boss && game.door3Open) check(game.boss.x,game.boss.y+2.5,game.boss.z,2.7,()=>damageBoss(st.effDmg,st.facTag));
       }
       return;
     }
     for (let i=0;i<st.w.pellets;i++) {
       const sp = p.crouching ? st.w.spread*0.55 : st.w.spread;
       const dx=dir[0]+rand(-sp,sp), dy=dir[1]+rand(-sp,sp), dz=dir[2]+rand(-sp,sp), l=Math.hypot(dx,dy,dz)||1;
-      game.projectiles.push({ fromPlayer:true, x:eye[0]+dx/l*0.85, y:eye[1]-0.1+dy/l*0.85, z:eye[2]+dz/l*0.85,
+      game.projectiles.push({ fromPlayer:true, wId, x:eye[0]+dx/l*0.85, y:eye[1]-0.1+dy/l*0.85, z:eye[2]+dz/l*0.85,
         vx:dx/l*st.w.speed, vy:dy/l*st.w.speed+(st.w.grenade?4.5:0), vz:dz/l*st.w.speed,
         dmg:st.effDmg, facTag:st.facTag, col:ELEM_META[st.mod.elem].col, r:st.w.grenade?0.36:0.18, grenade:!!st.w.grenade, bounced:false, life:st.w.grenade?3.0:2.4 });
     }
@@ -749,7 +983,9 @@
   function damageGoon(g, dmg, facTag) {
     if (g.hp<=0) return;
     g.hp-=dmg; g.flash=0.16; game.hitMarkerT=0.14; SFX.hit();
-    addDmgPop(g.x, g.y+2.2, g.z, facTag==="SUPER"?`${dmg}!`:(facTag==="RESIST"?`${dmg}▼`:dmg), facTag==="SUPER"?"#34d399":(facTag==="RESIST"?"#94a3b8":"#fef08a"));
+    const popTxt = facTag==="SUPER"?`${dmg} SUPER!`:(facTag==="STRONG"?`${dmg}!`:(facTag==="OLD MOD"?`${dmg} OLD MOD`:(facTag==="RESIST"?`${dmg} RES`:`${dmg}`)));
+    const popCol = facTag==="SUPER"?"#34d399":(facTag==="STRONG"?"#67e8f9":(facTag==="OLD MOD"?"#fb923c":(facTag==="RESIST"?"#94a3b8":"#fef08a")));
+    addDmgPop(g.x, g.y+2.2, g.z, popTxt, popCol);
     if (g.hp<=0) {
       SFX.boom(); spawnBurst(g.x,g.y+1,g.z,g.col,16,9); game.score+=130; game.kills++; game.credits+=38;
       const r=Math.random();
@@ -766,8 +1002,9 @@
   function damageBoss(dmg, facTag) {
     const b = game.boss; if (!b || b.hp<=0) return;
     b.hp-=dmg; b.flash=0.14; game.hitMarkerT=0.16; SFX.hit();
-    addDmgPop(b.x+rand(-0.8,0.8), b.y+4.1, b.z, facTag==="SUPER"?`${dmg} SUPER!`:(facTag==="RESIST"?`${dmg} RESIST`:dmg),
-              facTag==="SUPER"?"#34d399":(facTag==="RESIST"?"#94a3b8":"#fb7185"));
+    const popTxt = facTag==="SUPER"?`${dmg} SUPER!`:(facTag==="STRONG"?`${dmg} STRONG!`:(facTag==="OLD MOD"?`${dmg} OLD MOD!`:(facTag==="RESIST"?`${dmg} RESIST`:`${dmg}`)));
+    const popCol = facTag==="SUPER"?"#34d399":(facTag==="STRONG"?"#67e8f9":(facTag==="OLD MOD"?"#fb923c":(facTag==="RESIST"?"#94a3b8":"#fb7185")));
+    addDmgPop(b.x+rand(-0.8,0.8), b.y+4.1, b.z, popTxt, popCol);
     if (!b.enraged && b.hp < b.maxHp*0.5) { b.enraged=true; SFX.boom(); showToast(`⚠ ${b.name} ENRAGED — PHASE 2!`, 2.4); spawnBurst(b.x,b.y+2.2,b.z,b.color,34,12); }
     if (b.hp<=0) {
       b.hp=0; SFX.fanfare(); SFX.boom(); spawnBurst(b.x,b.y+2.2,b.z,b.color,52,16);
@@ -789,12 +1026,12 @@
     game.player.hp = Math.max(0, game.player.hp - d); game.dmgVig=0.88; game.shakeT=0.22; SFX.hurt();
     if (game.player.hp<=0) openEndModal("AGENT DOWN", "RATE LIMITED!", "Regroup at C.L.A.U.D.E. HQ to upgrade your weapons and redeploy!", false);
   }
-  function explodeGrenade(x,y,z,dmg,facTag) {
-    SFX.boom(); spawnBurst(x,y,z,"#a855f7",30,13); const R=8.2;
+  function explodeGrenade(x,y,z,dmg,facTag,wId=3) {
+    SFX.boom(); spawnBurst(x,y,z,"#a855f7",30,13); const R=8.6;
     if (game.mode==="sky") { for(const dr of game.sky.drones) if(Math.hypot(dr.x-x,dr.y-y,dr.z-z)<R) damageSkyDrone(dr,dmg); return; }
-    for (const ob of [...game.zone1Nodes,...game.zone2Nodes]) if(!ob.done && Math.hypot(ob.x-x,ob.y-y,ob.z-z)<R) hitObjective(ob);
-    for (const g of [...game.goons]) { const d=Math.hypot(g.x-x,g.y+0.8-y,g.z-z); if(d<R) damageGoon(g,Math.round(dmg*(1-d/(R*1.4))),facTag); }
-    if (game.boss && game.door2Open) { const d=Math.hypot(game.boss.x-x,game.boss.y+2-y,game.boss.z-z); if(d<R+2.2) damageBoss(Math.round(dmg*(1-d/(R*1.9))),facTag); }
+    for (const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done && Math.hypot(ob.x-x,ob.y-y,ob.z-z)<R) hitObjective(ob);
+    for (const g of [...game.goons]) { const d=Math.hypot(g.x-x,g.y+0.8-y,g.z-z); if(d<R){ const s=calcSoftDamage(wId,LEVELS[game.levelIdx],g.etype); damageGoon(g,Math.round(s.effDmg*(1-d/(R*1.4))),s.facTag); } }
+    if (game.boss && game.door3Open) { const d=Math.hypot(game.boss.x-x,game.boss.y+2-y,game.boss.z-z); if(d<R+2.2) damageBoss(Math.round(dmg*(1-d/(R*1.9))),facTag); }
   }
 
   function resolveWorld(ent, rad, isPlayer=false) {
@@ -804,6 +1041,7 @@
     if (isPlayer) {
       if (!game.door1Open && ent.z < lv.door1Z + rad + 0.6) ent.z = lv.door1Z + rad + 0.6;
       if (!game.door2Open && ent.z < lv.door2Z + rad + 0.6) ent.z = lv.door2Z + rad + 0.6;
+      if (!game.door3Open && ent.z < lv.door3Z + rad + 0.6) ent.z = lv.door3Z + rad + 0.6;
     }
     for (const pr of game.props) {
       if (!pr.solid) continue;
@@ -825,6 +1063,8 @@
       return;
     }
     if (game.toastT>0) { game.toastT-=dt; if(game.toastT<=0) document.getElementById("centerToast").style.opacity="0"; }
+    if (game.commsTimer>0) { game.commsTimer-=dt; if(game.commsTimer<=0) document.getElementById("commsBox").style.opacity="0"; }
+    if (game.zoneBannerTimer>0) { game.zoneBannerTimer-=dt; if(game.zoneBannerTimer<=0) document.getElementById("zoneBanner").style.opacity="0"; }
     game.hitMarkerT=Math.max(0,game.hitMarkerT-dt); game.dmgVig=Math.max(0,game.dmgVig-dt*2.2); game.flashT=Math.max(0,game.flashT-dt*2.2); game.shakeT=Math.max(0,game.shakeT-dt*1.8);
     const p = game.player;
     if (game.mode==="playing" || game.mode==="sky") {
@@ -837,7 +1077,7 @@
     if (game.keys.ArrowUp) p.pitch=clamp(p.pitch+1.5*dt,-1.1,1.1); if (game.keys.ArrowDown) p.pitch=clamp(p.pitch-1.5*dt,-1.1,1.1);
     p.crouching = !!(game.keys.ShiftLeft || game.keys.ShiftRight);
     const sprinting = !p.crouching && !!(game.keys.ControlLeft || game.keys.ControlRight);
-    const spd = p.crouching ? 6.0 : (sprinting ? 20.0 : 12.2);
+    const spd = p.crouching ? 6.8 : (sprinting ? 23.0 : 14.2);
     p.eyeH += ((p.crouching?0.98:1.72) - p.eyeH) * Math.min(1, dt*12);
     let mx=0,mz=0; const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);
     if(game.keys.KeyW){mx+=fx;mz+=fz;} if(game.keys.KeyS){mx-=fx;mz-=fz;} if(game.keys.KeyD){mx+=rx;mz+=rz;} if(game.keys.KeyA){mx-=rx;mz-=rz;}
@@ -848,21 +1088,32 @@
     if (game.mouseDown) fireWeapon();
 
     game.nearInteract = null;
-    const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : []);
-    for (const ob of activeNodes) if (!ob.done && ob.y<3.5 && Math.hypot(ob.x-p.x,ob.z-p.z)<4.8) { game.nearInteract=ob; break; }
-    if (!game.nearInteract && game.biden && !game.biden.saved && Math.hypot(p.x,p.z-6)<4.6) game.nearInteract={kind:"pulley"};
+    const lv = LEVELS[game.levelIdx];
+    const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
+    for (const ob of activeNodes) if (!ob.done && ob.y<3.5 && Math.hypot(ob.x-p.x,ob.z-p.z)<5.0) { game.nearInteract=ob; break; }
+    if (!game.nearInteract && game.biden && !game.biden.saved && game.door2Open && Math.hypot(p.x, p.z - (game.biden.z + 10)) < 5.0) game.nearInteract={kind:"pulley"};
     const prEl=document.getElementById("interactPrompt");
     if (game.nearInteract) { prEl.textContent=game.nearInteract.kind==="pulley"?"[E] FREE JOE BIDEN (LOWER CAGE)":"[E] HACK SECURITY NODE"; prEl.classList.remove("hidden"); }
     else prEl.classList.add("hidden");
 
+    // Trigger Zone Landmark Banner + Dario Radio Comms as player explores!
+    if (lv.zones) {
+      const zIdx = lv.zones.findIndex(zn => p.z >= zn.zMin && p.z <= zn.zMax);
+      if (zIdx >= 0 && zIdx !== game.currentZoneIdx) {
+        game.currentZoneIdx = zIdx;
+        showZoneBanner(lv.zones[zIdx].name, 3.6);
+        showComms(lv.zones[zIdx].comms, 7.2);
+      }
+    }
+
     if (game.biden && game.biden.saved && game.biden.dropY>0.05) game.biden.dropY=Math.max(0,game.biden.dropY-dt*3.6);
     for (const af of game.ambientFlyers) af.ang += af.spd*dt;
 
-    const b = game.boss, lv = LEVELS[game.levelIdx];
-    if (b && game.door2Open) {
+    const b = game.boss;
+    if (b && game.door3Open) {
       b.flash=Math.max(0,b.flash-dt); const dx=p.x-b.x, dz=p.z-b.z, dist=Math.hypot(dx,dz)||1;
-      b.yaw=Math.atan2(dx,dz); b.x+=(-dz/dist)*b.strafeDir*(b.enraged?6.6:4.4)*dt; b.z+=(dx/dist)*(dist>18?3.2:(dist<9?-2.4:0))*dt;
-      b.z=clamp(b.z,-lv.halfL+4,lv.door2Z-4); b.x=clamp(b.x,-lv.halfW+4,lv.halfW-4);
+      b.yaw=Math.atan2(dx,dz); b.x+=(-dz/dist)*b.strafeDir*(b.enraged?6.8:4.6)*dt; b.z+=(dx/dist)*(dist>18?3.4:(dist<9?-2.4:0))*dt;
+      b.z=clamp(b.z,-lv.halfL+4,lv.door3Z-4); b.x=clamp(b.x,-lv.halfW+4,lv.halfW-4);
       if(Math.random()<dt*0.55) b.strafeDir*=-1;
       b.atkTimer-=dt;
       if(b.atkTimer<=0){
@@ -889,7 +1140,7 @@
 
     for (const g of game.goons) {
       g.flash=Math.max(0,g.flash-dt); g.phase+=dt*3.0; const dx=p.x-g.x, dz=p.z-g.z, dist=Math.hypot(dx,dz)||1;
-      const sameZone = (p.z>lv.door1Z && g.z>lv.door1Z) || (game.door1Open && !game.door2Open && g.z>lv.door2Z) || game.door2Open;
+      const sameZone = (p.z>lv.door1Z && g.z>lv.door1Z) || (game.door1Open && !game.door2Open && g.z>lv.door2Z) || (game.door2Open && !game.door3Open && g.z>lv.door3Z) || game.door3Open;
       if(g.spd>0 && dist>3.4 && sameZone){ g.x+=dx/dist*g.spd*dt; g.z+=dz/dist*g.spd*dt; resolveWorld(g,g.r,false); }
       g.y = g.fly>0 ? g.fly+Math.sin(g.phase)*0.55 : (g.type==="lizard_zuck"?Math.abs(Math.sin(g.phase*1.5))*0.75:0);
       g.atkCd-=dt;
@@ -920,15 +1171,15 @@
     const p=game.player, eyeY=game.mode==="sky"?p.y:p.y+p.eyeH*0.85;
     for(const pr of game.projectiles){
       pr.life-=dt; if(pr.grenade) pr.vy-=22*dt; pr.x+=pr.vx*dt; pr.y+=pr.vy*dt; pr.z+=pr.vz*dt;
-      if(pr.grenade&&pr.y<0.3&&game.mode==="playing"){if(!pr.bounced){pr.bounced=true;pr.y=0.3;pr.vy=Math.abs(pr.vy)*0.55;}else{pr.life=0;explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag);continue;}}
+      if(pr.grenade&&pr.y<0.3&&game.mode==="playing"){if(!pr.bounced){pr.bounced=true;pr.y=0.3;pr.vy=Math.abs(pr.vy)*0.55;}else{pr.life=0;explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);continue;}}
       if(pr.fromPlayer){
-        if(game.mode==="sky"){for(const dr of game.sky.drones) if(Math.hypot(pr.x-dr.x,pr.y-dr.y,pr.z-dr.z)<2.0){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag):damageSkyDrone(dr,pr.dmg);pr.life=0;break;}}
+        if(game.mode==="sky"){for(const dr of game.sky.drones) if(Math.hypot(pr.x-dr.x,pr.y-dr.y,pr.z-dr.z)<2.0){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageSkyDrone(dr,pr.dmg);pr.life=0;break;}}
         else {
           let hit=false;
-          for(const ob of [...game.zone1Nodes,...game.zone2Nodes]) if(!ob.done&&Math.hypot(pr.x-ob.x,pr.y-ob.y,pr.z-ob.z)<ob.r+0.7){hitObjective(ob);pr.life=0;hit=true;break;}
-          if(!hit) for(const g of [...game.goons]) if(Math.hypot(pr.x-g.x,pr.y-(g.y+1.1),pr.z-g.z)<g.r+0.65){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag):damageGoon(g,pr.dmg,pr.facTag);pr.life=0;hit=true;break;}
-          if(!hit&&game.boss&&game.door2Open&&Math.hypot(pr.x-game.boss.x,pr.y-(game.boss.y+2.5),pr.z-game.boss.z)<2.75){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag):damageBoss(pr.dmg,pr.facTag);pr.life=0;hit=true;}
-          if(!hit&&(Math.abs(pr.x)>hW||Math.abs(pr.z)>hL)){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag);pr.life=0;}
+          for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done&&Math.hypot(pr.x-ob.x,pr.y-ob.y,pr.z-ob.z)<ob.r+0.7){hitObjective(ob);pr.life=0;hit=true;break;}
+          if(!hit) for(const g of [...game.goons]) if(Math.hypot(pr.x-g.x,pr.y-(g.y+1.1),pr.z-g.z)<g.r+0.65){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);else{const s=calcSoftDamage(pr.wId??0,LEVELS[game.levelIdx],g.etype);damageGoon(g,s.effDmg,s.facTag);}pr.life=0;hit=true;break;}
+          if(!hit&&game.boss&&game.door3Open&&Math.hypot(pr.x-game.boss.x,pr.y-(game.boss.y+2.5),pr.z-game.boss.z)<2.75){pr.grenade?explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId):damageBoss(pr.dmg,pr.facTag);pr.life=0;hit=true;}
+          if(!hit&&(Math.abs(pr.x)>hW||Math.abs(pr.z)>hL)){if(pr.grenade)explodeGrenade(pr.x,pr.y,pr.z,pr.dmg,pr.facTag,pr.wId);pr.life=0;}
         }
       } else if(Math.hypot(pr.x-p.x,pr.y-eyeY,pr.z-p.z)<(p.crouching?0.85:1.15)){hurtPlayer(pr.dmg);pr.life=0;}
     }
@@ -1141,7 +1392,7 @@
       for(const dr of game.sky.drones){const fl=dr.flash>0?0.85:0;drawPrim(PRIM.box,M4.trs(dr.x,dr.y,dr.z,0,game.time*2.2,0.2,2.0,0.5,1.6),"#1e293b",{met:0.8,flash:fl});drawPrim(PRIM.sphere,M4.trs(dr.x,dr.y,dr.z+0.85,0,0,0,0.55,0.55,0.55),"#f43f5e",{em:"#f43f5e",emStr:1.2,flash:fl});}
     } else {
       const cam=[p.x+sh, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.055:0), p.z], d=getAimDir();
-      curVP=M4.mul(M4.persp(fov,w/h,0.2,260),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
+      curVP=M4.mul(M4.persp(fov,w/h,0.2,420),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
       gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,...lv.ambient); gl.uniform3f(L.uFog,...fog); gl.uniform1f(L.uFogD,lv.fogDensity);
       const W=lv.halfW, Ln=lv.halfL;
       drawPrim(PRIM.box,M4.trs(0,-0.5,0,0,0,0,W*2,1.0,Ln*2),"#fff",{tex:FLOOR_TEX[lv.floorType],uvS:10});
@@ -1151,10 +1402,11 @@
         drawPrim(PRIM.box,M4.trs(wx,wh+0.15,wz,0,0,0,sx+0.1,0.3,sz+0.1),lv.accentColor,{em:lv.accentColor,emStr:0.75});
       }
       if(!game.door1Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z+0.65,0,0,0,W*1.6,0.45,0.2),"#38bdf8",{em:"#38bdf8",emStr:1.2});}
-      if(!game.door2Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z+0.65,0,0,0,W*1.6,0.45,0.2),"#f43f5e",{em:"#f43f5e",emStr:1.2});}
+      if(!game.door2Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z+0.65,0,0,0,W*1.6,0.45,0.2),"#fbbf24",{em:"#fbbf24",emStr:1.2});}
+      if(!game.door3Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z+0.65,0,0,0,W*1.6,0.45,0.2),"#f43f5e",{em:"#f43f5e",emStr:1.2});}
       for(const pr of game.props){const m=pr.kind==="cyl"?PRIM.cyl:(pr.kind==="sphere"?PRIM.sphere:(pr.kind==="torus"?PRIM.torus:PRIM.box));drawPrim(m,M4.trs(pr.x,pr.y,pr.z,pr.kind==="torus"?Math.PI/2:0,pr.spin?game.time*0.7:0,0,pr.w,pr.h,pr.d),pr.col,{met:pr.met||0.2,em:pr.em,emStr:pr.emStr||0.85});}
       for(const af of game.ambientFlyers){const x=Math.cos(af.ang)*af.r,z=Math.sin(af.ang)*af.r-14,yaw=-af.ang;if(af.kind==="tesla"){drawPrim(PRIM.box,M4.trs(x,af.y,z,0,yaw,0,2.0,0.68,4.0),"#e2e8f0",{met:0.9});drawPrim(PRIM.box,M4.trs(x,af.y-0.42,z,0,yaw,0,1.4,0.16,2.2),"#22d3ee",{em:"#22d3ee",emStr:1.1});}else{drawPrim(PRIM.cyl,M4.trs(x,af.y,z,0,game.time*2,0,4.4,0.5,4.4),"#94a3b8",{met:0.9});drawPrim(PRIM.sphere,M4.trs(x,af.y+0.55,z,0,0,0,1.9,1.0,1.9),"#22d3ee",{em:"#22d3ee",emStr:0.9});}}
-      for(const ob of [...game.zone1Nodes,...game.zone2Nodes]) if(!ob.done){const bob=Math.sin(game.time*4+ob.x)*0.2;drawPrim(PRIM.sphere,M4.trs(ob.x,ob.y+bob,ob.z,0,0,0,ob.r*1.1,ob.r*1.1,ob.r*1.1),ob.col,{em:ob.col,emStr:1.3});drawPrim(PRIM.torus,M4.trs(ob.x,ob.y+bob,ob.z,0,game.time*2.2,0,ob.r*0.95,ob.r*0.95,ob.r*0.95),"#fff",{em:ob.col,emStr:1.0});}
+      for(const ob of [...game.zone1Nodes,...game.zone2Nodes,...game.zone3Nodes]) if(!ob.done){const bob=Math.sin(game.time*4+ob.x)*0.2;drawPrim(PRIM.sphere,M4.trs(ob.x,ob.y+bob,ob.z,0,0,0,ob.r*1.1,ob.r*1.1,ob.r*1.1),ob.col,{em:ob.col,emStr:1.3});drawPrim(PRIM.torus,M4.trs(ob.x,ob.y+bob,ob.z,0,game.time*2.2,0,ob.r*0.95,ob.r*0.95,ob.r*0.95),"#fff",{em:ob.col,emStr:1.0});}
       if(game.biden) drawBidenChandelier();
       if(game.boss){const b=game.boss;if(b.enraged)drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,2.9,2.9,2.9),b.color,{em:b.color,emStr:1.3});drawCustomModel(b.key,b.x,0,b.z,b.yaw,b.scale,b.flash>0?0.75:0,Math.sin(game.time*2.5)*0.05);}
       if(game.deathStatue) drawCustomModel(game.deathStatue.key,game.deathStatue.x,0,game.deathStatue.z,game.deathStatue.yaw,game.deathStatue.scale,0,0);
@@ -1181,7 +1433,7 @@
     const toR=(wx,wz)=>{const dx=wx-p.x,dz=wz-p.z,c=Math.cos(p.yaw),s=Math.sin(p.yaw);let rx=(dx*c-dz*s)*sc,rz=(dx*s+dz*c)*sc,d=Math.hypot(rx,rz);if(d>R-5){rx=rx/d*(R-5);rz=rz/d*(R-5);}return[cx+rx,cy+rz];};
     if(game.mode==="sky"){for(const r of game.sky.rings)if(!r.hit){const[x,y]=toR(r.x,r.z);rctx.fillStyle="#fbbf24";rctx.beginPath();rctx.arc(x,y,4,0,Math.PI*2);rctx.fill();}for(const dr of game.sky.drones){const[x,y]=toR(dr.x,dr.z);rctx.fillStyle="#f43f5e";rctx.fillRect(x-2.5,y-2.5,5,5);}}
     else{
-      const obs=!game.door1Open?game.zone1Nodes:(!game.door2Open?game.zone2Nodes:[]);
+      const obs=!game.door1Open?game.zone1Nodes:(!game.door2Open?game.zone2Nodes:(!game.door3Open?game.zone3Nodes:[]));
       for(const ob of obs)if(!ob.done){const[x,y]=toR(ob.x,ob.z);rctx.fillStyle="#fbbf24";rctx.beginPath();rctx.arc(x,y,4.5,0,Math.PI*2);rctx.fill();}
       for(const g of game.goons){const[x,y]=toR(g.x,g.z);rctx.fillStyle="#fb7185";rctx.beginPath();rctx.arc(x,y,2.8,0,Math.PI*2);rctx.fill();}
       if(game.boss){const[x,y]=toR(game.boss.x,game.boss.z);rctx.fillStyle="#39ff14";rctx.beginPath();rctx.arc(x,y,5.5,0,Math.PI*2);rctx.fill();}
@@ -1192,9 +1444,15 @@
   function updateHUD() {
     if (game.mode!=="playing" && game.mode!=="sky") return;
     const p=game.player, lv=LEVELS[game.levelIdx];
+    const zLabel = game.mode==="sky" ? "AIRSPACE • JETPACK CORRIDOR" : (lv.zones && game.currentZoneIdx>=0 ? lv.zones[game.currentZoneIdx].name : "ZONE 1");
+    document.getElementById("zoneText").textContent = zLabel;
+    const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
+    const nextNode = activeNodes.find(n=>!n.done);
+    const distStr = nextNode ? ` → ${Math.round(Math.hypot(nextNode.x-p.x,nextNode.z-p.z))}m` : (game.boss && game.door3Open ? ` → ${Math.round(Math.hypot(game.boss.x-p.x,game.boss.z-p.z))}m` : "");
     const objStr = game.mode==="sky" ? "Return to HQ Armory!" :
-      (!game.door1Open ? `Zone 1: Breach Door #1 (${game.zone1Nodes.filter(n=>n.done).length}/2)` :
-       (!game.door2Open ? `Zone 2: ${lv.sideQuestBiden?'Free Joe Biden':'Hack Security'} (${game.zone2Nodes.filter(n=>n.done).length}/3)` : `Zone 3: Defeat ${lv.bossName}!`));
+      (!game.door1Open ? `Breach Door #1 (${game.zone1Nodes.filter(n=>n.done).length}/2)${distStr}` :
+       (!game.door2Open ? `Breach Door #2 (${game.zone2Nodes.filter(n=>n.done).length}/2)${distStr}` :
+       (!game.door3Open ? `${lv.sideQuestBiden?'Free Joe Biden':'Breach Door #3'} (${game.zone3Nodes.filter(n=>n.done).length}/3)${distStr}` : `Defeat ${lv.bossName}!${distStr}`)));
     document.getElementById("objText").textContent = objStr;
     document.getElementById("hpNum").textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
     document.getElementById("hpFill").style.width = `${clamp(p.hp/p.maxHp*100,0,100)}%`;
@@ -1217,13 +1475,14 @@
     const glLayer = document.getElementById("goonLabelLayer"); glLayer.innerHTML = "";
     if (game.mode==="playing" && !p.scoped) {
       for (const g of game.goons) {
-        const d = Math.hypot(g.x-p.x, g.z-p.z); if (d > 42) continue;
+        const d = Math.hypot(g.x-p.x, g.z-p.z); if (d > 58) continue;
         const s = M4.project(curVP, g.x, g.y + (g.fly>0?1.3:2.85), g.z, window.innerWidth, window.innerHeight);
         if (!s) continue;
         const pct = clamp(g.hp/g.maxHp*100, 0, 100);
+        const tm = TYPE_META[g.etype] || TYPE_META.BIO;
         const tag = document.createElement("div"); tag.className="g-tag";
         tag.style.left=`${s[0]}px`; tag.style.top=`${s[1]}px`;
-        tag.innerHTML=`<div class="g-tag-name">${g.label}</div><div class="g-tag-bar"><div class="g-tag-fill" style="width:${pct}%"></div></div>`;
+        tag.innerHTML=`<div class="g-tag-name">${g.label}</div><div class="g-tag-type" style="color:${tm.col}">[${tm.tag}]</div><div class="g-tag-bar"><div class="g-tag-fill" style="width:${pct}%"></div></div>`;
         glLayer.appendChild(tag);
       }
     }
@@ -1309,13 +1568,29 @@
     game.keys[e.code]=true; if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) e.preventDefault();
     if(e.code==="Digit1"||e.code==="Digit2"||e.code==="Digit3"){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
     else if(e.code==="KeyF") toggleScope();
-    else if(e.code==="KeyE"){if(game.mode==="inv")closeInventory();else if(game.mode==="playing"&&game.nearInteract){if(game.nearInteract.kind==="pulley"){for(const ob of game.zone2Nodes)hitObjective(ob);}else hitObjective(game.nearInteract);}else if(game.mode==="playing"||game.mode==="sky")openInventory();}
+    else if(e.code==="KeyE"){if(game.mode==="inv")closeInventory();else if(game.mode==="playing"&&game.nearInteract){if(game.nearInteract.kind==="pulley"){for(const ob of game.zone3Nodes)hitObjective(ob);}else hitObjective(game.nearInteract);}else if(game.mode==="playing"||game.mode==="sky")openInventory();}
     else if(e.code==="KeyQ") dropActiveWeapon();
     else if(e.code==="KeyR"){if(game.mode==="playing"||game.mode==="sky"){game.player.tokens=Math.min(game.player.maxTokens,game.player.tokens+35);showToast("TOKEN CACHE FLUSHED (+35)",0.8);}}
     else if(e.code==="KeyM"){const m=SFX.toggleMute();document.getElementById("btnToggleMuteTitle").textContent=m?"🔇":"🔊";showToast(m?"AUDIO MUTED":"AUDIO ON",0.9);}
     else if(e.code==="KeyP") togglePause();
   });
   window.addEventListener("keyup", e=>{game.keys[e.code]=false;});
+
+  // HQ Armory Tabs
+  function switchArmoryTab(which) {
+    for (const [btnId, panelId, key] of [
+      ["tabGunsmith", "armoryTabGunsmith", "gunsmith"],
+      ["tabDossiers", "armoryTabDossiers", "dossiers"],
+      ["tabMatrix",   "armoryTabMatrix",   "matrix"],
+    ]) {
+      document.getElementById(btnId).classList.toggle("active", which === key);
+      document.getElementById(panelId).classList.toggle("hidden", which !== key);
+    }
+    SFX.hit();
+  }
+  document.getElementById("tabGunsmith").addEventListener("click", () => switchArmoryTab("gunsmith"));
+  document.getElementById("tabDossiers").addEventListener("click", () => switchArmoryTab("dossiers"));
+  document.getElementById("tabMatrix").addEventListener("click",   () => switchArmoryTab("matrix"));
 
   // Buttons
   document.getElementById("btnNextSlide").addEventListener("click", () => {

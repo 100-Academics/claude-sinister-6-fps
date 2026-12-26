@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V3.0</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V4.0</title>
   <style>
     :root {
       --bg: #060a10;
@@ -65,6 +65,7 @@
       font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: #f8fafc;
       text-shadow: 0 1px 4px #000, 0 0 6px #000;
     }
+    .g-tag-type { font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; text-shadow: 0 1px 3px #000; }
     .g-tag-bar { width: 46px; height: 4px; margin: 2px auto 0; background: rgba(0,0,0,0.65); border-radius: 99px; overflow: hidden; border: 1px solid rgba(255,255,255,0.25); }
     .g-tag-fill { height: 100%; background: #fb7185; }
     .dmg-pop { position: absolute; font-weight: 900; font-family: ui-monospace, monospace; font-size: 15px; text-shadow: 0 2px 8px #000; transform: translate(-50%,-50%); }
@@ -117,7 +118,18 @@
 
     #interactPrompt { position: fixed; left: 50%; top: 62%; transform: translateX(-50%); z-index: 8; padding: 7px 16px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); border-color: var(--gold); pointer-events: none; }
     #centerToast { position: fixed; left: 50%; top: 23%; transform: translateX(-50%); z-index: 9; pointer-events: none; text-align: center; font-size: 22px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 4px 20px #000, 0 0 16px rgba(56,189,248,0.65); opacity: 0; transition: opacity 0.25s ease; }
+    #commsBox { position: fixed; left: 14px; top: 132px; width: min(350px, 34vw); z-index: 8; padding: 9px 12px; pointer-events: none; border-color: rgba(217,119,87,0.62); opacity: 0; transition: opacity 0.28s ease; }
+    #commsSpeaker { font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: #f5a07f; text-transform: uppercase; }
+    #commsText { font-size: 11.5px; line-height: 1.42; color: #eef4fa; margin-top: 2px; }
     #skyHud { position: fixed; top: 88px; left: 50%; transform: translateX(-50%); padding: 6px 16px; z-index: 8; pointer-events: none; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--gold); }
+    #zoneBanner { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 8; pointer-events: none; text-align: center; padding: 5px 14px; font-size: 11px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); border-color: rgba(56,189,248,0.45); opacity: 0; transition: opacity 0.3s ease; }
+    .dossier-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tab-btn { padding: 6px 12px; border-radius: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; cursor: pointer; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: var(--muted); text-transform: uppercase; }
+    .tab-btn.active { background: rgba(56,189,248,0.2); border-color: var(--cyan); color: var(--cyan); }
+    .lore-card { padding: 11px 13px; border-radius: 9px; background: rgba(16,26,42,0.86); border: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px; }
+    .lore-card-title { font-size: 12px; font-weight: 900; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 3px; }
+    .lore-card-body { font-size: 11.5px; line-height: 1.5; color: #dbe7f3; }
+    .matrix-row { font-size: 10px; font-family: ui-monospace, monospace; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; }
 
     /* HQ Lore Briefing Overlay (3D Dario on left, Dossier card on right) */
     #briefingScreen { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; padding: 24px; }
@@ -199,14 +211,20 @@
   </div>
 
   <div id="centerToast"></div>
+  <div id="zoneBanner" class="hud-panel"></div>
+  <div id="commsBox" class="hud-panel">
+    <div id="commsSpeaker">📡 DIRECTOR DARIO • C.L.A.U.D.E. COMMS</div>
+    <div id="commsText"></div>
+  </div>
   <div id="interactPrompt" class="hud-panel hidden">[E] INTERACT</div>
   <div id="skyHud" class="hud-panel hidden">✈ SKY TRANSIT</div>
 
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V3.0 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V4.0 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
+      <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
       <div class="stat-row">
         <span id="credVal">₵ 300</span>
@@ -258,7 +276,7 @@
       <div id="fileStamp">[FILE 001 — THE TOKEN COLLAPSE • 2026]</div>
       <div id="speakerRow">
         <span id="speakerName">DIRECTOR DARIO AMODEI — C.L.A.U.D.E.</span>
-        <span id="slideDots">1 / 6</span>
+        <span id="slideDots">1 / 10</span>
       </div>
       <div id="dialogueText"></div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
@@ -290,11 +308,20 @@
         </div>
       </div>
 
-      <div class="armory-grid">
+      <div class="dossier-tabs" style="margin-top:12px;">
+        <button id="tabGunsmith" class="tab-btn active">⚙ Gunsmith &amp; Loadout</button>
+        <button id="tabDossiers" class="tab-btn">📁 C.L.A.U.D.E. &amp; Sinister 6 Lore</button>
+        <button id="tabMatrix" class="tab-btn">📊 Damage Matchup Chart</button>
+      </div>
+
+      <div id="armoryTabGunsmith" class="armory-grid">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase;">Arsenal Workbench (Pick up to 3 Guns)</span>
             <span id="loadoutCount" style="font-size:11px; font-weight:800; color:var(--cyan); font-family:ui-monospace, monospace;">LOADOUT: 3 / 3</span>
+          </div>
+          <div style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
+            Soft-Force Scaling: every gun still works on every enemy, <b>but</b> unmodded guns &amp; mismatched ammo deal noticeably less damage against late factions &amp; enemy armor types. Mod or swap ammo to melt them!
           </div>
           <div id="armoryWeapons"></div>
         </div>
@@ -314,6 +341,9 @@
           </div>
         </div>
       </div>
+
+      <div id="armoryTabDossiers" class="hidden" style="margin-top:8px;"></div>
+      <div id="armoryTabMatrix" class="hidden" style="margin-top:8px;"></div>
     </div>
   </div>
 
