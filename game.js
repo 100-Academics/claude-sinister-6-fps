@@ -378,21 +378,21 @@
       g.fillStyle = "#0b6e4f"; g.fillRect(0, 0, 512, 256);
       g.strokeStyle = "#f8fafc"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
       g.fillStyle = "#f8fafc"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = "900 40px Segoe UI, Arial, sans-serif";
-      g.fillText("WELCOME TO", 256, 76);
-      g.font = "900 76px Segoe UI, Arial, sans-serif";
-      g.fillStyle = "rgba(255,255,255,0.68)";
-      g.fillText("TAIWAN", 256, 158);
-      // Giant red diagonal strike-out behind the slapped-on sticker
-      g.save(); g.translate(256, 156); g.rotate(-0.08);
-      g.fillStyle = "#b91c1c"; g.shadowColor = "rgba(0,0,0,0.45)"; g.shadowBlur = 12;
-      g.fillRect(-162, -46, 324, 92);
-      g.strokeStyle = "#fde047"; g.lineWidth = 6; g.strokeRect(-156, -40, 312, 80);
+      g.font = "900 38px Segoe UI, Arial, sans-serif";
+      g.fillText("WELCOME TO", 256, 62);
+      g.font = "900 84px Segoe UI, Arial, sans-serif";
+      g.fillStyle = "rgba(255,255,255,0.92)";
+      g.fillText("TAIWAN", 256, 144);
+      // Slightly crooked red sticker "CHINA" slapped hastily across TAIWAN so TAIWAN still peeks out!
+      g.save(); g.translate(274, 166); g.rotate(-0.11);
+      g.fillStyle = "#b91c1c"; g.shadowColor = "rgba(0,0,0,0.45)"; g.shadowBlur = 10;
+      g.fillRect(-132, -32, 264, 64);
+      g.strokeStyle = "#fde047"; g.lineWidth = 5; g.strokeRect(-128, -28, 256, 56);
       // Peeling yellow tape corners
-      g.fillStyle = "rgba(254,240,138,0.85)";
-      g.fillRect(-178, -54, 48, 20); g.fillRect(130, 34, 48, 20);
-      g.fillStyle = "#fde047"; g.font = "900 66px Segoe UI, Arial, sans-serif";
-      g.fillText("CHINA", 0, 4);
+      g.fillStyle = "rgba(254,240,138,0.88)";
+      g.fillRect(-148, -40, 44, 16); g.fillRect(104, 24, 44, 16);
+      g.fillStyle = "#fde047"; g.font = "900 50px Segoe UI, Arial, sans-serif";
+      g.fillText("CHINA", 0, 3);
       g.restore();
       g.fillStyle = "rgba(255,255,255,0.75)"; g.font = "700 16px ui-monospace, monospace";
       g.fillText("*definitely always spelled like that — mgmt", 256, 224);
