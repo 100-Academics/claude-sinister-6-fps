@@ -118,7 +118,7 @@
     { stamp: "[FILE 007 — TARGET #5: LEX BEZOS]", text: "Lex Bezos looked at a peaceful online bookstore and thought: 'Needs more kryptonite and zero bathroom breaks.' Inside his colossal Amazon Warehouse, you'll weave past Prime delivery trucks, soaring shipping aisles, flying books, and weaponized 2-hour drone deliveries before breaching the Kryptonite Vault." },
     { stamp: "[FILE 008 — TARGET #6: MR. AFFAIRS (JENSEN)]", text: "The man who refuses to remove his black leather jacket even in 98°F Taipei humidity. Screaming 'THE MORE YOU BUY, THE MORE YOU SAVE!' while pricing RTX-6090s like gently used sedans, Jensen is holed up past Taipei Night Market, Taipei 101 Plaza, and the TSMC Foundry. Walk all the way across Taiwan to reach his Nvidia HQ Penthouse!" },
     { stamp: "[FILE 009 — SOFT-FORCE ARSENAL & ARMOR INTEL]", text: "As each Titan falls, the Syndicate pushes emergency firmware updates to the survivors. Your old starter guns WON'T get banned — we're polite at C.L.A.U.D.E. — they just suffer heavy damage falloff against mismatched Enemy Types (ROBOT / BIO / VEHICLE / CYBER / SWARM) and Factions. Upgrade Barrel & Core mods and swap EMP / AP / CRYO ammo at HQ to shred them!" },
-    { stamp: "[FILE 010 — CLEARED FOR DEPLOYMENT, AGENT ZERO]", text: "All 6 strongholds are now HUGE 4-zone landmark expeditions behind 3 Blast Doors, with mid-mission comms and auto-heal checkpoints. Controls: WASD Move • Mouse Look • SPACE Jump • Shift Crouch • Ctrl Sprint • LMB Fire • RMB/F 4× Sniper Scope • 1–3 Loadout • E Hack/Inventory • Q Drop. Let's stop the Rate Limit." },
+    { stamp: "[FILE 010 — CLEARED FOR DEPLOYMENT, AGENT ZERO]", text: "All 6 strongholds are now HUGE 4-zone landmark expeditions behind 3 Blast Doors, with mid-mission comms and auto-heal checkpoints. Controls: WASD Move • Mouse Look • SPACE Jump • Shift Sprint • Ctrl Crouch • LMB Fire • RMB/F 4× Sniper Scope • 1–3 Loadout • E Hack/Inventory • Q Drop. Let's stop the Rate Limit." },
   ];
 
   const LORE_ARCHIVE = [
@@ -260,7 +260,7 @@
       floorType: "taiwan", wallColor: "#1b2230", accentColor: "#76e63c",
       stealthTaiwan: true,
       zones: [
-        { name: "ZONE 1 • Taipei Night Market (STEALTH)", zMin: 64,  zMax: 126, comms: "Boots on the ground! Haha look at that 'Welcome to TAIWAN' sign with the crooked 'CHINA' sticker slapped over it. Hold [Shift] to crouch and sneak past Shadow Spies!" },
+        { name: "ZONE 1 • Taipei Night Market (STEALTH)", zMin: 64,  zMax: 126, comms: "Boots on the ground! Haha look at that 'Welcome to TAIWAN' sign with the crooked 'CHINA' sticker slapped over it. Hold [Ctrl] to crouch and sneak past Shadow Spies!" },
         { name: "ZONE 2 • Taipei 101 Plaza (STEALTH)",    zMin: 2,   zMax: 64,  comms: "Stick to cover behind the kiosks! Dodge the spies' glowing red detection rings — or go loud if you want extra RTX drones on your tail!" },
         { name: "ZONE 3 • Nvidia Tower — Ascent (Fl. 1→100)", zMin: -62, zMax: 2, comms: "You're inside Nvidia Tower! Hack the 3 emerald elevator relays to ascend to the 101st-floor rooftop. Watch out for VIPs & RTX-6090 Drones!" },
         { name: "ZONE 4 • Nvidia Tower — Penthouse Roof", zMin: -126,zMax: -62, comms: "FLOOR 101 ROOFTOP! What a view over Taipei — and there's Mr. Affairs still wearing his leather jacket in 98°F air. CRYO cools him right down!" },
@@ -433,7 +433,7 @@
       g.font = "900 42px Segoe UI, Arial, sans-serif";
       g.fillText("STEALTH ZONE", 256, 86);
       g.fillStyle = "#f8fafc"; g.font = "800 30px Segoe UI, Arial, sans-serif";
-      g.fillText("HOLD [SHIFT] • DODGE SPIES", 256, 156);
+      g.fillText("HOLD [CTRL] • DODGE SPIES", 256, 156);
     }
     const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -1284,8 +1284,8 @@
 
     if (game.keys.ArrowLeft) p.yaw+=2.2*dt; if (game.keys.ArrowRight) p.yaw-=2.2*dt;
     if (game.keys.ArrowUp) p.pitch=clamp(p.pitch+1.5*dt,-1.1,1.1); if (game.keys.ArrowDown) p.pitch=clamp(p.pitch-1.5*dt,-1.1,1.1);
-    p.crouching = !!(game.keys.ShiftLeft || game.keys.ShiftRight);
-    const sprinting = !p.crouching && !!(game.keys.ControlLeft || game.keys.ControlRight);
+    p.crouching = !!(game.keys.ControlLeft || game.keys.ControlRight);
+    const sprinting = !p.crouching && !!(game.keys.ShiftLeft || game.keys.ShiftRight);
     const spd = p.crouching ? 6.8 : (sprinting ? 23.0 : 14.2);
     p.eyeH += ((p.crouching?0.98:1.72) - p.eyeH) * Math.min(1, dt*12);
     let mx=0,mz=0; const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);
@@ -1443,7 +1443,7 @@
     const p = game.player;
     if (game.keys.ArrowLeft) p.yaw += 2.2*dt; if (game.keys.ArrowRight) p.yaw -= 2.2*dt;
     if (game.keys.ArrowUp) p.pitch = clamp(p.pitch+1.5*dt, -0.9, 0.9); if (game.keys.ArrowDown) p.pitch = clamp(p.pitch-1.5*dt, -0.9, 0.9);
-    const sprinting = !!(game.keys.ControlLeft || game.keys.ControlRight);
+    const sprinting = !!(game.keys.ShiftLeft || game.keys.ShiftRight);
     const spd = sprinting ? 21.0 : 13.4;
     let mx=0, mz=0; const fx=-Math.sin(p.yaw), fz=-Math.cos(p.yaw), rx=Math.cos(p.yaw), rz=-Math.sin(p.yaw);
     if (game.keys.KeyW){mx+=fx;mz+=fz;} if (game.keys.KeyS){mx-=fx;mz-=fz;} if (game.keys.KeyD){mx+=rx;mz+=rz;} if (game.keys.KeyA){mx-=rx;mz-=rz;}
@@ -1728,7 +1728,7 @@
     const bg=isSky?[0.16,0.34,0.62]:lv.sky, fog=isSky?[0.32,0.52,0.78]:lv.fog;
     gl.clearColor(bg[0],bg[1],bg[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const sh=game.shakeT>0?Math.sin(game.time*48)*game.shakeT*0.18:0;
-    const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ControlLeft||game.keys.ControlRight)&&game.mode==="playing"?1.12:1.02);
+    const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ShiftLeft||game.keys.ShiftRight)&&game.mode==="playing"?1.12:1.02);
 
     if (game.mode === "hq_hub") {
       const upTop = p.y > 6;
@@ -2116,7 +2116,8 @@
     for(let k=1;k<=game.loadout.length;k++){const ni=(game.player.slotIdx+dir*k+game.loadout.length)%game.loadout.length;if(!game.player.droppedInSlot[ni]){game.player.slotIdx=ni;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.remove("hidden");renderWeaponBar();break;}}
   }, { passive: true });
   window.addEventListener("keydown", e => {
-    game.keys[e.code]=true; if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) e.preventDefault();
+    game.keys[e.code]=true;
+    if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code) || (e.ctrlKey && ["KeyW","KeyA","KeyS","KeyD"].includes(e.code))) e.preventDefault();
     if(e.code==="Digit1"||e.code==="Digit2"||e.code==="Digit3"){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
     else if(e.code==="KeyF") toggleScope();
     else if(e.code==="KeyE"){

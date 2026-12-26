@@ -26,7 +26,7 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
   - **Meta Cyber-Dome:** VR Arrival Plaza → AR Hologram Walkway → Alien Abduction Atrium → Lizard-Dome Sanctum
   - **SpaceX Orbital Bay:** Launchpad Perimeter → Cyber-Giga Garage → Starship Assembly Hangar (*giant rockets & Earth outside!*) → Doge Orbital Deck
   - **Amazon Warehouse:** Loading Docks & Prime Trucks → Prime Shipping Aisle Maze (yellow conveyor strip!) → Drone Fulfillment Hub → Lex's Kryptonite Vault
-  - **Taiwan → Nvidia Tower (Stealth!):** **Taipei Night Market** (with hilarious **`WELCOME TO [TAIWAN → CHINA]`** sticker-covered billboards & lantern arches!) → **Taipei 101 Plaza** (sneak `[Shift]` past Shadow Spies' glowing detection rings for the **Ghost of Taipei** bonus!) → **Nvidia Tower Ascent (Fl. 1→100)** → **Floor 101 Rooftop Penthouse** (*Mr. Affairs*)
+  - **Taiwan → Nvidia Tower (Stealth!):** **Taipei Night Market** (with hilarious **`WELCOME TO [TAIWAN → CHINA]`** sticker-covered billboards & lantern arches!) → **Taipei 101 Plaza** (sneak `[Ctrl]` past Shadow Spies' glowing detection rings for the **Ghost of Taipei** bonus!) → **Nvidia Tower Ascent (Fl. 1→100)** → **Floor 101 Rooftop Penthouse** (*Mr. Affairs*)
 - **Funny C.L.A.U.D.E. & Sinister 6 Lore Expansion:**
   - **10-slide classified intro briefing** full of lighthearted IRL tech/meme parody (`"GPU_GANG_NO_POORS"`, capped-profit RAM vacuum, 145% GPU tariffs, legless VR avatars, flying Teslas "shipping next quarter since 2017," zero bathroom breaks, 98°F Taipei leather jacket).
   - **Live Mid-Mission Radio Comms** from Director Dario every time you enter a new landmark zone + Zone Banner + objective distance tracker (`→ 48m`) + **Checkpoint Auto-Heal** (`+25 HP, +150T`) when each Blast Door opens.
@@ -47,8 +47,8 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 | `WASD` | Move (and steer during Sky Transit) |
 | `Mouse` / `Trackpad` | Aim / Look *(click canvas to lock pointer; drag or `Arrow Keys` also work)* |
 | `SPACE` | Jump *(jump over boss shockwave rings!)* |
-| `Shift` | Crouch *(lower profile & tighter aim)* |
-| `Ctrl` | Sprint *(speed & FOV boost)* |
+| `Shift` | Sprint *(speed & FOV boost)* |
+| `Ctrl` | Crouch *(lower profile & tighter aim)* |
 | `Left-Click` | Fire active weapon |
 | `Right-Click` / `F` | 4× Sniper Scope *(when Long-Context Sniper is in your loadout)* |
 | `1` – `3` / Scroll | Switch between your 3 equipped Loadout weapons |
