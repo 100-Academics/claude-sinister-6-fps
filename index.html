@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Language" content="en" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V6.0</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V7.0</title>
   <style>
     :root {
       --bg: #060a10;
@@ -102,18 +102,59 @@
     #rateWarn { font-size: 10px; font-weight: 800; color: #ff5d73; letter-spacing: 0.12em; margin-top: 4px; text-align: center; animation: blink 0.6s infinite alternate; }
     @keyframes blink { from { opacity: 0.35; } to { opacity: 1; } }
 
-    /* 3-Slot Active Loadout Hotbar */
-    #weaponBar { position: absolute; bottom: 14px; right: 14px; display: flex; gap: 7px; }
+    /* Floating 3D-Anchored Speech Bubbles! */
+    #speechBubbleLayer { position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
+    .speech-bubble {
+      position: absolute; transform: translate(-50%, -100%);
+      max-width: 280px; padding: 10px 13px; border-radius: 14px;
+      background: #fffdf7; color: #111827;
+      border: 2.5px solid #0f172a;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+      font-size: 12px; line-height: 1.4; font-weight: 700;
+      text-align: left; pointer-events: none;
+    }
+    .speech-bubble::after {
+      content: ""; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
+      border-width: 10px 9px 0 9px; border-style: solid;
+      border-color: #fffdf7 transparent transparent transparent;
+    }
+    .speech-bubble::before {
+      content: ""; position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%);
+      border-width: 12px 11px 0 11px; border-style: solid;
+      border-color: #0f172a transparent transparent transparent;
+    }
+    .sb-speaker { font-size: 9.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #b45309; margin-bottom: 2px; }
+    .sb-boss { background: #1e1320; color: #fef2f2; border-color: #f43f5e; }
+    .sb-boss::after { border-top-color: #1e1320; }
+    .sb-boss::before { border-top-color: #f43f5e; }
+    .sb-boss .sb-speaker { color: #fb7185; }
+    .sb-joe { background: #eff6ff; color: #0f172a; border-color: #2563eb; }
+    .sb-joe::after { border-top-color: #eff6ff; }
+    .sb-joe::before { border-top-color: #2563eb; }
+    .sb-joe .sb-speaker { color: #1d4ed8; }
+    .sb-dario { background: #fffaf2; color: #111827; border-color: #d97757; }
+    .sb-dario::after { border-top-color: #fffaf2; }
+    .sb-dario::before { border-top-color: #d97757; }
+    .sb-dario .sb-speaker { color: #c2410c; }
+    /* Compact interactive controls bar docked at bottom during in-world Dario conversation */
+    #darioFocusControls {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 21; display: flex; gap: 9px; align-items: center; flex-wrap: wrap;
+      padding: 10px 14px; border-color: rgba(217,119,87,0.75);
+    }
+
+    /* 6-Slot Hotbar (Slot 1 Knife, 2–4 Guns, 5–6 Empty/Items) */
+    #weaponBar { position: absolute; bottom: 14px; right: 14px; display: flex; gap: 6px; flex-wrap: nowrap; }
     .w-slot {
-      width: 106px; padding: 7px 7px; text-align: center; border-radius: 9px;
-      background: rgba(11,18,29,0.85); border: 1px solid rgba(255,255,255,0.16);
+      width: 90px; padding: 6px 5px; text-align: center; border-radius: 9px;
+      background: rgba(11,18,29,0.88); border: 1px solid rgba(255,255,255,0.16);
       transition: transform 0.1s, border-color 0.1s;
     }
     .w-slot.active { border-color: var(--cyan); background: rgba(16,42,66,0.95); transform: translateY(-4px); box-shadow: 0 0 16px rgba(56,189,248,0.45); }
-    .w-slot.dropped { opacity: 0.32; border-style: dashed; }
-    .w-key { font-size: 10px; font-weight: 800; color: var(--gold); font-family: ui-monospace, monospace; }
-    .w-name { font-size: 11px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .w-meta { font-size: 10px; font-family: ui-monospace, monospace; color: var(--emerald); margin-top: 2px; }
+    .w-slot.dropped, .w-slot.empty { opacity: 0.48; border-style: dashed; }
+    .w-key { font-size: 9.5px; font-weight: 800; color: var(--gold); font-family: ui-monospace, monospace; }
+    .w-name { font-size: 10.5px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .w-meta { font-size: 9.5px; font-family: ui-monospace, monospace; color: var(--emerald); margin-top: 2px; }
 
     #controlsHint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 5px 11px; font-size: 10px; color: var(--muted); white-space: nowrap; }
     @media (max-width: 1180px) { #controlsHint { display: none; } }
@@ -225,7 +266,14 @@
   <div id="vignette"></div>
   <div id="flashOverlay"></div>
   <div id="goonLabelLayer"></div>
+  <div id="speechBubbleLayer"></div>
   <div id="dmgFloatLayer"></div>
+  <div id="darioFocusControls" class="hud-panel hidden">
+    <span id="darioProg" style="font-size:11px;font-weight:800;color:var(--gold);font-family:ui-monospace,monospace;">1 / 10</span>
+    <button id="btnDarioNext" class="btn btn-primary btn-sm">Next ▸</button>
+    <button id="btnDarioArmory" class="btn btn-gold btn-sm">⚙ Armory</button>
+    <button id="btnDarioClose" class="btn btn-secondary btn-sm">Bye [E]</button>
+  </div>
 
   <div id="scopeOverlay" class="hidden">
     <div id="scopeRing"></div>
@@ -250,7 +298,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V6.0 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V7.0 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
@@ -288,7 +336,7 @@
     </div>
 
     <div id="controlsHint" class="hud-panel">
-      <b>WASD</b> Move · <b>Mouse/Arrows</b> Look · <b>SPACE</b> Jump · <b>Left Shift</b> Sneak · <b>Ctrl</b> Sprint · <b>LMB</b> Fire · <b>RMB/F</b> Scope · <b>1–3</b> Loadout · <b>E</b> Inv/Hack · <b>Q</b> Drop · <b>P</b> Pause
+      <b>WASD</b> Move · <b>Mouse/Arrows</b> Look · <b>SPACE</b> Jump · <b>Left Shift</b> Sneak · <b>Ctrl</b> Sprint · <b>LMB</b> Attack · <b>RMB/F</b> Scope · <b>1</b> Knife · <b>2–4</b> Guns · <b>5–6</b> Pack · <b>R</b> Reload · <b>E</b> Inv/Talk · <b>Q</b> Drop
     </div>
 
     <div id="weaponBar"></div>
@@ -321,7 +369,7 @@
         <button id="btnTitleFs" class="btn btn-secondary" title="Fullscreen locks Ctrl+W in Chrome/Edge">⛶ Fullscreen</button>
         <button id="btnToggleMuteStart" class="btn btn-secondary" style="padding:9px 12px;">🔊</button>
       </div>
-      <div id="loadStatus" style="margin-top:14px;">Initializing 20 custom 3D models…</div>
+      <div id="loadStatus" style="margin-top:14px;">Initializing 21 custom 3D models…</div>
     </div>
   </div>
 
@@ -356,13 +404,14 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:12px;">
         <div>
           <div class="agency-tag">C.L.A.U.D.E. HQ • GUNSMITH &amp; DEPLOYMENT</div>
-          <h2 style="margin:2px 0 0; font-size:24px;">Mod Your 3-Gun Loadout</h2>
+          <h2 style="margin:2px 0 0; font-size:24px;">Upgrade Your Knife &amp; 3 Guns</h2>
         </div>
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
           <div style="text-align:right; font-family:ui-monospace, monospace;">
             <div style="font-size:10px; color:var(--muted);">BOUNTY CREDITS</div>
             <div id="hqCredits" style="font-size:20px; font-weight:900; color:var(--gold);">₵ 300</div>
           </div>
+          <button id="btnResetSave" class="btn btn-secondary btn-sm" title="Reset auto-saved campaign progress">↺ Reset</button>
           <button id="btnBackBriefing" class="btn btn-secondary">← Lore</button>
           <button id="btnWalkHq" class="btn btn-secondary">🏢 HQ &amp; Jail</button>
           <button id="btnQuickDeploy" class="btn btn-secondary">⚡ Skip Plane</button>
@@ -379,8 +428,8 @@
       <div id="armoryTabGunsmith" class="armory-grid">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase;">Arsenal Workbench (Pick up to 3 Guns)</span>
-            <span id="loadoutCount" style="font-size:11px; font-weight:800; color:var(--cyan); font-family:ui-monospace, monospace;">LOADOUT: 3 / 3</span>
+            <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase;">Arsenal (Slot 1 Knife • Slots 2–4 Guns)</span>
+            <span id="loadoutCount" style="font-size:11px; font-weight:800; color:var(--cyan); font-family:ui-monospace, monospace;">AUTO-SAVE ✓</span>
           </div>
           <div style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
             Soft-Force Scaling: every gun still works on every enemy, <b>but</b> unmodded guns &amp; mismatched ammo deal noticeably less damage against late factions &amp; enemy armor types. Mod or swap ammo to melt them!
@@ -396,6 +445,10 @@
           <div class="inv-row">
             <div><div style="font-weight:800; font-size:12px;">Buy Medkit (+60 HP)</div><div style="font-size:10px; color:var(--muted)">Owned: <span id="hqMedCnt">3</span></div></div>
             <button id="btnBuyMed" class="btn btn-gold btn-sm">₵ 90</button>
+          </div>
+          <div class="inv-row">
+            <div><div style="font-weight:800; font-size:12px;">Buy Ammo Crate (+All Guns)</div><div style="font-size:10px; color:var(--muted)">Or pick up FREE ammo in battle!</div></div>
+            <button id="btnBuyAmmo" class="btn btn-secondary btn-sm">₵ 60</button>
           </div>
           <div class="inv-row">
             <div><div style="font-weight:800; font-size:12px;">Buy Token Battery (+260T)</div><div style="font-size:10px; color:var(--muted)">Owned: <span id="hqBatCnt">2</span></div></div>
@@ -415,20 +468,21 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           <div class="agency-tag">C.L.A.U.D.E. FIELD KIT</div>
-          <h2 style="margin:2px 0 0; font-size:22px;">Active 3-Slot Loadout &amp; Pack</h2>
+          <h2 style="margin:2px 0 0; font-size:22px;">6-Slot Loadout &amp; Battle Pack</h2>
         </div>
         <button id="btnCloseInv" class="btn btn-primary">Resume [E]</button>
       </div>
       <div class="inv-grid">
         <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Equipped Loadout (Slots 1–3)</div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Hotbar Slots (1 Knife · 2–4 Guns · 5–6 Pack)</div>
           <div id="invWeapons"></div>
         </div>
         <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Consumables</div>
-          <div class="inv-row"><div><div style="font-weight:800">Medkit</div><div style="font-size:11px; color:var(--muted)">+60 HP</div></div><button id="btnUseMed" class="btn btn-gold btn-sm">Use (<span id="invMedCnt">3</span>)</button></div>
-          <div class="inv-row"><div><div style="font-weight:800">Token Battery</div><div style="font-size:11px; color:var(--muted)">+260 Tokens</div></div><button id="btnUseBat" class="btn btn-primary btn-sm">Use (<span id="invBatCnt">2</span>)</button></div>
-          <div class="inv-row"><div><div style="font-weight:800">Firewall Shield</div><div style="font-size:11px; color:var(--muted)">6s 55% DR</div></div><button id="btnUseShield" class="btn btn-secondary btn-sm">Use (<span id="invShdCnt">2</span>)</button></div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Consumables &amp; Ammo (Use or Assign to Slot 5/6)</div>
+          <div class="inv-row"><div><div style="font-weight:800">Medkit</div><div style="font-size:11px; color:var(--muted)">+60 HP</div></div><div style="display:flex;gap:4px;"><button id="btnSlotMed5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotMed6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseMed" class="btn btn-gold btn-sm">Use (<span id="invMedCnt">3</span>)</button></div></div>
+          <div class="inv-row"><div><div style="font-weight:800">Ammo Pack</div><div style="font-size:11px; color:var(--muted)">+Reserve All Guns</div></div><div style="display:flex;gap:4px;"><button id="btnSlotAmmo5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotAmmo6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseAmmo" class="btn btn-primary btn-sm">Use (<span id="invAmmoCnt">2</span>)</button></div></div>
+          <div class="inv-row"><div><div style="font-weight:800">Token Battery</div><div style="font-size:11px; color:var(--muted)">+260 Tokens</div></div><div style="display:flex;gap:4px;"><button id="btnSlotBat5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotBat6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseBat" class="btn btn-primary btn-sm">Use (<span id="invBatCnt">2</span>)</button></div></div>
+          <div class="inv-row"><div><div style="font-weight:800">Firewall Shield</div><div style="font-size:11px; color:var(--muted)">6s 55% DR</div></div><div style="display:flex;gap:4px;"><button id="btnSlotShd5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotShd6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseShield" class="btn btn-secondary btn-sm">Use (<span id="invShdCnt">2</span>)</button></div></div>
           <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin:12px 0 6px; text-transform:uppercase;">Trophies</div>
           <div id="invTrophies"></div>
         </div>

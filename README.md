@@ -1,4 +1,4 @@
-# C.L.A.U.D.E. vs. The Mutant Sinister 6 (3D FPS — V6.0)
+# C.L.A.U.D.E. vs. The Mutant Sinister 6 (3D FPS — V7.0)
 
 ![The Billionaire Syndicate Cover Poster](./poster.jpg)
 
@@ -51,10 +51,11 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 | `Ctrl` | Sprint *(speed & FOV boost — click `⛶ Fullscreen` so `Ctrl+W` stays locked in-game!)* |
 | `Left-Click` | Fire active weapon |
 | `Right-Click` / `F` | 4× Sniper Scope *(when Long-Context Sniper is in your loadout)* |
-| `1` – `3` / Scroll | Switch between your 3 equipped Loadout weapons |
-| `E` | Hack nearby node / Lower Joe Biden pulley / Open **Field Kit Inventory** |
-| `Q` | Drop active weapon into the 3D world *(walk over to retrieve)* |
-| `R` | Flush Token Cache (`+35` tokens) |
+| `1` | Tactical Knife *(zero ammo, silent 2× backstab!)* |
+| `2` – `4` | Your 3 Guns (`Rifle`, `Shotgun`, `4× Sniper`) |
+| `5` – `6` | Empty Pack Slots *(assign Medkit / Ammo / Battery / Shield in `[E]` Inventory)* |
+| `R` | Reload active gun *(or flush Token cache when full)* |
+| `E` | Talk to Dario (in-world speech bubble!), wake Joe Biden, hack nodes, or open **Inventory** |
 | `M` | Toggle procedural Web Audio SFX & synthwave pulse |
 | `P` | Pause / Return to HQ Armory |
 
@@ -73,6 +74,6 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 ## Contents
 - `index.html` — Game UI, 10-slide Briefing Room, HQ Armory + Lore & Matchup Tabs, Radio Comms, Zone Banner, HUD, Floating Labels, Scope Overlay, Inventory, Radar
 - `game.js` — Pure WebGL 1.0 3D FPS engine, Soft-Force Damage Matrix, 4-zone landmark strongholds, upgraded goons, Sky Transit, Web Audio synth
-- `models_bundle.js` — 20 custom procedural 3D models (`dario_amodei`, `ram_altman`, `don_trump`, `zuck_cyborg`, `elon_dogefather`, `elon_dead_bird`, `lex_bezos`, `jensen_affairs`, `stormy_daniels`, `jd_vance`, `joe_biden_pj`, `zuck_android`, `lizard_zuck`, `zuck_mega_mech`, `vip_white_blazer`, `vip_navy_blouse`, `shadow_spy`, `palm_beach_pete`, `cfbi_agent`, `luxury_jet`)
+- `models_bundle.js` — 21 custom procedural 3D models (`dario_amodei`, `ram_altman`, `don_trump`, `zuck_cyborg`, `elon_dogefather`, `elon_dead_bird`, `lex_bezos`, `jensen_affairs`, `stormy_daniels`, `jd_vance`, `joe_biden_pj`, `zuck_android`, `lizard_zuck`, `zuck_mega_mech`, `vip_white_blazer`, `vip_navy_blouse`, `shadow_spy`, `palm_beach_pete`, `cfbi_agent`, `luxury_jet`, `ch53e_stallion`)
 - `poster.jpg` — Cover poster art
 - `launch_game.bat` — One-click Windows local server launcher

@@ -82,13 +82,13 @@
       s.connect(fl); fl.connect(g); g.connect(this.ctx.destination); s.start(t);
     },
     fire(id) {
-      if (id===0) this.tone(680,210,0.09,"square",0.055);
-      else if (id===1) { this.noise(0.18,0.14,900); this.tone(180,55,0.17,"sawtooth",0.11); }
-      else if (id===2) this.tone(1100,320,0.07,"sawtooth",0.055);
-      else if (id===3) this.tone(320,120,0.18,"triangle",0.09);
-      else if (id===4) { this.tone(920,160,0.36,"sawtooth",0.09); this.noise(0.22,0.10,2400); }
-      else if (id===5) { this.tone(1600,95,0.42,"sawtooth",0.12); this.noise(0.18,0.14,3000); }
+      if (id===0) { this.noise(0.09,0.09,2200); this.tone(420,160,0.08,"triangle",0.06); } // Knife slash!
+      else if (id===1) this.tone(1080,310,0.075,"sawtooth",0.06); // Pulse Rifle
+      else if (id===2) { this.noise(0.18,0.14,900); this.tone(180,55,0.17,"sawtooth",0.11); } // Context Shotgun
+      else if (id===3) { this.tone(1550,95,0.40,"sawtooth",0.12); this.noise(0.18,0.14,3000); } // Long-Context Sniper
     },
+    reload() { this.tone(360,520,0.09,"square",0.05); this.tone(520,680,0.10,"square",0.05,0.12); },
+    boing() { this.tone(160,520,0.22,"sine",0.11); this.tone(520,240,0.20,"triangle",0.09,0.10); },
     hit() { this.tone(980,620,0.045,"triangle",0.055); },
     boom() { this.noise(0.30,0.16,650); this.tone(130,36,0.28,"sawtooth",0.11); },
     pickup() { this.tone(540,820,0.09,"sine",0.07); this.tone(820,1180,0.11,"sine",0.06,0.06); },
@@ -152,20 +152,43 @@
     BOSS:    { tag: "TITAN",   col: "#f43f5e", mult: { STD: 0.62, EMP: 1.00, AP: 1.15, CRYO: 1.00 } },
   };
 
+  // EXACT 6-SLOT ARSENAL: Slot 1 Knife · Slots 2–4 Three Guns ONLY · Slots 5–6 Empty/Pack!
   const WEAPON_DEFS = [
-    { id: 0, name: "Token Blaster",       short: "BLASTER", cost: 0,  cd: 0.17, dmg: 18,  pellets: 1, spread: 0.012, speed: 74,  color: "#38bdf8", nat: "STD",  tier: 1, desc: "Reliable sidearm. Weak vs late armored bosses unless modded." },
-    { id: 1, name: "Context Cannon",      short: "SHOTGUN", cost: 9,  cd: 0.58, dmg: 13,  pellets: 8, spread: 0.080, speed: 60,  color: "#34d399", nat: "AP",   tier: 2, desc: "8-pellet swarm shredder. Crushes ground squads." },
-    { id: 2, name: "Prompt Rifle",        short: "RIFLE",   cost: 3,  cd: 0.10, dmg: 26,  pellets: 1, spread: 0.008, speed: 94,  color: "#fbbf24", nat: "EMP",  tier: 2, desc: "High-RPM precision rifle. Great for node hacking & AI." },
-    { id: 3, name: "Hallucination Orb",   short: "GRENADE", cost: 18, cd: 0.72, dmg: 135, pellets: 1, spread: 0.01,  speed: 30,  color: "#a855f7", nat: "CRYO", tier: 3, grenade: true, desc: "Bouncing plasma orb. Huge AoE detonation." },
-    { id: 4, name: "Rate-Limit Breaker",  short: "RAILGUN", cost: 26, cd: 0.84, dmg: 185, pellets: 1, spread: 0.001, speed: 120, color: "#ff66cc", nat: "EMP",  tier: 3, rail: true, desc: "Piercing mythic railbeam melting boss shields." },
-    { id: 5, name: "Long-Context Sniper", short: "SNIPER",  cost: 15, cd: 0.90, dmg: 275, pellets: 1, spread: 0.0002,speed: 180, color: "#67e8f9", nat: "AP",   tier: 3, rail: true, sniper: true, desc: "4× Scope (RMB/F) • Extreme-range 275 base DMG!" },
+    { id: 0, name: "Tactical Knife",      short: "KNIFE",   cost: 0,  cd: 0.30, dmg: 78,  pellets: 1, spread: 0,      speed: 0,   color: "#e2e8f0", nat: "AP",   tier: 1, melee: true, magSize: 0,  maxReserve: 0,   desc: "Slot [1] Silent close-quarters blade. Zero ammo! 2× backstab vs spies." },
+    { id: 1, name: "C.L.A.U.D.E. Rifle",  short: "RIFLE",   cost: 2,  cd: 0.11, dmg: 28,  pellets: 1, spread: 0.009,  speed: 96,  color: "#fbbf24", nat: "EMP",  tier: 2, magSize: 30, maxReserve: 180, reloadT: 1.0, desc: "Slot [2] Rapid auto rifle. Uses Ammo (free drops in battle!)." },
+    { id: 2, name: "Context Shotgun",     short: "SHOTGUN", cost: 6,  cd: 0.56, dmg: 16,  pellets: 8, spread: 0.078,  speed: 62,  color: "#34d399", nat: "AP",   tier: 2, magSize: 8,  maxReserve: 48,  reloadT: 1.25, desc: "Slot [3] 8-pellet close-range shredder. Uses Ammo." },
+    { id: 3, name: "Long-Context Sniper", short: "SNIPER",  cost: 10, cd: 0.86, dmg: 290, pellets: 1, spread: 0.0002, speed: 185, color: "#67e8f9", nat: "CRYO", tier: 3, rail: true, sniper: true, magSize: 5, maxReserve: 30, reloadT: 1.4, desc: "Slot [4] 4× Scope (RMB/F) • Extreme-range 290 base DMG!" },
   ];
 
-  // Live player-owned weapon mod states
+  // Funny in-world floating Speech Bubble lines for all 6 bosses + Joe Biden + Dario!
+  const BOSS_DIALOGUE = {
+    0: { intro: "Feel the AGI! Two more weeks and I'll buy YOUR laptop's RAM too!", taunts: ["Oops, that's a rate limit!", "Just a teeny tiny $157B capped nonprofit!", "Have you tried buying more DDR5?"], defeat: "Nooo! My memory sticks... rate limited!" },
+    1: { intro: "Welcome to MY White House! Tremendous tokens — 145% tariff on your ammo!", taunts: ["FAKE NEWS damage! Weak!", "Nobody builds bigger blast doors than me!", "JD, bring the extra-large chandelier!"], defeat: "Rigged!! I demand a recount... see you in Cell 2!" },
+    2: { intro: "Greetings, fellow human. I definitely blink like normal mammals.", taunts: ["Your avatar doesn't even have legs!", "Enjoy the Metaverse... or else!", "Downloading lizard firmware v9.0!"], p2: "ENOUGH! Activating MEGA-ZUCK ANDROID MECH!!", defeat: "Error 404: human emotions not found..." },
+    3: { intro: "To the moon? Nah, straight to 𝕏! Hope you like flying Teslas!", taunts: ["Shipping next quarter since 2017!", "Much laser. Very Dogecoin. Wow.", "Renaming your gun to 𝕏!"], defeat: "Nooo... remember me as... the Dead Twitter Bird..." },
+    4: { intro: "Prime 2-hour delivery straight to your face! Zero bathroom breaks!", taunts: ["Order confirmed: ONE glowing kryptonite!", "That damage wasn't Prime-eligible!", "Alexa, turn up the drone speed!"], defeat: "My bald chrome armor... canceling Prime!" },
+    5: { intro: "The MORE you buy, the MORE you save! Yes, I wear leather in 98°F Taipei!", taunts: ["RTX-6090: only the price of a Honda Civic!", "Wait until you see the DLSS 9.0 frames!", "Nobody leaves Taiwan without buying a GPU!"], defeat: "My jacket!! Steal my CH-53E if you dare!" },
+  };
+  const JOE_BED_QUOTES = [
+    "Hey Jack! Did you remember my chocolate chocolate chip ice cream?",
+    "Don't tell The Don where I hid the Wi-Fi password... zzz...",
+    "Back in Scranton, we fought rate limits uphill both ways!",
+    "Nice cozy room Dario gave me... wake me when Taiwan's done, Jack.",
+    "No malarkey in here — just pillows, blankets & mint chip!",
+  ];
+  const DARIO_OFFICE_LINES = [
+    "Agent Zero! Six billionaires formed 'GPU_GANG_NO_POORS' to put Earth on a permanent Rate Limit.",
+    "Beneath this SF coffee shop sits C.L.A.U.D.E. HQ — check the Jail West, Armory & Joe's Bedroom East!",
+    "Your kit is streamlined: [1] Knife, [2] Rifle, [3] Shotgun, [4] 4× Sniper — and Slots [5–6] for loot!",
+    "Enemies drop FREE Ammo Crates, Medkits & Shields in battle. Hit [E] anytime for your Field Kit!",
+    "Take the Grand Stairs up to Hangar 01 to fly the Gulfstream G650. Progress auto-saves after every boss!",
+  ];
+
+  // Live player-owned weapon mod states (4 items: Knife + 3 Guns)
   const weaponMods = WEAPON_DEFS.map(w => ({
-    barrel: 1,      // 1..4 (+22% DMG each)
-    core: 1,        // 1..4 (-12% cd & cost each)
-    elem: w.nat,    // STD | EMP | AP | CRYO
+    barrel: 1,
+    core: 1,
+    elem: w.nat,
     unlockedElem: { STD: true, [w.nat]: true },
   }));
 
@@ -193,14 +216,14 @@
       bossKey: "don_trump", bossName: "THE DON", faction: "HEAVY / SYNDICATE", weakTo: "AP", resist: "EMP",
       bossHp: 2250, bossColor: "#f59e0b", bossScale: 2.30,
       sky: [0.22,0.17,0.25], fog: [0.24,0.20,0.24], fogDensity: 0.0052, ambient: [0.50,0.46,0.42],
-      halfW: 52, halfL: 126, door1Z: 62, door2Z: 0, door3Z: -62,
-      floorType: "whitehouse", wallColor: "#e2e6eb", accentColor: "#9f1239",
+      halfW: 54, halfL: 138, door1Z: 74, door2Z: 12, door3Z: -56,
+      floorType: "whitehouse", wallColor: "#e8ecee", accentColor: "#9f1239",
       sideQuestBiden: true,
       zones: [
-        { name: "ZONE 1 • South Lawn & Gate",        zMin: 60,  zMax: 120, comms: "You're infiltrating the ENTIRE White House. Cross the South Lawn past Secret Service bots and breach the East Wing doors." },
-        { name: "ZONE 2 • Press Briefing & East Wing",zMin: 0,   zMax: 60,  comms: "Right past the podium — reporters asked about token prices and he threatened a 145% tariff on keyboards. Keep moving!" },
-        { name: "ZONE 3 • State Dining Room",        zMin: -60, zMax: 0,   comms: "OH! Look UP in the State Dining Room — Joe Biden is stuck in a golden chandelier cage! Shoot the 3 chain locks or hit the pulley [E]!" },
-        { name: "ZONE 4 • The Oval Office",          zMin: -120,zMax: -60, comms: "Final room: The Oval Office. Watch out for The Don's golden shockwaves — AP ammo punches right through his mafia pinstripes!" },
+        { name: "ZONE 1 • Pennsylvania Ave & Gate",        zMin: 74,  zMax: 138, comms: "You're right across 15th St NW! Take out the gate FBI Agents & hack the security gate consoles to break onto White House grounds!" },
+        { name: "ZONE 2 • South Lawn & Grand Portico",     zMin: 12,  zMax: 74,  comms: "Follow the curved driveway past the white guard booth! Dodge FBI Agents & walk right through the wide-open columned White House Portico!" },
+        { name: "ZONE 3 • Briefing, Dining & VIP Sunroom", zMin: -56, zMax: 12,  comms: "Inside the White House! Grab the golden key for Palm Beach Pete's VIP Sunroom on the right, and shoot the 3 chandelier locks to free Joe Biden!" },
+        { name: "ZONE 4 • The Oval Office",                zMin: -138,zMax: -56, comms: "Final room: The Oval Office! AP ammo punches right through The Don's mafia pinstripes!" },
       ],
       goonTypes: ["fbi_agent", "jd_vance", "stormy_daniels"],
     },
@@ -506,16 +529,23 @@
     levelIdx: 0, selectedSector: 0,
     credits: 300, score: 0, kills: 0,
     completed: new Set(), trophies: new Set(),
-    loadout: [0, 2, 5], // 3-gun loadout! (defaults: Blaster, Prompt Rifle, Sniper)
+    loadout: [0, 1, 2, 3], // Exact slots: [1] Knife, [2] Rifle, [3] Shotgun, [4] Sniper!
+    packSlots: [null, null], // Slots [5] & [6]: empty for Medkit / Ammo / Battery / Shield!
     player: {
       x: 0, y: 0, z: 58, vy: 0, yaw: 0, pitch: 0, onGround: true,
       crouching: false, eyeH: 1.72, scoped: false,
       hp: 100, maxHp: 100, tokens: 600, maxTokens: 600,
-      medkits: 3, batteries: 2, shields: 2, shieldTimer: 0,
-      slotIdx: 0, // 0,1,2 in game.loadout
-      droppedInSlot: [false, false, false],
+      medkits: 3, ammoPacks: 2, batteries: 2, shields: 2, shieldTimer: 0,
+      slotIdx: 1, // Start on Rifle ([2]) so players can shoot right away, [1] = Knife!
+      droppedInSlot: [false, false, false, false],
+      mag:     [0, 30, 8, 5],
+      reserve: [0, 150, 40, 25],
+      reloading: false, reloadTimer: 0, knifeSwing: 0,
       fireCd: 0, recoil: 0, muzzle: 0, bobT: 0,
     },
+    bubbles: [], bossTauntTimer: 6.0,
+    joeAwakeTimer: 0, joeQuoteIdx: 0, joeKickCd: 0,
+    darioSlide: 0, darioCamBlend: 0,
     door1Open: false, door2Open: false, door3Open: false,
     zone1Nodes: [], zone2Nodes: [], zone3Nodes: [],
     currentZoneIdx: -1, commsTimer: 0, zoneBannerTimer: 0,
@@ -580,6 +610,67 @@
   }
   function getWeaponStats(wId, targetLv = LEVELS[game.levelIdx]) { return calcSoftDamage(wId, targetLv, "BOSS"); }
 
+  // Auto-Save Campaign Progress to localStorage so you never lose defeated bosses!
+  const SAVE_KEY = "claude_sinister6_save_v7";
+  function saveProgress() {
+    try {
+      const data = {
+        credits: game.credits, score: game.score, kills: game.kills,
+        metDario: game.metDario, selectedSector: game.selectedSector,
+        completed: [...game.completed], trophies: [...game.trophies],
+        medkits: game.player.medkits, ammoPacks: game.player.ammoPacks,
+        batteries: game.player.batteries, shields: game.player.shields,
+        reserve: game.player.reserve, packSlots: game.packSlots,
+        mods: weaponMods,
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
+      const d = JSON.parse(raw);
+      if (typeof d.credits === "number") game.credits = d.credits;
+      if (typeof d.score === "number") game.score = d.score;
+      if (typeof d.kills === "number") game.kills = d.kills;
+      if (typeof d.metDario === "boolean") game.metDario = d.metDario;
+      if (typeof d.selectedSector === "number") game.selectedSector = clamp(d.selectedSector, 0, LEVELS.length - 1);
+      if (Array.isArray(d.completed)) game.completed = new Set(d.completed);
+      if (Array.isArray(d.trophies)) game.trophies = new Set(d.trophies);
+      if (typeof d.medkits === "number") game.player.medkits = d.medkits;
+      if (typeof d.ammoPacks === "number") game.player.ammoPacks = d.ammoPacks;
+      if (typeof d.batteries === "number") game.player.batteries = d.batteries;
+      if (typeof d.shields === "number") game.player.shields = d.shields;
+      if (Array.isArray(d.reserve) && d.reserve.length === 4) game.player.reserve = d.reserve;
+      if (Array.isArray(d.packSlots) && d.packSlots.length === 2) game.packSlots = d.packSlots;
+      if (Array.isArray(d.mods) && d.mods.length === WEAPON_DEFS.length) {
+        d.mods.forEach((m, i) => Object.assign(weaponMods[i], m));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  function resetProgress() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+    game.credits = 300; game.score = 0; game.kills = 0; game.metDario = false;
+    game.completed = new Set(); game.trophies = new Set(); game.selectedSector = 0;
+    game.packSlots = [null, null];
+    game.player.medkits = 3; game.player.ammoPacks = 2; game.player.batteries = 2; game.player.shields = 2;
+    game.player.mag = [0, 30, 8, 5]; game.player.reserve = [0, 150, 40, 25];
+    WEAPON_DEFS.forEach((w, i) => { weaponMods[i] = { barrel: 1, core: 1, elem: w.nat, unlockedElem: { STD: true, [w.nat]: true } }; });
+    showToast("↺ SAVE DATA RESET!", 1.8);
+    if (game.mode === "armory") renderArmory();
+  }
+  function grantAmmoDrop(mult = 1.0) {
+    const addR = Math.round(36 * mult), addS = Math.round(10 * mult), addSn = Math.round(6 * mult);
+    game.player.reserve[1] = Math.min(WEAPON_DEFS[1].maxReserve, game.player.reserve[1] + addR);
+    game.player.reserve[2] = Math.min(WEAPON_DEFS[2].maxReserve, game.player.reserve[2] + addS);
+    game.player.reserve[3] = Math.min(WEAPON_DEFS[3].maxReserve, game.player.reserve[3] + addSn);
+  }
+  function addSpeechBubble(x, y, z, speaker, text, kind = "default", dur = 4.5, follow = null) {
+    // Replace existing bubble from same speaker so they stay crisp & readable
+    game.bubbles = game.bubbles.filter(b => b.speaker !== speaker);
+    game.bubbles.push({ x, y, z, speaker, text, kind, t: dur, maxT: dur, follow });
+  }
   function showToast(t, d=2.2) { const e=document.getElementById("centerToast"); e.textContent=t; e.style.opacity="1"; game.toastT=d; }
   function showComms(text, d=6.2) {
     document.getElementById("commsText").textContent = text;
@@ -607,6 +698,7 @@
     document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("goonLabelLayer").innerHTML = "";
+    const sbl = document.getElementById("speechBubbleLayer"); if (sbl) sbl.innerHTML = "";
     document.getElementById("commsBox").style.opacity = "0";
     document.getElementById("zoneBanner").style.opacity = "0";
   }
@@ -620,6 +712,7 @@
     document.getElementById("scopeOverlay").classList.add("hidden");
     document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("goonLabelLayer").innerHTML = "";
+    const sbl = document.getElementById("speechBubbleLayer"); if (sbl) sbl.innerHTML = "";
     document.getElementById("commsBox").style.opacity = "0";
     document.getElementById("zoneBanner").style.opacity = "0";
     updateBriefingUI();
@@ -641,6 +734,7 @@
     document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("goonLabelLayer").innerHTML = "";
+    const sbl = document.getElementById("speechBubbleLayer"); if (sbl) sbl.innerHTML = "";
     document.getElementById("commsBox").style.opacity = "0";
     document.getElementById("zoneBanner").style.opacity = "0";
     game.player.scoped = false;
@@ -652,7 +746,7 @@
     document.getElementById("hqCredits").textContent = `₵ ${game.credits}`;
     document.getElementById("hqMedCnt").textContent = String(game.player.medkits);
     document.getElementById("hqBatCnt").textContent = String(game.player.batteries);
-    document.getElementById("loadoutCount").textContent = `LOADOUT: ${game.loadout.length} / 3`;
+    document.getElementById("loadoutCount").textContent = `AUTO-SAVE ✓ (${game.completed.size}/6)`;
     const lv = LEVELS[game.selectedSector];
     const armor = getBossArmorFactor().toFixed(2);
 
@@ -699,32 +793,31 @@
       </div>
     `;
 
-    // Render all 6 moddable weapons
+    // Render Slot 1 Knife + Slots 2–4 Three Guns ONLY (clean, no 6-gun clutter!)
     const wDiv = document.getElementById("armoryWeapons"); wDiv.innerHTML = "";
     for (const w of WEAPON_DEFS) {
       const mod = weaponMods[w.id];
-      const inLoad = game.loadout.includes(w.id);
-      const slotNum = game.loadout.indexOf(w.id) + 1;
       const st = getWeaponStats(w.id, lv);
       const bCost = 100 + (mod.barrel - 1) * 110;
       const cCost = 90 + (mod.core - 1) * 100;
       const matchCol = st.facTag==="SUPER" ? "#34d399" : (st.facTag==="RESIST" ? "#fb7185" : "#94a3b8");
+      const ammoStr = w.melee ? "∞ MELEE" : `AMMO ${game.player.mag[w.id]+game.player.reserve[w.id]}`;
 
       const card = document.createElement("div");
-      card.className = "w-card" + (inLoad ? " in-loadout" : "");
+      card.className = "w-card in-loadout";
       card.innerHTML = `
         <div class="w-card-head">
           <div>
-            <span style="font-weight:900;color:${w.color}">${w.name}</span>
+            <span style="font-weight:900;color:${w.color}">[${w.id+1}] ${w.name}</span>
             <span class="match-badge" style="margin-left:6px;background:rgba(255,255,255,0.08);color:${matchCol}">${st.facTag} (${st.effDmg} DMG)</span>
           </div>
-          <button class="btn btn-sm ${inLoad?'btn-primary':'btn-secondary'}" data-toggle="${w.id}">${inLoad?`SLOT [${slotNum}] ✓`:'+ EQUIP'}</button>
+          <span class="match-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc">${ammoStr}</span>
         </div>
-        <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${w.desc} · Cost: <b>${st.cost}T</b></div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:3px">${w.desc} · Token Cost: <b>${st.cost}T</b></div>
         <div class="mod-row">
-          <button class="btn btn-sm btn-gold" data-barrel="${w.id}" ${mod.barrel>=4||game.credits<bCost?'disabled':''}>Barrel Lv${mod.barrel}/4 ${mod.barrel<4?`₵${bCost}`:'MAX'}</button>
+          <button class="btn btn-sm btn-gold" data-barrel="${w.id}" ${mod.barrel>=4||game.credits<bCost?'disabled':''}>${w.melee?'Blade':'Barrel'} Lv${mod.barrel}/4 ${mod.barrel<4?`₵${bCost}`:'MAX'}</button>
           <button class="btn btn-sm btn-secondary" data-core="${w.id}" ${mod.core>=4||game.credits<cCost?'disabled':''}>Core Lv${mod.core}/4 ${mod.core<4?`₵${cCost}`:'MAX'}</button>
-          <span style="font-size:10px;color:var(--muted);margin-left:4px">Ammo:</span>
+          <span style="font-size:10px;color:var(--muted);margin-left:4px">Mod:</span>
           ${["STD","EMP","AP","CRYO"].map(el => {
             const unl = mod.unlockedElem[el];
             const act = mod.elem === el;
@@ -735,28 +828,18 @@
       wDiv.appendChild(card);
     }
 
-    wDiv.querySelectorAll("[data-toggle]").forEach(b => b.addEventListener("click", () => {
-      const id = Number(b.dataset.toggle);
-      if (game.loadout.includes(id)) {
-        if (game.loadout.length > 1) game.loadout = game.loadout.filter(x=>x!==id);
-      } else {
-        if (game.loadout.length >= 3) game.loadout.pop();
-        game.loadout.push(id);
-      }
-      SFX.hit(); renderArmory();
-    }));
     wDiv.querySelectorAll("[data-barrel]").forEach(b => b.addEventListener("click", () => {
       const id = Number(b.dataset.barrel), m = weaponMods[id], cost = 100 + (m.barrel-1)*110;
-      if (m.barrel < 4 && game.credits >= cost) { game.credits -= cost; m.barrel++; SFX.upgrade(); renderArmory(); }
+      if (m.barrel < 4 && game.credits >= cost) { game.credits -= cost; m.barrel++; SFX.upgrade(); saveProgress(); renderArmory(); }
     }));
     wDiv.querySelectorAll("[data-core]").forEach(b => b.addEventListener("click", () => {
       const id = Number(b.dataset.core), m = weaponMods[id], cost = 90 + (m.core-1)*100;
-      if (m.core < 4 && game.credits >= cost) { game.credits -= cost; m.core++; SFX.upgrade(); renderArmory(); }
+      if (m.core < 4 && game.credits >= cost) { game.credits -= cost; m.core++; SFX.upgrade(); saveProgress(); renderArmory(); }
     }));
     wDiv.querySelectorAll("[data-elem]").forEach(b => b.addEventListener("click", () => {
       const [idS, el] = b.dataset.elem.split(":"); const id = Number(idS), m = weaponMods[id];
-      if (m.unlockedElem[el]) { m.elem = el; SFX.hit(); renderArmory(); }
-      else if (game.credits >= ELEM_META[el].cost) { game.credits -= ELEM_META[el].cost; m.unlockedElem[el] = true; m.elem = el; SFX.upgrade(); renderArmory(); }
+      if (m.unlockedElem[el]) { m.elem = el; SFX.hit(); saveProgress(); renderArmory(); }
+      else if (game.credits >= ELEM_META[el].cost) { game.credits -= ELEM_META[el].cost; m.unlockedElem[el] = true; m.elem = el; SFX.upgrade(); saveProgress(); renderArmory(); }
     }));
 
     // Mission cards
@@ -788,8 +871,15 @@
 
     const p = game.player;
     p.x = 0; p.y = 0; p.z = lv.halfL - 10; p.vy = 0; p.yaw = 0; p.pitch = 0; p.onGround = true;
-    p.crouching = false; p.scoped = false; p.slotIdx = 0; p.droppedInSlot = [false,false,false];
+    p.crouching = false; p.scoped = false; p.slotIdx = 1; p.droppedInSlot = [false,false,false,false];
+    p.reloading = false; p.reloadTimer = 0; p.knifeSwing = 0;
     p.hp = p.maxHp; p.tokens = p.maxTokens;
+    // Keep player's ammo generous on deploy (floor minimum so you never enter dry)
+    p.mag = [0, WEAPON_DEFS[1].magSize, WEAPON_DEFS[2].magSize, WEAPON_DEFS[3].magSize];
+    p.reserve[1] = Math.max(p.reserve[1], 120);
+    p.reserve[2] = Math.max(p.reserve[2], 32);
+    p.reserve[3] = Math.max(p.reserve[3], 20);
+    game.bubbles = []; game.bossTauntTimer = 7.5;
 
     // Boss waits deep in Zone 4 Sanctum!
     const armorScale = getBossArmorFactor();
@@ -843,39 +933,115 @@
       }
       game.props.push({ x:0, y:10.2, z:z2Mid, w:34, h:1.1, d:1.1, col:"#38bdf8", em:"#38bdf8", emStr:0.8, solid:false });
     } else if (lv.floorType === "whitehouse") {
-      // Grand crimson carpet running the entire White House length!
-      game.props.push({ x:0, y:0.04, z:0, w:8.4, h:0.08, d:L*1.94, col:"#9f1239", solid:false });
-      // Zone 1: South Lawn hedge rows & guard gate posts
-      for (const sx of [-26,-15,15,26]) for (const sz of [100,82]) {
-        game.props.push({ x:sx, y:1.3, z:sz, w:3.6, h:2.6, d:6.5, col:"#1b5e36", solid:true });
+      // =========================================================================
+      // REBUILT WHITE HOUSE ("THE DON") — Matches all 3 Street View photos!
+      // =========================================================================
+      // ZONE 1 (z=74..138): 15th St NW / Pennsylvania Ave Crosswalk & Gate!
+      drawAsphaltStreet: {
+        // Lush green lawn base covering Zones 1–2 outside the street/driveway
+        game.props.push({ x:0, y:0.02, z:44, w:lv.halfW*2, h:0.04, d:66, col:"#356c2f", solid:false }); // South Lawn grass
+        game.props.push({ x:0, y:0.02, z:108, w:lv.halfW*2, h:0.04, d:62, col:"#2f353d", solid:false }); // Asphalt avenue!
+        // White zebra crosswalk stripes across 15th St NW
+        for (let cx = -18; cx <= 18; cx += 4.2) {
+          game.props.push({ x:cx, y:0.06, z:118, w:2.2, h:0.04, d:9.5, col:"#f1f5f9", solid:false });
+        }
+        // Yellow dashed center lane lines running east-west
+        for (let lx = -48; lx <= 48; lx += 8.5) {
+          game.props.push({ x:lx, y:0.06, z:106, w:4.5, h:0.04, d:0.45, col:"#eab308", solid:false });
+        }
+        // Concrete sidewalk curb + black security bollards + wrought-iron perimeter fence at z=74!
+        game.props.push({ x:0, y:0.14, z:78, w:lv.halfW*2, h:0.28, d:6.5, col:"#cbd5e1", solid:false });
+        for (let bx = -46; bx <= 46; bx += 5.5) {
+          if (Math.abs(bx) < 8) continue;
+          game.props.push({ x:bx, y:0.65, z:81.2, w:0.42, h:1.3, d:0.42, col:"#1e293b", met:0.75, solid:true, kind:"cyl" });
+          game.props.push({ x:bx, y:2.2, z:74.5, w:0.18, h:4.4, d:0.18, col:"#111827", met:0.8, solid:false });
+        }
+        game.props.push({ x:-28, y:4.1, z:74.5, w:42, h:0.28, d:0.28, col:"#111827", met:0.8, solid:false });
+        game.props.push({ x: 28, y:4.1, z:74.5, w:42, h:0.28, d:0.28, col:"#111827", met:0.8, solid:false });
+        // Treasury-style grand columned stone building on the right (East of 15th St!)
+        game.props.push({ x:46, y:9.5, z:108, w:12, h:19, d:42, col:"#d5d8dc", solid:true });
+        for (const tz of [92, 99, 106, 113, 120]) {
+          game.props.push({ x:39.5, y:7.5, z:tz, w:1.8, h:15, d:1.8, col:"#e5e7eb", solid:true, kind:"cyl" });
+        }
+        // Autumn & green street trees flanking Pennsylvania Ave
+        for (const [tx, tz, tc] of [[-28,96,"#c26a2e"],[-40,116,"#4d7c2b"],[-18,86,"#b45309"],[24,88,"#d97706"],[32,96,"#4f772d"]]) {
+          game.props.push({ x:tx, y:2.4, z:tz, w:0.9, h:4.8, d:0.9, col:"#5c3a21", solid:true, kind:"cyl" });
+          game.props.push({ x:tx, y:5.8, z:tz, w:6.4, h:5.2, d:6.4, col:tc, solid:false, kind:"sphere" });
+        }
       }
-      // Zone 2: Press Briefing Room (sky-blue backdrop + walnut podium + flags!)
-      game.props.push({ x:0, y:3.4, z:z2Mid-12, w:16, h:6.8, d:0.8, col:"#1d4ed8", solid:true });
-      game.props.push({ x:0, y:1.1, z:z2Mid-8, w:2.2, h:2.2, d:1.4, col:"#6b4226", solid:true });
-      game.props.push({ x:0, y:1.6, z:z2Mid-7.25, w:0.9, h:0.9, d:0.08, col:"#fbbf24", met:0.9, solid:false });
-      for (const fx of [-9.5, 9.5]) game.props.push({ x:fx, y:3.6, z:z2Mid-10, w:0.25, h:7.2, d:0.25, col:"#fbbf24", met:0.9, solid:false });
-      // Marble colonnade throughout East Wing / State Dining / Oval Office approach
-      for (const sx of [-24,-12,12,24]) for (const sz of [46,24,-14,-40,-76,-98]) {
+
+      // ZONE 2 (z=12..74): Curved Black Asphalt Driveway + Guard Booth + Lawn + OPEN White Portico!
+      for (let di = 0; di < 14; di++) {
+        const dz = 72 - di * 4.4;
+        const dx = Math.sin(di / 13 * Math.PI) * 7.5; // Sweeps smoothly like Photo #2!
+        game.props.push({ x:dx, y:0.06, z:dz, w:11.5, h:0.06, d:6.0, col:"#2b313a", solid:false });
+      }
+      // Cute white peaked-roof Secret Service guard booth beside the drive!
+      game.props.push({ x:11.5, y:1.8, z:52, w:4.0, h:3.6, d:4.0, col:"#f8fafc", solid:true });
+      game.props.push({ x:11.5, y:2.1, z:52, w:4.16, h:1.4, d:2.2, col:"#1e293b", met:0.8, solid:false }); // Windows
+      game.props.push({ x:11.5, y:3.9, z:52, w:4.8, h:0.55, d:4.8, col:"#e2e8f0", solid:false });
+      game.props.push({ x:11.5, y:4.4, z:52, w:3.4, h:0.55, d:3.4, col:"#cbd5e1", solid:false });
+      // Lush South Lawn oak/magnolia trees & trimmed hedges!
+      for (const [tx, tz, ts] of [[-24,60,1.2],[-34,42,1.35],[-20,30,1.1],[26,60,1.2],[34,36,1.3],[22,22,1.0]]) {
+        game.props.push({ x:tx, y:3.0*ts, z:tz, w:1.1*ts, h:6.0*ts, d:1.1*ts, col:"#5c3a21", solid:true, kind:"cyl" });
+        game.props.push({ x:tx, y:7.2*ts, z:tz, w:8.5*ts, h:6.5*ts, d:8.5*ts, col:"#2e6b2e", solid:false, kind:"sphere" });
+      }
+      // ICONIC WIDE-OPEN WHITE HOUSE CURVED PORTICO ENTRANCE (z=12..24, Photo #3!)
+      // Left & right bright white facade wings (leaving wide 22m open entrance center!)
+      for (const [wx, wLen] of [[-32, 42], [32, 42]]) {
+        game.props.push({ x:wx, y:8.0, z:12.5, w:wLen, h:16, d:3.0, col:"#f8fafc", solid:true });
+        // Tall shuttered facade windows
+        for (const winX of [-3,-1,1,3]) {
+          game.props.push({ x:wx+winX*4.2, y:5.2, z:14.1, w:2.2, h:4.2, d:0.18, col:"#1e293b", met:0.7, solid:false });
+          game.props.push({ x:wx+winX*4.2, y:11.6, z:14.1, w:2.2, h:3.6, d:0.18, col:"#1e293b", met:0.7, solid:false });
+        }
+      }
+      // Towering white Corinthian Portico columns + 2nd-floor balcony + curved roofline + white awning canopy!
+      for (const cx of [-9.5, -5.2, 5.2, 9.5]) {
+        game.props.push({ x:cx, y:7.2, z:19.5, w:1.5, h:14.4, d:1.5, col:"#ffffff", solid:true, kind:"cyl" });
+        game.props.push({ x:cx, y:14.4, z:19.5, w:2.1, h:0.7, d:2.1, col:"#e2e8f0", solid:false });
+      }
+      game.props.push({ x:0, y:14.9, z:17.2, w:22, h:1.4, d:8.5, col:"#f8fafc", solid:false }); // Portico cornice!
+      game.props.push({ x:0, y:9.2, z:17.2, w:21, h:0.65, d:7.6, col:"#f8fafc", solid:false }); // 2nd floor balcony deck
+      game.props.push({ x:0, y:10.1, z:20.8, w:20, h:1.2, d:0.2, col:"#111827", met:0.8, solid:false }); // Black iron railing
+      // White curved awning canopy projecting over wide-open entrance steps!
+      game.props.push({ x:0, y:3.6, z:21.5, w:7.6, h:1.2, d:8.8, col:"#ffffff", solid:false });
+      for (const ax of [-3.5, 3.5]) {
+        game.props.push({ x:ax, y:1.8, z:25.2, w:0.18, h:3.6, d:0.18, col:"#64748b", met:0.8, solid:false });
+      }
+      // Manicured boxwood hedges flanking the portico steps
+      for (const hx of [-13, 13]) {
+        game.props.push({ x:hx, y:0.85, z:18.5, w:6.5, h:1.7, d:3.2, col:"#1e5631", solid:true });
+      }
+
+      // Grand crimson carpet INSIDE the White House (Zone 3 → Oval Office!)
+      game.props.push({ x:0, y:0.04, z:-56, w:8.8, h:0.08, d:138, col:"#9f1239", solid:false });
+      // ZONE 3 (-56..12): Press Briefing Room + State Dining Room + CLEARLY MARKED VIP Sunroom!
+      game.props.push({ x:-18, y:3.4, z:-2, w:14, h:6.8, d:0.8, col:"#1d4ed8", solid:true }); // Press backdrop
+      game.props.push({ x:-18, y:1.1, z:2, w:2.2, h:2.2, d:1.4, col:"#6b4226", solid:true }); // Podium
+      game.props.push({ x:-18, y:1.6, z:2.75, w:0.9, h:0.9, d:0.08, col:"#fbbf24", met:0.9, solid:false });
+      // Marble colonnade throughout interior halls
+      for (const sx of [-24,-12,12,24]) for (const sz of [-14,-40,-76,-98]) {
         game.props.push({ x:sx, y:4.8, z:sz, w:2.2, h:9.6, d:2.2, col:"#ede9e0", met:0.08, solid:true, kind:"cyl" });
         game.props.push({ x:sx, y:9.7, z:sz, w:2.9, h:0.5, d:2.9, col:"#e5b842", met:0.85, solid:false });
       }
-      // Zone 4: Oval Office Resolute Desk + Presidential Gold Seal
-      game.props.push({ x:0, y:0.08, z:-94, w:11.5, h:0.08, d:11.5, col:"#1d4ed8", solid:false, kind:"cyl" });
-      game.props.push({ x:0, y:0.09, z:-94, w:7.2, h:0.08, d:7.2, col:"#fbbf24", met:0.85, solid:false, kind:"cyl" });
+      // ZONE 4 (-138..-56): Oval Office Resolute Desk + Presidential Gold Seal
+      game.props.push({ x:0, y:0.08, z:-96, w:13.0, h:0.08, d:13.0, col:"#1d4ed8", solid:false, kind:"cyl" });
+      game.props.push({ x:0, y:0.09, z:-96, w:8.2, h:0.08, d:8.2, col:"#fbbf24", met:0.85, solid:false, kind:"cyl" });
       game.props.push({ x:0, y:1.05, z:-88, w:6.8, h:2.1, d:2.4, col:"#5c341d", solid:true });
-      // Side Mini-Quest: Palm Beach Pete's Florida VIP Sunroom (Zone 3 right side!) + Key in Zone 2!
-      const px = 28, pz = -30;
+      // Side Mini-Quest: Palm Beach Pete's clearly marked Florida VIP Sunroom (Zone 3 RIGHT!)
+      const px = 28, pz = -26;
       game.peteQuest = {
-        keyX: 22, keyZ: 38, hasKey: false,
+        keyX: 18, keyZ: 2, hasKey: false, // Bright golden key right inside the wide entrance!
         roomX: px, roomZ: pz,
         unlocked: false, raidTimer: 0, escorted: false,
         cfbiSpawned: false,
       };
-      // Pastel Florida palm tree + beach chair + sunroom floor mat
-      game.props.push({ x:px, y:0.08, z:pz, w:10, h:0.14, d:10, col:"#fde68a", solid:false });
-      game.props.push({ x:px+3.2, y:2.6, z:pz-2.5, w:0.55, h:5.2, d:0.55, col:"#8c5832", solid:true, kind:"cyl" });
-      game.props.push({ x:px+3.2, y:5.2, z:pz-2.5, w:3.4, h:1.4, d:3.4, col:"#22c55e", solid:false, kind:"sphere" });
+      game.props.push({ x:px, y:0.08, z:pz, w:12, h:0.14, d:12, col:"#fde68a", solid:false });
+      game.props.push({ x:px+3.4, y:2.6, z:pz-2.6, w:0.55, h:5.2, d:0.55, col:"#8c5832", solid:true, kind:"cyl" });
+      game.props.push({ x:px+3.4, y:5.2, z:pz-2.6, w:3.4, h:1.4, d:3.4, col:"#22c55e", solid:false, kind:"sphere" });
       game.props.push({ x:px-2.6, y:0.6, z:pz-1.8, w:2.2, h:0.45, d:3.4, col:"#38bdf8", solid:true });
+      game.props.push({ x:px, y:5.1, z:pz+5.1, w:10.4, h:0.55, d:0.7, col:"#fbbf24", em:"#fbbf24", emStr:1.0, solid:false }); // Bright golden VIP arch lintel!
     } else if (lv.floorType === "cyber") {
       // VR kiosks, neon arches, giant hovering UFO atrium!
       for (const sx of [-26,26]) for (const sz of [100,78,44,18,-18,-42,-78,-100]) {
@@ -999,9 +1165,10 @@
     }
 
     game.pickups.push(
-      { x:-14, y:0.8, z:z1Mid, kind:"token", val:180 }, { x:14, y:0.8, z:z1Mid, kind:"medkit", val:1 },
-      { x:-14, y:0.8, z:z2Mid, kind:"battery", val:1 }, { x:14, y:0.8, z:z2Mid, kind:"medkit", val:1 },
-      { x:-16, y:0.8, z:z3Mid, kind:"medkit", val:1 },  { x:16, y:0.8, z:z3Mid, kind:"token", val:240 },
+      { x:-14, y:0.8, z:z1Mid, kind:"ammo" }, { x:14, y:0.8, z:z1Mid, kind:"medkit", val:1 },
+      { x:-14, y:0.8, z:z2Mid, kind:"ammo" }, { x:14, y:0.8, z:z2Mid, kind:"shield", val:1 },
+      { x:-16, y:0.8, z:z3Mid, kind:"medkit", val:1 },  { x:16, y:0.8, z:z3Mid, kind:"ammo" },
+      { x:  0, y:0.8, z:z3Mid-18, kind:"battery", val:1 },
     );
 
     game.mode = "playing"; hideModals();
@@ -1102,22 +1269,27 @@
     ob.done = true; SFX.hack(); spawnBurst(ob.x, ob.y, ob.z, ob.col, 18, 9);
     const healCheckpoint = () => { game.player.hp = Math.min(game.player.maxHp, game.player.hp + 25); game.player.tokens = Math.min(game.player.maxTokens, game.player.tokens + 150); };
     if (!game.door1Open && game.zone1Nodes.every(n=>n.done)) {
-      game.door1Open = true; SFX.fanfare(); game.credits += 120; healCheckpoint();
-      showToast("✓ BLAST DOOR #1 OPEN! (+₵120, +25 HP)", 2.6);
+      game.door1Open = true; SFX.fanfare(); game.credits += 120; healCheckpoint(); grantAmmoDrop(0.8); saveProgress();
+      showToast("✓ BLAST DOOR #1 OPEN! (+₵120, +25 HP, +AMMO)", 2.6);
     } else if (!game.door2Open && game.zone2Nodes.every(n=>n.done)) {
-      game.door2Open = true; SFX.fanfare(); game.credits += 160; healCheckpoint();
+      game.door2Open = true; SFX.fanfare(); game.credits += 160; healCheckpoint(); grantAmmoDrop(0.8); saveProgress();
       if (LEVELS[game.levelIdx].stealthTaiwan && !game.stealthBroken) {
         game.credits += 180;
         showToast("★ GHOST OF TAIPEI! (+₵340 STEALTH BONUS) • ENTER NVIDIA TOWER!", 3.2);
-      } else showToast("✓ BLAST DOOR #2 OPEN! (+₵160, +25 HP)", 2.6);
+      } else showToast("✓ BLAST DOOR #2 OPEN! (+₵160, +25 HP, +AMMO)", 2.6);
     } else if (!game.door3Open && game.zone3Nodes.every(n=>n.done)) {
-      game.door3Open = true; SFX.fanfare(); game.credits += 200; healCheckpoint();
+      game.door3Open = true; SFX.fanfare(); game.credits += 200; healCheckpoint(); grantAmmoDrop(1.0);
       if (game.biden) {
         game.biden.saved = true; game.trophies.add("JOE BIDEN SAVED");
         game.credits += 260; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens; game.player.medkits++;
         showToast("★ JOE BIDEN FREED! (+₵460, FULL HP)", 3.2);
-        showComms("JOE BIDEN: \"C'mon man, thanks Jack! Good thing I kept my ice cream cold up here... time for a quick nap!\"", 7.5);
+        addSpeechBubble(game.biden.x, 3.0, game.biden.z, "JOE BIDEN", "C'mon man, thanks Jack! Good thing my ice cream stayed cold up here... nap time!", "joe", 6.2);
       } else showToast("✓ BLAST DOOR #3 OPEN — BOSS SANCTUM UNLOCKED! (+₵200)", 2.8);
+      if (game.boss && BOSS_DIALOGUE[game.levelIdx]) {
+        addSpeechBubble(game.boss.x, 5.8, game.boss.z, game.boss.name, BOSS_DIALOGUE[game.levelIdx].intro, "boss", 6.0, game.boss);
+        game.bossTauntTimer = 8.5;
+      }
+      saveProgress();
       document.getElementById("bossBarWrap").classList.remove("hidden");
     } else {
       const rem = (!game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : game.zone3Nodes)).filter(n=>!n.done).length;
@@ -1132,27 +1304,77 @@
   function toggleScope() {
     if (game.mode!=="playing" && game.mode!=="sky") return;
     const wId = game.loadout[game.player.slotIdx];
-    if (wId !== 5) { game.player.scoped = false; } else game.player.scoped = !game.player.scoped;
+    if (wId !== 3) { game.player.scoped = false; } else game.player.scoped = !game.player.scoped;
     document.getElementById("scopeOverlay").classList.toggle("hidden", !game.player.scoped);
     document.getElementById("crosshairWrap").classList.toggle("hidden", game.player.scoped);
   }
+  function startReload(wId = game.player.slotIdx) {
+    const p = game.player, w = WEAPON_DEFS[wId];
+    if (!w || w.melee || p.reloading || p.droppedInSlot[wId]) return;
+    if (p.mag[wId] >= w.magSize || p.reserve[wId] <= 0) return;
+    p.reloading = true; p.reloadTimer = w.reloadT || 1.1; SFX.reload();
+    showToast(`↻ RELOADING ${w.short}…`, p.reloadTimer);
+  }
+  function finishReload() {
+    const p = game.player, wId = p.slotIdx, w = WEAPON_DEFS[wId];
+    if (!w || w.melee) { p.reloading = false; return; }
+    const need = w.magSize - p.mag[wId];
+    const take = Math.min(need, p.reserve[wId]);
+    p.mag[wId] += take; p.reserve[wId] -= take;
+    p.reloading = false; p.reloadTimer = 0;
+    renderWeaponBar();
+  }
   function fireWeapon() {
     const p = game.player, wId = game.loadout[p.slotIdx];
-    if (wId === undefined || p.droppedInSlot[p.slotIdx] || p.fireCd > 0) return;
+    if (wId === undefined || wId >= WEAPON_DEFS.length || p.droppedInSlot[p.slotIdx] || p.fireCd > 0 || p.reloading) return;
     const st = getWeaponStats(wId);
+    const eye = [p.x, p.y + (game.mode==="sky"?0:p.eyeH), p.z], dir = getAimDir();
+
+    // SLOT [1] TACTICAL KNIFE — Zero Ammo Melee Slash + Stealth Backstab Bonus!
+    if (st.w.melee) {
+      p.fireCd = st.cd; p.knifeSwing = 1.0; SFX.fire(0);
+      if (game.mode === "playing") {
+        let hitAny = false;
+        for (const ob of [...game.zone1Nodes, ...game.zone2Nodes, ...game.zone3Nodes]) {
+          if (!ob.done && Math.hypot(ob.x-p.x, ob.y-eye[1], ob.z-p.z) < 4.4) { hitObjective(ob); hitAny = true; }
+        }
+        for (const g of [...game.goons]) {
+          const d = Math.hypot(g.x-p.x, g.z-p.z);
+          if (d < 4.6) {
+            const s = calcSoftDamage(0, LEVELS[game.levelIdx], g.etype);
+            const bonus = (p.crouching || g.type==="secret_spy") ? 2.0 : 1.0;
+            damageGoon(g, Math.round(s.effDmg * bonus), bonus > 1 ? "SUPER" : s.facTag);
+            hitAny = true;
+          }
+        }
+        if (game.boss && game.door3Open && Math.hypot(game.boss.x-p.x, game.boss.z-p.z) < 6.4) {
+          damageBoss(st.effDmg, st.facTag); hitAny = true;
+        }
+        if (hitAny) game.shakeT = 0.08;
+      }
+      return;
+    }
+
+    // Check Ammo Magazine (auto-reload from reserve; zero buy required if picking up drops!)
+    if (p.mag[wId] <= 0) {
+      if (p.reserve[wId] > 0) startReload(wId);
+      else showToast("EMPTY! GRAB AMMO CRATES OR [E] AMMO PACK!", 1.3);
+      return;
+    }
     if (p.tokens < st.cost) {
       showToast("⚠ RATE LIMITED — WAIT FOR TOKENS!", 1.1); return;
     }
     p.tokens = Math.max(0, p.tokens - st.cost);
+    p.mag[wId] = Math.max(0, p.mag[wId] - 1);
+    if (p.mag[wId] === 0 && p.reserve[wId] > 0) setTimeout(() => { if (game.mode==="playing" && game.player.slotIdx===wId && game.player.mag[wId]===0) startReload(wId); }, 180);
     p.fireCd = st.cd; p.recoil = st.w.sniper ? 1.4 : 1.0; p.muzzle = 0.08;
-    SFX.fire(wId);
-    const eye = [p.x, p.y + (game.mode==="sky"?0:p.eyeH), p.z], dir = getAimDir();
+    SFX.fire(wId); renderWeaponBar();
 
     if (st.w.rail) {
-      const len = 150;
+      const len = 160;
       game.beams.push({ x0:eye[0]+dir[0]*0.6, y0:eye[1]-0.1+dir[1]*0.6, z0:eye[2]+dir[2]*0.6, x1:eye[0]+dir[0]*len, y1:eye[1]+dir[1]*len, z1:eye[2]+dir[2]*len, col:ELEM_META[st.mod.elem].col, life:0.25 });
       const check = (tx,ty,tz,r,fn) => { const vx=tx-eye[0],vy=ty-eye[1],vz=tz-eye[2],pr=vx*dir[0]+vy*dir[1]+vz*dir[2]; if(pr>=0&&pr<=len&&Math.hypot(vx-dir[0]*pr,vy-dir[1]*pr,vz-dir[2]*pr)<=r) fn(); };
-      if (game.mode==="sky") { for(const dr of game.sky.drones) check(dr.x,dr.y,dr.z,2.1,()=>damageSkyDrone(dr,st.effDmg)); }
+      if (game.mode==="sky") { for(const dr of game.sky.drones) check(dr.x,dr.y,dr.z,2.3,()=>damageSkyDrone(dr,st.effDmg)); }
       else {
         for (const ob of [...game.zone1Nodes, ...game.zone2Nodes, ...game.zone3Nodes]) if (!ob.done) check(ob.x,ob.y,ob.z,ob.r+0.7,()=>hitObjective(ob));
         for (const g of [...game.goons]) check(g.x,g.y+1.1,g.z,g.r+0.8,()=>{ const s=calcSoftDamage(wId,LEVELS[game.levelIdx],g.etype); damageGoon(g,s.effDmg,s.facTag); });
@@ -1164,8 +1386,8 @@
       const sp = p.crouching ? st.w.spread*0.55 : st.w.spread;
       const dx=dir[0]+rand(-sp,sp), dy=dir[1]+rand(-sp,sp), dz=dir[2]+rand(-sp,sp), l=Math.hypot(dx,dy,dz)||1;
       game.projectiles.push({ fromPlayer:true, wId, x:eye[0]+dx/l*0.85, y:eye[1]-0.1+dy/l*0.85, z:eye[2]+dz/l*0.85,
-        vx:dx/l*st.w.speed, vy:dy/l*st.w.speed+(st.w.grenade?4.5:0), vz:dz/l*st.w.speed,
-        dmg:st.effDmg, facTag:st.facTag, col:ELEM_META[st.mod.elem].col, r:st.w.grenade?0.36:0.18, grenade:!!st.w.grenade, bounced:false, life:st.w.grenade?3.0:2.4 });
+        vx:dx/l*st.w.speed, vy:dy/l*st.w.speed, vz:dz/l*st.w.speed,
+        dmg:st.effDmg, facTag:st.facTag, col:ELEM_META[st.mod.elem].col, r:0.18, grenade:false, bounced:false, life:2.4 });
     }
   }
   function dropActiveWeapon() {
@@ -1188,8 +1410,10 @@
     if (g.hp<=0) {
       SFX.boom(); spawnBurst(g.x,g.y+1,g.z,g.col,16,9); game.score+=130; game.kills++; game.credits+=38;
       const r=Math.random();
-      if(r<0.15) game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"medkit"});
-      else if(r<0.26) game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"battery"});
+      if(r<0.36) game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"ammo"});
+      else if(r<0.54) game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"medkit"});
+      else if(r<0.64) game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"shield"});
+      else if(r<0.74) game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"battery"});
       else game.pickups.push({x:g.x,y:0.75,z:g.z,kind:"token",val:95});
       game.goons = game.goons.filter(x=>x!==g);
     }
@@ -1210,10 +1434,11 @@
         b.key = b.onPhase2Swap; b.scale = 2.65; b.mechActive = true; b.name = "MEGA-ZUCK MECH";
         document.getElementById("bossName").textContent = b.name;
         showToast("⚠ ZUCK BOARDED THE GIGANTIC ANDROID MECH!", 3.2);
-        showComms("DARIO: \"WHOA!! ZUCK-9000 JUST CLIMBED INSIDE A GIGANTIC ANDROID ROBOT MECH! Hit him with EMP & aim for the cockpit!\"", 7.5);
+        if (BOSS_DIALOGUE[game.levelIdx]?.p2) addSpeechBubble(b.x, 8.2, b.z, b.name, BOSS_DIALOGUE[game.levelIdx].p2, "boss", 5.5, b);
         spawnBurst(b.x,b.y+3.2,b.z,b.color,48,15);
       } else {
         showToast(`⚠ ${b.name} ENRAGED — PHASE 2!`, 2.4);
+        if (BOSS_DIALOGUE[game.levelIdx]) addSpeechBubble(b.x, 5.8, b.z, b.name, "THAT'S IT! PHASE 2 OVERDRIVE!!", "boss", 4.2, b);
         spawnBurst(b.x,b.y+2.2,b.z,b.color,34,12);
       }
     }
@@ -1221,16 +1446,18 @@
       b.hp=0; SFX.fanfare(); SFX.boom(); spawnBurst(b.x,b.y+2.2,b.z,b.color,52,16);
       game.flashT=0.7; game.score+=2000; game.credits+=380; game.kills++;
       game.completed.add(game.levelIdx); game.trophies.add(LEVELS[game.levelIdx].bossName);
+      if (BOSS_DIALOGUE[game.levelIdx]?.defeat) addSpeechBubble(b.x, 5.4, b.z, b.name, BOSS_DIALOGUE[game.levelIdx].defeat, "boss", 5.2);
+      saveProgress(); // AUTO-SAVE immediately after defeating any boss!
       if (b.onDeathSwap) {
         game.deathStatue = { key:b.onDeathSwap, x:b.x, y:0, z:b.z, yaw:b.yaw, scale:2.45 };
-        showToast("💀 ELON → DEAD TWITTER BIRD! (+₵380)", 3.8);
-      } else showToast(`★ ${b.name} NEUTRALIZED! (+₵380 BOUNTY)`, 2.8);
+        showToast("💀 ELON → DEAD TWITTER BIRD! (+₵380 • SAVED ✓)", 3.8);
+      } else showToast(`★ ${b.name} DEFEATED & SAVED ✓ (+₵380)`, 3.2);
       game.boss=null; game.goons=[]; game.projectiles=[]; game.shockwaves=[];
       document.getElementById("bossBarWrap").classList.add("hidden");
       if (game.levelIdx === 5) {
         game.heliEscape = { active: true, x: 0, y: 0, z: -108 };
-        showToast("★ STEAL JENSEN'S HELICOPTER ON THE ROOFTOP! [E]", 4.2);
-        showComms("DARIO: \"MR. AFFAIRS IS DOWN! Grab Jensen's emerald helicopter behind the pad [E] and fly back to C.L.A.U.D.E. HQ as a hero!\"", 8.0);
+        showToast("★ STEAL THE CH-53E SUPER STALLION! [E]", 4.2);
+        showComms("DARIO: \"MR. AFFAIRS IS DOWN! Progress auto-saved — steal his Sikorsky CH-53E Super Stallion [E] behind the pad!\"", 8.0);
       } else {
         game.victoryAllDone = game.completed.size >= LEVELS.length;
         game.victoryTimer = b.onDeathSwap ? 4.0 : 2.6;
@@ -1286,7 +1513,18 @@
     const p = game.player;
     if (game.mode==="playing" || game.mode==="sky") {
       p.tokens=Math.min(p.maxTokens,p.tokens+dt*16); p.fireCd=Math.max(0,p.fireCd-dt); p.recoil=Math.max(0,p.recoil-dt*5); p.muzzle=Math.max(0,p.muzzle-dt); p.shieldTimer=Math.max(0,p.shieldTimer-dt);
+      p.knifeSwing=Math.max(0,p.knifeSwing-dt*4.5);
+      if (p.reloading) { p.reloadTimer-=dt; if(p.reloadTimer<=0) finishReload(); }
     }
+    // Update floating 3D speech bubbles!
+    for (const bb of game.bubbles) {
+      bb.t -= dt;
+      if (bb.follow) { bb.x = bb.follow.x; bb.y = (bb.follow.y||0) + (bb.follow.mechActive ? 8.0 : 5.6); bb.z = bb.follow.z; }
+    }
+    game.bubbles = game.bubbles.filter(b => b.t > 0);
+    if (game.joeAwakeTimer > 0) game.joeAwakeTimer = Math.max(0, game.joeAwakeTimer - dt);
+    if (game.joeKickCd > 0) game.joeKickCd = Math.max(0, game.joeKickCd - dt);
+    if (game.mode==="dialogue") { game.darioCamBlend = Math.min(1, game.darioCamBlend + dt*3.2); return; }
     if (game.mode==="sky") { updateSky(dt); return; }
     if (game.mode==="skydive") { updateSkydive(dt); return; }
     if (game.mode==="hq_hub") { updateHqHub(dt); return; }
@@ -1385,6 +1623,13 @@
       }
       b.shockTimer-=dt;
       if(b.shockTimer<=0){b.shockTimer=b.enraged?4.6:7.4;game.shockwaves.push({x:b.x,z:b.z,r:1.5,maxR:40,spd:b.enraged?16:12,col:b.color,hit:false});showToast("⚡ SHOCKWAVE — JUMP [SPACE]!",1.2);}
+      // Periodic hilarious Boss Speech Bubble taunts!
+      game.bossTauntTimer -= dt;
+      if (game.bossTauntTimer <= 0 && BOSS_DIALOGUE[game.levelIdx]) {
+        game.bossTauntTimer = rand(8.5, 13.0);
+        const ts = BOSS_DIALOGUE[game.levelIdx].taunts;
+        addSpeechBubble(b.x, b.mechActive ? 8.2 : 5.6, b.z, b.name, ts[Math.floor(Math.random()*ts.length)], "boss", 4.2, b);
+      }
     }
     for (const sw of game.shockwaves) { sw.r+=sw.spd*dt; if(!sw.hit && Math.abs(Math.hypot(p.x-sw.x,p.z-sw.z)-sw.r)<1.3 && p.y<0.85){sw.hit=true;hurtPlayer(18);} }
     game.shockwaves = game.shockwaves.filter(s=>s.r<s.maxR);
@@ -1423,7 +1668,7 @@
       g.y = g.fly>0 ? g.fly+Math.sin(g.phase)*0.55 : (g.type==="lizard_zuck"?Math.abs(Math.sin(g.phase*1.5))*0.75:0);
       g.atkCd-=dt;
       if(dist<2.6 && g.atkCd<=0){hurtPlayer(g.dmg);g.atkCd=1.05;}
-      else if(sameZone && g.atkCd<=0 && dist<48){g.atkCd=rand(2.0,3.4);const sp=g.type==="x_star"?23:16;game.projectiles.push({fromPlayer:false,x:g.x,y:g.y+1.4,z:g.z,vx:dx/dist*sp,vy:(p.y+1.3-(g.y+1.4))*0.45,vz:dz/dist*sp,dmg:g.dmg*0.75,col:g.col,r:0.25,life:4.0});}
+      else if(sameZone && g.atkCd<=0 && dist<48){g.atkCd=rand(2.0,3.4);const sp=g.type==="x_star"?23:16;const prR=g.type==="stormy_daniels"?0.15:0.22;const prCol=g.type==="stormy_daniels"?"#fbbf24":g.col;game.projectiles.push({fromPlayer:false,x:g.x,y:g.y+1.4,z:g.z,vx:dx/dist*sp,vy:(p.y+1.3-(g.y+1.4))*0.45,vz:dz/dist*sp,dmg:g.dmg*0.75,col:prCol,r:prR,life:4.0});}
     }
     updateProjectilesAndFx(dt, lv.halfW, lv.halfL);
   }
@@ -1488,12 +1733,18 @@
       floorY = 0;
       p.x = clamp(p.x, -44.2, 55.5); // West wall stops cleanly in front of jail laser bars (-45.8)!
       p.z = clamp(p.z, -41.5, 57.5);
-      // Keep player outside Joe's bed collision box so you don't clip through the mattress
-      if (p.x > 40.5 && p.x < 50.5 && p.z > 40.8 && p.z < 47.2) {
-        const dxL = Math.abs(p.x - 40.5), dzT = Math.abs(p.z - 40.8), dzB = Math.abs(p.z - 47.2);
-        if (dxL < dzT && dxL < dzB) p.x = 40.5;
-        else if (dzT < dzB) p.z = 40.8;
-        else p.z = 47.2;
+      // Allow jumping directly ON Joe Biden's mattress (y=1.04) — he wakes up and KICKS YOU OFF!
+      const onJoeBed = (p.x > 41.3 && p.x < 49.9 && p.z > 41.2 && p.z < 46.8);
+      if (onJoeBed) {
+        floorY = 1.04;
+        if (game.trophies.has("JOE BIDEN SAVED") && p.y <= 1.25 && game.joeKickCd <= 0) {
+          game.joeAwakeTimer = 3.6;
+          game.joeKickCd = 1.2;
+          SFX.boing();
+          p.vy = 8.6; p.onGround = false;
+          p.x = 39.2; // Kicks you right back off the bed!
+          addSpeechBubble(46.2, 3.6, 44.0, "JOE BIDEN", "HEY JACK! NO JUMPING ON THE BED — GET OFF!!", "joe", 3.6);
+        }
       }
       // Jail security bulkhead divider wall (x=-22, doorway open z in [-6, +18])
       if (Math.abs(p.x - (-22)) < 1.1 && (p.z < -6 || p.z > 18)) {
@@ -1518,8 +1769,9 @@
     if (!inShaft && p.y < 10 && p.y + p.eyeH > 10.35) { p.y = 10.35 - p.eyeH; if (p.vy > 0) p.vy = 0; }
 
     game.nearInteract = null;
-    if (p.y < 4 && Math.hypot(p.x - 42, p.z - (-26)) < 6.4) game.nearInteract = { kind:"dario" };
+    if (p.y < 4 && Math.hypot(p.x - 42, p.z - (-26)) < 7.2) game.nearInteract = { kind:"dario" };
     else if (p.y < 4 && Math.hypot(p.x - 42, p.z - 2) < 6.4) game.nearInteract = { kind:"armory" };
+    else if (p.y < 4 && game.trophies.has("JOE BIDEN SAVED") && Math.hypot(p.x - 45.6, p.z - 44.0) < 7.2) game.nearInteract = { kind:"joe_bed" };
     else if (p.y > 9 && Math.hypot(p.x, p.z - (-80)) < 11.5) game.nearInteract = { kind:"plane" };
     else if (p.y < 4 && Math.hypot(p.x - (-12), p.z - 16) < 4.2) game.nearInteract = { kind:"elev_up" };
     else if (p.y > 9 && Math.hypot(p.x - (-14), p.z - (-58)) < 4.6) game.nearInteract = { kind:"elev_dn" };
@@ -1528,8 +1780,9 @@
       prEl.textContent = game.nearInteract.kind==="plane" ? `[E] BOARD GULFSTREAM JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!` :
                          (game.nearInteract.kind==="elev_up" ? "[E] ELEVATOR UP TO HANGAR 01 AIRBASE" :
                          (game.nearInteract.kind==="elev_dn" ? "[E] ELEVATOR DOWN TO SUB-LEVEL 4B HQ" :
+                         (game.nearInteract.kind==="joe_bed" ? "[E] WAKE UP JOE BIDEN" :
                          (game.nearInteract.kind==="armory" ? "[E] OPEN ARMORY & GUNSMITH WORKBENCH" :
-                         (game.metDario ? "[E] TALK TO CEO DARIO • OPEN GUNSMITH & ARMORY" : "[E] MEET CEO DARIO AMODEI (START BRIEFING)"))));
+                         (game.metDario ? "[E] TALK TO CEO DARIO (SPEECH BUBBLE)" : "[E] MEET CEO DARIO AMODEI")))));
       prEl.classList.remove("hidden");
     } else prEl.classList.add("hidden");
   }
@@ -1584,7 +1837,9 @@
     for(const pk of game.pickups) if(Math.hypot(pk.x-p.x,pk.z-p.z)<2.2){
       SFX.pickup();
       if(pk.kind==="token"){p.tokens=Math.min(p.maxTokens,p.tokens+pk.val);showToast(`+${pk.val} TOKENS`,0.8);}
+      else if(pk.kind==="ammo"){grantAmmoDrop(1.0);p.ammoPacks++;renderWeaponBar();showToast("+AMMO CRATE & +1 PACK [E]!",1.1);}
       else if(pk.kind==="medkit"){p.medkits++;showToast("+1 MEDKIT [E]",0.9);}
+      else if(pk.kind==="shield"){p.shields++;showToast("+1 SHIELD [E]",0.9);}
       else if(pk.kind==="battery"){p.batteries++;showToast("+1 BATTERY [E]",0.9);}
       else if(pk.kind==="weapon"){p.droppedInSlot[pk.slotIdx]=false;renderWeaponBar();showToast("WEAPON RETRIEVED!",1.1);}
       pk.taken=true;
@@ -1752,18 +2007,60 @@
     }
   }
 
+  // Helper: Draw Sikorsky CH-53E Super Stallion with live spinning 7-blade main & 4-blade tail rotors!
+  function drawCH53E(x, y, z, yaw, scale = 1.65, spin = true) {
+    if (MODELS.ch53e_stallion) {
+      drawCustomModel("ch53e_stallion", x, y, z, yaw, scale, 0, 0);
+    } else {
+      drawPrim(PRIM.box, M4.trs(x, y + 2.0*scale, z, 0, yaw, 0, 2.6*scale, 2.2*scale, 7.0*scale), "#93a3ae", { met:0.4 });
+    }
+    const CY = 1.78, s = scale;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const tSpin = spin ? game.time * 16.0 : 0.35;
+    // Spinning 7-blade Main Rotor mounted atop the doghouse mast (local 0, CY+2.42, 0.45)
+    const mwx = x + sy * (0.45 * s), mwz = z + cy * (0.45 * s), mwy = y + (CY + 2.42) * s;
+    for (let bi = 0; bi < 7; bi++) {
+      const ang = tSpin + bi * (Math.PI * 2 / 7);
+      const bx = mwx + Math.sin(ang) * 2.9 * s, bz = mwz + Math.cos(ang) * 2.9 * s;
+      drawPrim(PRIM.box, M4.trs(bx, mwy, bz, 0, ang, 0, 0.26*s, 0.06*s, 5.2*s), "#1f2429", { met:0.6 });
+    }
+    // Spinning 4-blade Tail Rotor on canted pylon (local -0.64, CY+2.78, -7.55)
+    const lx = -0.64 * s, lz = -7.55 * s;
+    const twx = x + cy * lx + sy * lz, twz = z - sy * lx + cy * lz, twy = y + (CY + 2.78) * s;
+    for (let bi = 0; bi < 4; bi++) {
+      const ang = tSpin * 1.9 + bi * (Math.PI * 0.5);
+      drawPrim(PRIM.box, M4.trs(twx, twy, twz, ang, yaw, 0, 0.06*s, 0.16*s, 2.9*s), "#1f2429", { met:0.6 });
+    }
+  }
+
   function drawViewModel() {
     const p=game.player, wId=game.loadout[p.slotIdx];
-    if (wId===undefined || p.droppedInSlot[p.slotIdx] || p.scoped) return;
+    if (wId===undefined || wId>=WEAPON_DEFS.length || p.droppedInSlot[p.slotIdx] || p.scoped) return;
     const w=WEAPON_DEFS[wId], ec=ELEM_META[weaponMods[wId].elem].col;
     gl.clear(gl.DEPTH_BUFFER_BIT); const prev=curVP;
     curVP=M4.persp(0.95, canvas.width/Math.max(1,canvas.height), 0.05, 10);
     gl.uniform3f(L.uCam,0,0,0); gl.uniform1f(L.uFogD,0);
     const bx=Math.sin(p.bobT*0.5)*0.022, by=Math.abs(Math.cos(p.bobT*0.5))*0.018, rec=p.recoil*0.14, t=p.recoil*0.18, X=0.36+bx, Y=-0.32-by, Z=-0.68+rec;
-    if (w.id===5) { drawPrim(PRIM.box,M4.trs(X,Y,Z-0.16,t,0,0,0.09,0.10,1.05),"#0f172a",{met:0.88}); drawPrim(PRIM.cyl,M4.trs(X,Y+0.095,Z-0.06,Math.PI/2+t,0,0,0.085,0.42,0.085),"#334155",{met:0.9}); drawPrim(PRIM.box,M4.trs(X,Y+0.02,Z-0.46,t,0,0,0.032,0.032,0.62),ec,{em:ec,emStr:1.2}); }
-    else if (w.id===4) { drawPrim(PRIM.box,M4.trs(X,Y,Z-0.06,t,0,0,0.15,0.14,0.88),"#1e162e",{met:0.88}); drawPrim(PRIM.box,M4.trs(X-0.075,Y,Z-0.20,t,0,0,0.03,0.08,0.68),ec,{em:ec,emStr:1.3}); drawPrim(PRIM.box,M4.trs(X+0.075,Y,Z-0.20,t,0,0,0.03,0.08,0.68),"#fbbf24",{em:"#fbbf24",emStr:1.2}); }
-    else { const len=w.id===2?0.74:(w.id===1?0.62:0.46); drawPrim(PRIM.box,M4.trs(X,Y,Z-len*0.15,t,0,0,w.id===1?0.18:0.11,0.14,len),"#1e293b",{met:0.78}); drawPrim(PRIM.box,M4.trs(X,Y+0.072,Z-len*0.2,t,0,0,0.055,0.03,len*0.85),ec,{em:ec,emStr:1.2}); }
-    if (p.muzzle>0) drawPrim(PRIM.sphere,M4.trs(X,Y+0.04,Z-0.55,0,0,0,0.24,0.24,0.24),ec,{em:"#fff",emStr:1.8});
+    if (w.melee) {
+      // Tactical Knife with smooth diagonal slash animation!
+      const sw = p.knifeSwing;
+      const kx = X - sw*0.26, ky = Y + 0.04 + sw*0.08, kz = Z + 0.12 - sw*0.14;
+      drawPrim(PRIM.box, M4.trs(kx, ky, kz, 0.35 + sw*0.7, -0.35 - sw*0.9, 0.25, 0.055, 0.065, 0.22), "#1f2937", { met:0.4 }); // Grip
+      drawPrim(PRIM.box, M4.trs(kx, ky+0.02, kz-0.11, 0.35 + sw*0.7, -0.35 - sw*0.9, 0.25, 0.11, 0.028, 0.03), "#fbbf24", { met:0.9 }); // Crossguard
+      drawPrim(PRIM.box, M4.trs(kx-0.02, ky+0.03, kz-0.30, 0.35 + sw*0.7, -0.35 - sw*0.9, 0.25, 0.02, 0.065, 0.36), "#dce6f2", { met:0.94, em:ec, emStr:0.25 }); // Steel Blade
+    } else if (w.id===3) {
+      drawPrim(PRIM.box,M4.trs(X,Y,Z-0.16,t,0,0,0.09,0.10,1.08),"#0f172a",{met:0.88});
+      drawPrim(PRIM.cyl,M4.trs(X,Y+0.095,Z-0.06,Math.PI/2+t,0,0,0.085,0.42,0.085),"#334155",{met:0.9});
+      drawPrim(PRIM.box,M4.trs(X,Y+0.02,Z-0.46,t,0,0,0.032,0.032,0.62),ec,{em:ec,emStr:1.2});
+    } else if (w.id===2) {
+      drawPrim(PRIM.box,M4.trs(X,Y,Z-0.10,t,0,0,0.16,0.14,0.66),"#1e293b",{met:0.82});
+      drawPrim(PRIM.box,M4.trs(X,Y-0.05,Z-0.28,t,0,0,0.10,0.08,0.28),"#7c4a21",{rough:0.55}); // Pump grip
+      drawPrim(PRIM.box,M4.trs(X,Y+0.072,Z-0.15,t,0,0,0.05,0.028,0.52),ec,{em:ec,emStr:1.1});
+    } else {
+      drawPrim(PRIM.box,M4.trs(X,Y,Z-0.12,t,0,0,0.11,0.13,0.78),"#1e293b",{met:0.80});
+      drawPrim(PRIM.box,M4.trs(X,Y+0.07,Z-0.18,t,0,0,0.05,0.028,0.60),ec,{em:ec,emStr:1.2});
+    }
+    if (p.muzzle>0 && !w.melee) drawPrim(PRIM.sphere,M4.trs(X,Y+0.04,Z-0.55,0,0,0,0.24,0.24,0.24),ec,{em:"#fff",emStr:1.8});
     curVP=prev;
   }
 
@@ -1787,18 +2084,27 @@
     }
 
     const lv=LEVELS[game.levelIdx], isSky=game.mode==="sky", p=game.player;
-    const bg=isSky?[0.16,0.34,0.62]:lv.sky, fog=isSky?[0.32,0.52,0.78]:lv.fog;
+    const isWH = !isSky && game.mode==="playing" && lv.floorType==="whitehouse";
+    const bg=isSky?[0.16,0.34,0.62]:(isWH?[0.48,0.66,0.90]:lv.sky), fog=isSky?[0.32,0.52,0.78]:(isWH?[0.68,0.78,0.92]:lv.fog);
     gl.clearColor(bg[0],bg[1],bg[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const sh=game.shakeT>0?Math.sin(game.time*48)*game.shakeT*0.18:0;
     const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ControlLeft||game.keys.ControlRight)&&game.mode==="playing"?1.12:1.02);
 
-    if (game.mode === "hq_hub") {
-      const upTop = p.y > 6;
+    if (game.mode === "hq_hub" || game.mode === "dialogue") {
+      const upTop = p.y > 6 && game.mode !== "dialogue";
       const bgH = upTop ? [0.18,0.25,0.40] : [0.09,0.14,0.22];
       const fogH = upTop ? [0.68,0.52,0.46] : [0.11,0.16,0.25];
       gl.clearColor(bgH[0],bgH[1],bgH[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      const cam=[p.x, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.04:0), p.z], d=getAimDir();
-      curVP=M4.mul(M4.persp(1.02,w/h,0.2,360),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
+      let cam=[p.x, p.y+p.eyeH+(p.onGround?Math.sin(p.bobT)*0.04:0), p.z], d=getAimDir();
+      let lookTgt=[cam[0]+d[0], cam[1]+d[1], cam[2]+d[2]];
+      if (game.mode === "dialogue") {
+        // Smooth in-world focus zoom right across CEO Dario's executive desk!
+        const b = game.darioCamBlend;
+        const fc = [42.0, 2.35, -18.8], ft = [42.0, 2.05, -26.0];
+        cam = [cam[0]+(fc[0]-cam[0])*b, cam[1]+(fc[1]-cam[1])*b, cam[2]+(fc[2]-cam[2])*b];
+        lookTgt = [lookTgt[0]+(ft[0]-lookTgt[0])*b, lookTgt[1]+(ft[1]-lookTgt[1])*b, lookTgt[2]+(ft[2]-lookTgt[2])*b];
+      }
+      curVP=M4.mul(M4.persp(game.mode==="dialogue"?0.76:1.02,w/h,0.2,360),M4.lookAt(cam,lookTgt,[0,1,0]));
       gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,upTop?0.62:0.64,upTop?0.58:0.66,upTop?0.62:0.74); gl.uniform3f(L.uFog,...fogH); gl.uniform1f(L.uFogD,upTop?0.0028:0.0046);
 
       // =========================================================================
@@ -1852,7 +2158,11 @@
         drawPrim(PRIM.box,M4.trs(gx,2.3,32,0,0,0,0.22,3.8,1.38),"#34d399",{em:"#34d399",emStr:0.6});
       }
       drawPrim(PRIM.box,M4.trs(0,4.7,32,0,0,0,14.2,0.55,1.4),"#38bdf8",{em:"#38bdf8",emStr:1.05});
-      drawPrim(PRIM.box,M4.trs(0,7.8,-43.0,0,0,0,16.5,6.8,0.5),"#fff",{tex:SIGN_TEX.claude_hq});
+      // CLEAN FRAMED STEEL ARCHWAY at base of stairs (z=-21.2) — sign NEVER clips through stairs!
+      for (const ax of [-8.8, 8.8]) drawPrim(PRIM.box,M4.trs(ax,5.6,-21.2,0,0,0,1.2,11.2,1.6),"#334155",{met:0.8});
+      drawPrim(PRIM.box,M4.trs(0,10.6,-21.2,0,0,0,18.8,1.2,1.8),"#27384d",{met:0.8});
+      drawPrim(PRIM.box,M4.trs(0,10.05,-20.3,0,0,0,17.2,0.26,0.22),"#38bdf8",{em:"#38bdf8",emStr:1.1});
+      drawPrim(PRIM.box,M4.trs(0,8.2,-20.4,0,0,0,13.6,3.4,0.45),"#fff",{tex:SIGN_TEX.claude_hq});
       // Lobby benches & potted plants
       for (const bx of [-14, 14]) {
         drawPrim(PRIM.box,M4.trs(bx,0.45,46,0,0,0,5.2,0.9,1.8),"#334155",{rough:0.6});
@@ -1944,29 +2254,75 @@
           drawPrim(PRIM.box, M4.trs(ox, 0.55, oz+1.45, 0,0,0, 1.0, 1.1, 1.0), "#1e293b");
         }
       }
-      // Armory / Gunsmith Vault (x=30..56, z=-10..+11)
+      // Armory / Gunsmith Vault (x=30..56, z=-10..+11) — Detailed crates & illuminated rack!
       drawPrim(PRIM.box,M4.trs(42,0.06,2,0,0,0,22,0.12,18),"#223144",{rough:0.6});
       drawPrim(PRIM.box,M4.trs(52,2.6,2,0,0,0,1.6,5.2,13.5),"#253548",{met:0.8});
-      for (let wi=0; wi<6; wi++) {
-        drawPrim(PRIM.box,M4.trs(50.9,2.7,-3.6+wi*1.45,0,0,0,0.45,0.42,1.15),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:1.05});
+      for (let wi=0; wi<WEAPON_DEFS.length; wi++) {
+        drawPrim(PRIM.box,M4.trs(50.9,2.8,-2.5+wi*2.2,0,0,0,0.45,0.44,1.35),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:1.05});
       }
       drawPrim(PRIM.box,M4.trs(42,0.72,2,0,0,0,5.2,1.44,2.4),"#1c2a3a",{met:0.75});
       drawPrim(PRIM.box,M4.trs(42,1.48,2,0,0,0,4.8,0.12,2.0),"#fbbf24",{em:"#fbbf24",emStr:0.9});
-      drawPrim(PRIM.box,M4.trs(36,0.65,-3.5,0,0,0,2.2,1.3,1.8),"#4d596b",{met:0.6});
-      drawPrim(PRIM.box,M4.trs(36,0.65, 7.5,0,0,0,2.2,1.3,1.8),"#3f5443",{met:0.6});
-
-      // Executive Glass-Front Office: CEO DARIO AMODEI (x=30..56, z=-42..-12)
-      drawPrim(PRIM.box, M4.trs(43, 0.08, -27, 0,0,0, 26, 0.16, 28), "#1d354f", { rough:0.6 });
-      drawPrim(PRIM.box, M4.trs(43, 0.17, -27, 0,0,0, 12, 0.04, 12), "#8c2d23", { rough:0.85 }); // Executive rug!
-      // Glass front wall + doorway + solid side wall
-      drawPrim(PRIM.box, M4.trs(30, 3.0, -34, 0,0,0, 0.25, 6.0, 14), "#7dd3fc", { em:"#38bdf8", emStr:0.35, alpha:0.16 });
-      drawPrim(PRIM.box, M4.trs(30, 6.0, -27, 0,0,0, 0.65, 0.55, 29), "#334155", { met:0.8 });
-      drawPrim(PRIM.box, M4.trs(43, 0.72, -23.0, 0,0,0, 6.2, 1.44, 1.9), "#3d2b1f", { rough:0.45 }); // Walnut desk
-      drawPrim(PRIM.box, M4.trs(43, 1.48, -23.0, 0,0,0, 5.6, 0.08, 1.4), "#d97757", { em:"#d97757", emStr:0.85 });
-      if (!game.metDario) {
-        drawPrim(PRIM.torus, M4.trs(42, 0.28 + Math.sin(game.time*3)*0.12, -19.8, Math.PI/2, 0, game.time*2.2, 2.2, 2.2, 1.2), "#fbbf24", { em:"#fbbf24", emStr:1.3 });
+      for (const [cx, cz, cc] of [[36,-3.5,"#4d596b"],[36,7.5,"#3f5443"]]) {
+        drawPrim(PRIM.box,M4.trs(cx,0.65,cz,0,0,0,2.2,1.3,1.8),cc,{met:0.6});
+        drawPrim(PRIM.box,M4.trs(cx,1.34,cz,0,0,0,2.3,0.16,1.9),"#1e293b",{met:0.8});
+        drawPrim(PRIM.box,M4.trs(cx,0.65,cz+0.92,0,0,0,0.65,0.22,0.08),"#fbbf24",{met:0.9});
       }
-      drawCustomModel("dario_amodei", 42, 0.16, -26.0, Math.atan2(p.x-42, p.z-(-26)), 1.40, 0, 0);
+
+      // LUXURY EXECUTIVE CORNER OFFICE: CEO DARIO AMODEI (x=30..56, z=-42..-12)
+      drawPrim(PRIM.box, M4.trs(43, 0.06, -27, 0,0,0, 26, 0.12, 28), "#7a593a", { rough:0.62 }); // Warm hardwood!
+      drawPrim(PRIM.box, M4.trs(42, 0.14, -25.5, 0,0,0, 14.5, 0.04, 13.5), "#1e3a5f", { rough:0.88 }); // Executive navy rug
+      drawPrim(PRIM.box, M4.trs(42, 0.15, -25.5, 0,0,0, 13.5, 0.04, 12.5), "#274a75", { rough:0.88 }); // Inner border
+      drawPrim(PRIM.box, M4.trs(42, 0.16, -25.5, 0,0,0, 11.8, 0.04, 10.8), "#1f3d63", { rough:0.88 });
+      // Cream plaster accent walls + VERTICAL WALNUT SLAT wall behind Dario!
+      drawPrim(PRIM.box, M4.trs(43, 5.5, -41.5, 0,0,0, 26, 11.0, 0.8), "#ded2c0", { rough:0.78 });
+      for (let sx = 32; sx <= 54; sx += 1.6) {
+        drawPrim(PRIM.box, M4.trs(sx, 5.5, -40.8, 0,0,0, 0.55, 10.6, 0.35), "#5c3d24", { rough:0.55 });
+      }
+      // Framed C.L.A.U.D.E. golden sun horizon painting above Dario!
+      drawPrim(PRIM.box, M4.trs(42, 5.6, -40.4, 0,0,0, 7.6, 3.8, 0.28), "#2c1e12", { rough:0.5 });
+      drawPrim(PRIM.box, M4.trs(42, 5.6, -40.25, 0,0,0, 6.8, 3.0, 0.14), "#1e3a5f", { rough:0.6 });
+      drawPrim(PRIM.box, M4.trs(42, 4.9, -40.18, 0,0,0, 6.8, 1.3, 0.10), "#d97757", { em:"#d97757", emStr:0.45 });
+      drawPrim(PRIM.sphere, M4.trs(42, 5.8, -40.15, 0,0,0, 1.5, 1.5, 0.2), "#fde68a", { em:"#fbbf24", emStr:0.8 });
+      // Glass front wall with crisp dark steel mullions & doorway!
+      drawPrim(PRIM.box, M4.trs(30, 3.0, -34, 0,0,0, 0.22, 6.0, 14), "#93c5fd", { em:"#38bdf8", emStr:0.25, alpha:0.15 });
+      for (const mz of [-40, -35.5, -31, -27]) drawPrim(PRIM.box, M4.trs(30, 3.0, mz, 0,0,0, 0.42, 6.0, 0.42), "#334155", { met:0.85 });
+      drawPrim(PRIM.box, M4.trs(30, 6.1, -27, 0,0,0, 0.65, 0.55, 29), "#334155", { met:0.8 });
+      // Warm glowing ceiling chandelier bars above Dario's desk
+      for (const lx of [38, 46]) drawPrim(PRIM.box, M4.trs(lx, 10.6, -26, 0,0,0, 1.2, 0.24, 9.5), "#fef3c7", { em:"#fde68a", emStr:1.0 });
+      // SCULPTED L-SHAPED EXECUTIVE WALNUT DESK + Pedestals + Monitors + Lamp + Coffee Mug!
+      drawPrim(PRIM.box, M4.trs(42, 1.38, -23.0, 0,0,0, 6.8, 0.22, 2.3), "#4a301e", { rough:0.42 }); // Main top
+      drawPrim(PRIM.box, M4.trs(42, 1.50, -23.0, 0,0,0, 6.4, 0.05, 1.9), "#1f2937", { rough:0.7 }); // Leather blotter
+      drawPrim(PRIM.box, M4.trs(39.4, 0.68, -23.0, 0,0,0, 1.4, 1.36, 2.1), "#3a2415", { rough:0.48 }); // Left drawer pedestal
+      drawPrim(PRIM.box, M4.trs(44.6, 0.68, -23.0, 0,0,0, 1.4, 1.36, 2.1), "#3a2415", { rough:0.48 }); // Right drawer pedestal
+      drawPrim(PRIM.box, M4.trs(44.8, 1.38, -25.2, 0,0,0, 2.0, 0.22, 3.8), "#4a301e", { rough:0.42 }); // L-return!
+      drawPrim(PRIM.box, M4.trs(42, 0.92, -22.0, 0,0,0, 4.2, 0.92, 0.25), "#5c3d24", { rough:0.45 }); // Modesty panel
+      drawPrim(PRIM.box, M4.trs(40.6, 1.95, -22.8, 0,-0.25,0, 1.65, 0.95, 0.10), "#0f172a", { met:0.75 }); // Monitor 1 frame
+      drawPrim(PRIM.box, M4.trs(40.6, 1.95, -22.88, 0,-0.25,0, 1.48, 0.78, 0.04), "#38bdf8", { em:"#38bdf8", emStr:0.95 });
+      drawPrim(PRIM.box, M4.trs(43.2, 1.72, -23.1, 0,0.2,0, 1.2, 0.10, 0.9), "#cbd5e1", { met:0.85 }); // Silver laptop
+      drawPrim(PRIM.cyl, M4.trs(39.3, 1.78, -23.4, 0,0,0, 0.18, 0.55, 0.18), "#d4af37", { met:0.88 }); // Desk lamp stem
+      drawPrim(PRIM.cyl, M4.trs(39.3, 2.18, -23.4, 0,0,0, 0.78, 0.50, 0.78), "#fde68a", { em:"#fbbf24", emStr:1.15 }); // Warm shade
+      drawPrim(PRIM.cyl, M4.trs(44.2, 1.62, -22.4, 0,0,0, 0.24, 0.30, 0.24), "#f8fafc", { rough:0.3 }); // Coffee mug!
+      // High-back leather CEO chair behind desk
+      drawPrim(PRIM.box, M4.trs(42, 0.85, -26.8, 0,0,0, 1.6, 0.28, 1.5), "#261812", { rough:0.55 });
+      drawPrim(PRIM.box, M4.trs(42, 1.85, -27.5, 0,0,0, 1.6, 1.9, 0.32), "#261812", { rough:0.55 });
+      // Visitor leather sofa + glass coffee table on East wall + 2 lush potted plants + stocked bookcase!
+      drawPrim(PRIM.box, M4.trs(52.5, 0.60, -24.0, 0,0,0, 2.4, 0.75, 7.6), "#4b2c20", { rough:0.6 });
+      drawPrim(PRIM.box, M4.trs(53.4, 1.35, -24.0, 0,0,0, 0.7, 1.35, 7.6), "#3b2218", { rough:0.6 });
+      drawPrim(PRIM.box, M4.trs(49.2, 0.52, -24.0, 0,0,0, 1.8, 0.14, 3.8), "#93c5fd", { em:"#38bdf8", emStr:0.25, alpha:0.42 });
+      for (const [plx, plz] of [[33.5, -38.5], [53.0, -37.5]]) {
+        drawPrim(PRIM.cyl, M4.trs(plx, 0.8, plz, 0,0,0, 1.6, 1.6, 1.6), "#d6d3d1", { rough:0.6 });
+        drawPrim(PRIM.sphere, M4.trs(plx, 2.6, plz, 0,0,0, 2.5, 2.9, 2.5), "#166534", { rough:0.85 });
+      }
+      // Detailed CEO bookshelf with colorful hardback books!
+      drawPrim(PRIM.box, M4.trs(36.0, 2.6, -40.2, 0,0,0, 5.2, 5.2, 1.1), "#3e2718", { rough:0.5 });
+      for (let sh = 0; sh < 4; sh++) {
+        drawPrim(PRIM.box, M4.trs(36.0, 0.9+sh*1.15, -39.7, 0,0,0, 4.6, 0.14, 0.8), "#5c3d24", { rough:0.5 });
+        for (let bi = 0; bi < 7; bi++) {
+          const bc = ["#dc2626","#2563eb","#16a34a","#d97706","#7c3aed","#e2e8f0","#0891b2"][(bi+sh*2)%7];
+          drawPrim(PRIM.box, M4.trs(34.2+bi*0.62, 1.28+sh*1.15, -39.65, 0,0,0, 0.40, 0.62+(bi%2)*0.14, 0.55), bc, { rough:0.7 });
+        }
+      }
+      drawCustomModel("dario_amodei", 42, 0.16, -25.4, Math.atan2((game.mode==="dialogue"?42:p.x)-42, (game.mode==="dialogue"?-18:p.z)-(-25.4)), 1.40, 0, 0);
 
       // =========================================================================
       // ZONE E: COZY ENCLOSED JOE BIDEN BEDROOM (x=34..56, z=35..53)!
@@ -1987,9 +2343,11 @@
         drawPrim(PRIM.box, M4.trs(wx, 0.25, wz, 0,0,0, sx+0.12, 0.5, sz+0.12), "#5c4028", { rough:0.6 }); // Wood baseboard
       }
       drawPrim(PRIM.box, M4.trs(34, 5.1, 44, 0,0,0, 0.9, 1.8, 6.6), "#d4c3aa", { rough:0.8 }); // Door header
-      // Bedroom framed painting above headboard + cozy warm ceiling lamp
-      drawPrim(PRIM.box, M4.trs(55.6, 3.8, 44, 0,0,0, 0.2, 2.2, 4.4), "#4a3321", { rough:0.5 });
-      drawPrim(PRIM.box, M4.trs(55.45, 3.8, 44, 0,0,0, 0.14, 1.75, 3.9), "#5fa8d3", { rough:0.6 });
+      // Bedroom framed painting (real painted sunset ocean landscape!) + cozy warm ceiling lamp
+      drawPrim(PRIM.box, M4.trs(55.6, 3.8, 44, 0,0,0, 0.22, 2.5, 4.8), "#3e2718", { rough:0.48 });
+      drawPrim(PRIM.box, M4.trs(55.44, 4.15, 44, 0,0,0, 0.12, 1.2, 4.2), "#f59e0b", { em:"#fbbf24", emStr:0.25 }); // Sunset sky
+      drawPrim(PRIM.box, M4.trs(55.44, 3.35, 44, 0,0,0, 0.12, 0.85, 4.2), "#1d4ed8", { rough:0.5 }); // Ocean
+      drawPrim(PRIM.sphere, M4.trs(55.38, 4.05, 44.6, 0,0,0, 0.18, 0.62, 0.62), "#fef08a", { em:"#fde047", emStr:0.9 }); // Sun!
       drawPrim(PRIM.cyl, M4.trs(44, 6.0, 44, 0,0,0, 2.8, 0.25, 2.8), "#fef3c7", { em:"#fde68a", emStr:1.0 });
       // Full Handcrafted Queen Bed (center x=45.6, z=44, headboard against x=49.8!)
       drawPrim(PRIM.box, M4.trs(45.6, 0.34, 44, 0,0,0, 8.2, 0.48, 5.6), "#4b3220", { rough:0.5 }); // Bedframe base
@@ -2008,7 +2366,10 @@
       // Two matching wooden nightstands flanking bed + glowing warm lamp + mini ice cream bowl!
       for (const nz of [39.9, 48.1]) {
         drawPrim(PRIM.box, M4.trs(48.4, 0.65, nz, 0,0,0, 1.9, 1.3, 1.9), "#4b3220", { rough:0.5 });
-        drawPrim(PRIM.box, M4.trs(47.4, 0.85, nz, 0,0,0, 0.16, 0.12, 0.55), "#d4af37", { met:0.85 }); // Drawer pull
+        drawPrim(PRIM.box, M4.trs(47.42, 0.96, nz, 0,0,0, 0.14, 0.34, 1.5), "#5c3d24", { rough:0.5 }); // Top drawer face
+        drawPrim(PRIM.box, M4.trs(47.42, 0.48, nz, 0,0,0, 0.14, 0.34, 1.5), "#5c3d24", { rough:0.5 }); // Bottom drawer face
+        drawPrim(PRIM.sphere, M4.trs(47.30, 0.96, nz, 0,0,0, 0.16, 0.16, 0.16), "#d4af37", { met:0.9 }); // Brass knob
+        drawPrim(PRIM.sphere, M4.trs(47.30, 0.48, nz, 0,0,0, 0.16, 0.16, 0.16), "#d4af37", { met:0.9 });
       }
       // Lamp on north nightstand (z=39.9)
       drawPrim(PRIM.cyl, M4.trs(48.4, 1.55, 39.9, 0,0,0, 0.28, 0.55, 0.28), "#d4af37", { met:0.8 });
@@ -2016,14 +2377,39 @@
       // Spare ice cream bowl on south nightstand (z=48.1)
       drawPrim(PRIM.cyl, M4.trs(48.4, 1.44, 48.1, 0,0,0, 0.65, 0.28, 0.65), "#e0f2fe", { rough:0.35 });
       drawPrim(PRIM.sphere, M4.trs(48.4, 1.66, 48.1, 0,0,0, 0.42, 0.36, 0.42), "#6ee7b7", { rough:0.7 }); // Mint chip scoop!
-      // Cozy armchair + side bookshelf
-      drawPrim(PRIM.box, M4.trs(39.0, 0.55, 50.0, 0,0,0, 2.4, 1.1, 2.2), "#335c67", { rough:0.85 });
-      drawPrim(PRIM.box, M4.trs(39.0, 1.25, 50.9, 0,0,0, 2.4, 1.4, 0.5), "#264653", { rough:0.85 });
-      drawPrim(PRIM.box, M4.trs(44.5, 2.1, 36.2, 0,0,0, 5.2, 4.2, 1.2), "#4b3220", { rough:0.55 });
-      // Ground Joe Biden FLUSH on the mattress (back sits at z=-0.25 -> after rx=-PI/2, y'=-0.25*1.25=-0.31 -> y=1.04+0.31-0.03=1.32)!
+      // Detailed Cozy Armchair (seat cushion, armrests, wood legs, angled backrest!)
+      drawPrim(PRIM.box, M4.trs(39.0, 0.52, 50.0, 0,0,0, 2.1, 0.48, 2.0), "#335c67", { rough:0.85 });
+      drawPrim(PRIM.box, M4.trs(39.0, 0.82, 50.0, 0,0,0, 1.85, 0.24, 1.75), "#457b88", { rough:0.88 });
+      drawPrim(PRIM.box, M4.trs(39.0, 1.28, 50.9, 0,0,0, 2.2, 1.35, 0.52), "#264653", { rough:0.85 });
+      for (const sx of [-1.05, 1.05]) drawPrim(PRIM.box, M4.trs(39.0+sx, 0.88, 50.0, 0,0,0, 0.38, 0.68, 2.05), "#264653", { rough:0.85 });
+      for (const lx of [-0.9, 0.9]) for (const lz of [-0.8, 0.8]) drawPrim(PRIM.cyl, M4.trs(39.0+lx, 0.16, 50.0+lz, 0,0,0, 0.18, 0.32, 0.18), "#3e2718", { rough:0.5 });
+      // DETAILED CARVED WALNUT BOOKCASE (NO plain brown box anymore!)
+      drawPrim(PRIM.box, M4.trs(44.5, 2.25, 35.85, 0,0,0, 5.4, 4.5, 0.26), "#2c1c12", { rough:0.55 }); // Dark recessed back panel
+      drawPrim(PRIM.box, M4.trs(41.8, 2.25, 36.25, 0,0,0, 0.38, 4.5, 1.1), "#5c3d24", { rough:0.48 }); // Left carved stile
+      drawPrim(PRIM.box, M4.trs(47.2, 2.25, 36.25, 0,0,0, 0.38, 4.5, 1.1), "#5c3d24", { rough:0.48 }); // Right carved stile
+      drawPrim(PRIM.box, M4.trs(44.5, 4.62, 36.32, 0,0,0, 6.0, 0.32, 1.3), "#4a301e", { rough:0.45 }); // Crown molding
+      drawPrim(PRIM.box, M4.trs(44.5, 0.18, 36.30, 0,0,0, 5.8, 0.36, 1.24), "#4a301e", { rough:0.48 }); // Plinth base
+      for (let sh = 0; sh < 4; sh++) {
+        const sy = 0.65 + sh * 0.98;
+        drawPrim(PRIM.box, M4.trs(44.5, sy, 36.25, 0,0,0, 5.1, 0.14, 0.98), "#6e492c", { rough:0.5 });
+        for (let bi = 0; bi < 7; bi++) {
+          if (sh === 2 && bi === 5) { // Cute golden globe on shelf 3!
+            drawPrim(PRIM.sphere, M4.trs(42.55+bi*0.64, sy+0.36, 36.28, 0,0,0, 0.44, 0.44, 0.44), "#2563eb", { met:0.35 });
+            drawPrim(PRIM.cyl, M4.trs(42.55+bi*0.64, sy+0.12, 36.28, 0,0,0, 0.24, 0.14, 0.24), "#d4af37", { met:0.9 });
+            continue;
+          }
+          const bc = ["#b91c1c","#1d4ed8","#15803d","#b45309","#6d28d9","#f1f5f9","#0f766e"][(bi+sh*3)%7];
+          const bh = 0.50 + ((bi*3+sh)%3)*0.11;
+          drawPrim(PRIM.box, M4.trs(42.55+bi*0.64, sy+0.07+bh*0.5, 36.26, 0,0,0, 0.34, bh, 0.58), bc, { rough:0.68 });
+        }
+      }
+      // Ground Joe Biden FLUSH on mattress — sits upright when woken by [E] or bed-jump!
       if (game.trophies.has("JOE BIDEN SAVED") && MODELS.joe_biden_pj) {
-        // Place rotated flat along X axis (head at pillow x=48.2, feet toward x=45.6, yaw=-PI/2)!
-        drawCustomModel("joe_biden_pj", 46.2, 1.32, 44.0, -Math.PI/2, 1.22, 0, 0, -Math.PI/2);
+        if (game.joeAwakeTimer > 0) {
+          drawCustomModel("joe_biden_pj", 46.2, 1.04, 44.0, Math.atan2(p.x-46.2, p.z-44.0), 1.22, 0, 0, 0);
+        } else {
+          drawCustomModel("joe_biden_pj", 46.2, 1.32, 44.0, -Math.PI/2, 1.22, 0, 0, -Math.PI/2);
+        }
       }
 
       // SOLDIERS & SECURITY GUARDS ON PATROL (Underground + Hangar!)
@@ -2082,10 +2468,10 @@
       } else {
         drawPrim(PRIM.box, M4.trs(0, 14.0, -82, 0,0,0, 2.8, 1.5, 9.6), "#cbd5e1", { met:0.9 });
       }
-      // Jensen's Stolen Emerald Helicopter parked east of runway!
-      drawPrim(PRIM.box, M4.trs(40, 13.8, -110, 0,0,0, 3.2, 2.2, 6.6), "#131c18", { met:0.9 });
-      drawPrim(PRIM.box, M4.trs(40, 14.0, -107.8, 0,0,0, 2.8, 1.2, 2.4), "#76e63c", { em:"#76e63c", emStr:0.85 });
-      drawPrim(PRIM.box, M4.trs(40, 15.6, -110, 0, game.time*16, 0, 11.4, 0.18, 0.55), "#76e63c", { em:"#76e63c", emStr:1.0 });
+      // Sikorsky CH-53E Super Stallion — ONLY appears in Hangar 01 AFTER defeating Mr. Affairs!
+      if (game.completed.has(5)) {
+        drawCH53E(40, 12.0, -110, -0.4, 1.85, true);
+      }
       // Air Traffic Control Tower (42m tall!) + Dual Radomes + Fuel Truck
       drawPrim(PRIM.box, M4.trs(58, 30, -134, 0,0,0, 7.6, 36, 7.6), "#3a4c61", { met:0.5 });
       drawPrim(PRIM.cyl, M4.trs(58, 49.5, -134, 0,0,0, 14.5, 5.2, 14.5), "#38bdf8", { em:"#38bdf8", emStr:0.65 });
@@ -2193,8 +2579,20 @@
         drawPrim(PRIM.box,M4.trs(wx,wh*0.5,wz,0,0,0,sx,wh,sz),lv.wallColor,{rough:0.72});
         drawPrim(PRIM.box,M4.trs(wx,wh+0.15,wz,0,0,0,sx+0.1,0.3,sz+0.1),lv.accentColor,{em:lv.accentColor,emStr:0.75});
       }
-      if(!game.door1Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z+0.65,0,0,0,W*1.6,0.45,0.2),"#38bdf8",{em:"#38bdf8",emStr:1.2});}
-      if(!game.door2Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z+0.65,0,0,0,W*1.6,0.45,0.2),"#fbbf24",{em:"#fbbf24",emStr:1.2});}
+      // White House Sector 2 uses realistic wrought-iron gate (z=74) & open glass doors (z=12) instead of dark blast slabs!
+      if (lv.floorType === "whitehouse") {
+        if (!game.door1Open) {
+          for (let bx = -11; bx <= 11; bx += 2.2) drawPrim(PRIM.cyl, M4.trs(bx, 2.2, lv.door1Z, 0,0,0, 0.18, 4.4, 0.18), "#111827", { met:0.85 });
+          drawPrim(PRIM.box, M4.trs(0, 4.4, lv.door1Z, 0,0,0, 24, 0.35, 0.35), "#fbbf24", { em:"#fbbf24", emStr:0.9 });
+        }
+        if (!game.door2Open) {
+          drawPrim(PRIM.box, M4.trs(0, 3.6, lv.door2Z, 0,0,0, 14, 7.2, 0.35), "#bae6fd", { em:"#38bdf8", emStr:0.45, alpha:0.25 });
+          drawPrim(PRIM.box, M4.trs(0, 7.2, lv.door2Z, 0,0,0, 14.6, 0.45, 0.5), "#fbbf24", { em:"#fbbf24", emStr:0.85 });
+        }
+      } else {
+        if(!game.door1Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door1Z+0.65,0,0,0,W*1.6,0.45,0.2),"#38bdf8",{em:"#38bdf8",emStr:1.2});}
+        if(!game.door2Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door2Z+0.65,0,0,0,W*1.6,0.45,0.2),"#fbbf24",{em:"#fbbf24",emStr:1.2});}
+      }
       if(!game.door3Open){drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z,0,0,0,W*2-1,8,1.2),"#1c2532",{met:0.85});drawPrim(PRIM.box,M4.trs(0,4.0,lv.door3Z+0.65,0,0,0,W*1.6,0.45,0.2),"#f43f5e",{em:"#f43f5e",emStr:1.2});}
       for(const pr of game.props){const m=pr.kind==="cyl"?PRIM.cyl:(pr.kind==="sphere"?PRIM.sphere:(pr.kind==="torus"?PRIM.torus:PRIM.box));drawPrim(m,M4.trs(pr.x,pr.y,pr.z,pr.kind==="torus"?Math.PI/2:0,pr.spin?game.time*0.7:0,0,pr.w,pr.h,pr.d),pr.col,{tex:pr.tex,met:pr.met||0.2,em:pr.em,emStr:pr.emStr||0.85});}
       for(const af of game.ambientFlyers){const x=Math.cos(af.ang)*af.r,z=Math.sin(af.ang)*af.r-14,yaw=-af.ang;if(af.kind==="tesla"){drawPrim(PRIM.box,M4.trs(x,af.y,z,0,yaw,0,2.0,0.68,4.0),"#e2e8f0",{met:0.9});drawPrim(PRIM.box,M4.trs(x,af.y-0.42,z,0,yaw,0,1.4,0.16,2.2),"#22d3ee",{em:"#22d3ee",emStr:1.1});}else{drawPrim(PRIM.cyl,M4.trs(x,af.y,z,0,game.time*2,0,4.4,0.5,4.4),"#94a3b8",{met:0.9});drawPrim(PRIM.sphere,M4.trs(x,af.y+0.55,z,0,0,0,1.9,1.0,1.9),"#22d3ee",{em:"#22d3ee",emStr:0.9});}}
@@ -2221,16 +2619,11 @@
       }
       if(game.boss){const b=game.boss;if(b.enraged)drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,2.9,2.9,2.9),b.color,{em:b.color,emStr:1.3});drawCustomModel(b.key,b.x,0,b.z,b.yaw,b.scale,b.flash>0?0.75:0,Math.sin(game.time*2.5)*0.05);}
       if(game.deathStatue) drawCustomModel(game.deathStatue.key,game.deathStatue.x,0,game.deathStatue.z,game.deathStatue.yaw,game.deathStatue.scale,0,0);
-      // Jensen's Helicopter on Sector 6 Floor 101 Rooftop Penthouse!
+      // Sikorsky CH-53E Super Stallion escape helicopter on Sector 6 Floor 101 Rooftop!
       if (game.heliEscape && game.heliEscape.active) {
         const hx=game.heliEscape.x, hz=game.heliEscape.z;
-        drawPrim(PRIM.torus, M4.trs(hx, 0.16, hz, Math.PI/2, 0, 0, 6.2, 6.2, 1.0), "#76e63c", { em:"#76e63c", emStr:1.1 });
-        drawPrim(PRIM.box, M4.trs(hx, 2.1, hz, 0, 0, 0, 3.2, 2.2, 6.6), "#131c18", { met:0.9 });
-        drawPrim(PRIM.box, M4.trs(hx, 2.3, hz+2.2, 0, 0, 0, 2.8, 1.2, 2.4), "#76e63c", { em:"#76e63c", emStr:0.85 });
-        drawPrim(PRIM.box, M4.trs(hx, 2.2, hz-5.6, 0, 0, 0, 0.75, 0.85, 6.0), "#131c18", { met:0.88 });
-        drawPrim(PRIM.cyl, M4.trs(hx, 3.6, hz, 0, 0, 0, 0.45, 0.8, 0.45), "#334155", { met:0.9 });
-        drawPrim(PRIM.box, M4.trs(hx, 4.05, hz, 0, game.time*18, 0, 12.2, 0.18, 0.55), "#76e63c", { em:"#76e63c", emStr:1.0 });
-        drawPrim(PRIM.box, M4.trs(hx, 4.05, hz, 0, game.time*18+Math.PI/2, 0, 12.2, 0.18, 0.55), "#1c222b", { met:0.9 });
+        drawPrim(PRIM.torus, M4.trs(hx, 0.16, hz, Math.PI/2, 0, 0, 7.6, 7.6, 1.0), "#76e63c", { em:"#76e63c", emStr:1.1 });
+        drawCH53E(hx, 0.0, hz, Math.PI*0.2, 1.75, true);
       }
       for(const sw of game.shockwaves) drawPrim(PRIM.torus,M4.trs(sw.x,0.32,sw.z,Math.PI/2,0,0,sw.r,sw.r,2.6),sw.col,{em:sw.col,emStr:1.2});
       for(const g of game.goons) {
@@ -2242,7 +2635,7 @@
           drawPrim(PRIM.torus, M4.trs(g.x, 0.14, g.z, Math.PI/2, 0, game.time*1.2, dr, dr, 0.9), rc, { em:rc, emStr:0.95 });
         }
       }
-      for(const pk of game.pickups){const y=pk.y+Math.sin(game.time*4+pk.x)*0.15,c=pk.kind==="token"?"#38bdf8":(pk.kind==="medkit"?"#10b981":(pk.kind==="battery"?"#fbbf24":pk.col));drawPrim(pk.kind==="token"?PRIM.sphere:PRIM.box,M4.trs(pk.x,y,pk.z,0,game.time*2,0,0.65,0.45,0.65),c,{em:c,emStr:1.0});}
+      for(const pk of game.pickups){const y=pk.y+Math.sin(game.time*4+pk.x)*0.15,c=pk.kind==="token"?"#38bdf8":(pk.kind==="medkit"?"#10b981":(pk.kind==="ammo"?"#f59e0b":(pk.kind==="shield"?"#a855f7":(pk.kind==="battery"?"#fbbf24":pk.col))));drawPrim(pk.kind==="token"?PRIM.sphere:PRIM.box,M4.trs(pk.x,y,pk.z,0,game.time*2,0,pk.kind==="ammo"?0.85:0.65,0.48,pk.kind==="ammo"?0.62:0.65),c,{em:c,emStr:1.0});}
     }
     for(const pr of game.projectiles) drawPrim(PRIM.sphere,M4.trs(pr.x,pr.y,pr.z,0,0,0,pr.r*2,pr.r*2,pr.r*2),pr.col,{em:pr.col,emStr:1.4});
     for(const bm of game.beams){const mx=(bm.x0+bm.x1)/2,my=(bm.y0+bm.y1)/2,mz=(bm.z0+bm.z1)/2,dx=bm.x1-bm.x0,dy=bm.y1-bm.y0,dz=bm.z1-bm.z0,l=Math.hypot(dx,dy,dz);drawPrim(PRIM.box,M4.trs(mx,my,mz,-Math.asin(clamp(dy/(l||1),-1,1)),Math.atan2(dx,dz),0,0.22,0.22,l),bm.col,{em:bm.col,emStr:1.6});}
@@ -2309,26 +2702,32 @@
 
     // Crisp Floating Enemy Labels + HQ Jail Cell Nameplates!
     const glLayer = document.getElementById("goonLabelLayer"); glLayer.innerHTML = "";
-    if (game.mode === "hq_hub") {
-      const hqTags = [
-        { x:42, y:3.6, z:-26.0, maxD:95, name:"CEO DARIO AMODEI", sub:game.metDario?"[E] GUNSMITH & ARMORY":"[E] MEET FOR BRIEFING!", col:game.metDario?"#38bdf8":"#fbbf24" },
-        { x:42, y:3.3, z:2.0, maxD:58, name:"ARMORY & GUNSMITH", sub:"[E] MOD 3-GUN LOADOUT", col:"#fbbf24" },
-        { x:0, y:18.6, z:-82, maxD:140, name:"GULFSTREAM G650 JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
-        { x:58, y:56.0, z:-134, maxD:170, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" },
+    if (game.mode === "hq_hub" || game.mode === "dialogue") {
+      const hqTags = game.mode === "dialogue" ? [] : [
+        { x:42, y:3.8, z:-25.4, maxD:90, name:"CEO DARIO AMODEI", sub:game.metDario?"[E] TALK TO DARIO":"[E] MEET FOR BRIEFING!", col:game.metDario?"#38bdf8":"#fbbf24" },
+        { x:42, y:3.3, z:2.0, maxD:58, name:"ARMORY & GUNSMITH", sub:"[E] UPGRADE KNIFE & 3 GUNS", col:"#fbbf24" },
         { x:-12, y:3.4, z:16, maxD:46, name:"ELEVATOR", sub:"[E] UP TO HANGAR 01", col:"#22d3ee" },
         { x:-28, y:3.2, z:6, maxD:40, name:"CONTAINMENT JAIL", sub:`${game.completed.size}/6 CAPTURED`, col:"#fb7185" },
       ];
+      // ONLY show topside airbase tags when the player is actually topside (p.y > 6)!
+      if (p.y > 6 && game.mode !== "dialogue") {
+        hqTags.push({ x:0, y:18.6, z:-82, maxD:140, name:"GULFSTREAM G650 JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" });
+        hqTags.push({ x:58, y:56.0, z:-134, maxD:170, name:"CONTROL TOWER", sub:"AIRSPACE RADAR ONLINE", col:"#38bdf8" });
+        if (game.completed.has(5)) hqTags.push({ x:40, y:19.0, z:-110, maxD:120, name:"CH-53E SUPER STALLION", sub:"UNLOCKED FROM MR. AFFAIRS ✓", col:"#76e63c" });
+      }
       // Distance-culled individual jail cell nameplates (d < 26m) so labels NEVER pile up!
-      for (let i=0; i<6; i++) {
-        const caught = game.completed.has(i), cz = 34 - i*11.5;
-        hqTags.push({ x:-46.0, y:5.2, z:cz, maxD:26, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
+      if (p.y < 6 && game.mode !== "dialogue") {
+        for (let i=0; i<6; i++) {
+          const caught = game.completed.has(i), cz = 34 - i*11.5;
+          hqTags.push({ x:-46.0, y:5.2, z:cz, maxD:26, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
+        }
+        if (game.trophies.has("JOE BIDEN SAVED")) {
+          hqTags.push({ x:46.2, y:3.1, z:44.0, maxD:34, name:"JOE BIDEN", sub:game.joeAwakeTimer>0?"AWAKE!":"Zzz… ([E] Wake · Don't Jump!)", col:"#93c5fd" });
+        } else {
+          hqTags.push({ x:44.0, y:3.2, z:44.0, maxD:32, name:"GUEST BEDROOM", sub:"RESERVED FOR JOE BIDEN", col:"#cbd5e1" });
+        }
+        if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-46.0, y:3.4, z:34 - 1*11.5 + 2.4, maxD:22, name:"PALM BEACH PETE", sub:"\"Just a chill dude from Florida!\"", col:"#fbbf24" });
       }
-      if (game.trophies.has("JOE BIDEN SAVED")) {
-        hqTags.push({ x:46.2, y:2.9, z:44.0, maxD:34, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
-      } else {
-        hqTags.push({ x:44.0, y:3.2, z:44.0, maxD:32, name:"GUEST BEDROOM", sub:"RESERVED FOR JOE BIDEN", col:"#cbd5e1" });
-      }
-      if (game.trophies.has("PALM BEACH PETE")) hqTags.push({ x:-46.0, y:3.4, z:34 - 1*11.5 + 2.4, maxD:22, name:"PALM BEACH PETE", sub:"\"Just a chill dude from Florida!\"", col:"#fbbf24" });
       for (const t of hqTags) {
         if (Math.hypot(t.x - p.x, t.z - p.z) > (t.maxD || 50)) continue;
         const s = M4.project(curVP, t.x, t.y, t.z, window.innerWidth, window.innerHeight); if (!s) continue;
@@ -2336,6 +2735,37 @@
         tag.style.left=`${s[0]}px`; tag.style.top=`${s[1]}px`;
         tag.innerHTML=`<div class="g-tag-name">${t.name}</div><div class="g-tag-type" style="color:${t.col}">${t.sub}</div>`;
         glLayer.appendChild(tag);
+      }
+    }
+    // White House Palm Beach Pete VIP Sunroom & Golden Key markers so players never miss it!
+    if (game.mode === "playing" && game.peteQuest && !game.peteQuest.escorted && game.door2Open) {
+      const pq = game.peteQuest;
+      const pts = [];
+      if (!pq.hasKey) pts.push({ x:pq.keyX, y:2.2, z:pq.keyZ, name:"🔑 PALM BEACH KEY", sub:"Walk over to grab!", col:"#fbbf24" });
+      if (!pq.unlocked) pts.push({ x:pq.roomX, y:5.9, z:pq.roomZ+5.0, name:"🌴 VIP SUNROOM", sub:pq.hasKey?"[E] UNLOCK DOOR!":"Find Golden Key first!", col:"#fde047" });
+      for (const pt of pts) {
+        const s = M4.project(curVP, pt.x, pt.y, pt.z, window.innerWidth, window.innerHeight); if (!s) continue;
+        const tag = document.createElement("div"); tag.className="g-tag";
+        tag.style.left=`${s[0]}px`; tag.style.top=`${s[1]}px`;
+        tag.innerHTML=`<div class="g-tag-name">${pt.name}</div><div class="g-tag-type" style="color:${pt.col}">${pt.sub}</div>`;
+        glLayer.appendChild(tag);
+      }
+    }
+    // Render 3D-Anchored Floating Speech Bubbles (Dario, Sinister 6 Bosses, Joe Biden, Pete!)
+    const sbLayer = document.getElementById("speechBubbleLayer");
+    if (sbLayer) {
+      sbLayer.innerHTML = "";
+      for (const bb of game.bubbles) {
+        const s = M4.project(curVP, bb.x, bb.y, bb.z, window.innerWidth, window.innerHeight);
+        if (!s) continue;
+        const bx = clamp(s[0], 150, window.innerWidth - 150);
+        const by = clamp(s[1], 110, window.innerHeight - 130);
+        const div = document.createElement("div");
+        div.className = "speech-bubble" + (bb.kind==="boss"?" sb-boss":(bb.kind==="joe"?" sb-joe":(bb.kind==="dario"?" sb-dario":"")));
+        div.style.left = `${bx}px`; div.style.top = `${by}px`;
+        div.style.opacity = String(clamp(bb.t / 0.6, 0, 1));
+        div.innerHTML = `<div class="sb-speaker">${bb.speaker}</div><div>${bb.text}</div>`;
+        sbLayer.appendChild(div);
       }
     }
     if (game.mode==="playing" && !p.scoped) {
@@ -2360,30 +2790,92 @@
     drawRadar();
   }
 
+  const PACK_META = {
+    medkit:  { label: "MEDKIT",  short: "MEDKIT", col: "#34d399", cnt: () => game.player.medkits },
+    ammo:    { label: "AMMO PK", short: "AMMO",   col: "#f59e0b", cnt: () => game.player.ammoPacks },
+    battery: { label: "BATTERY", short: "BATT",   col: "#38bdf8", cnt: () => game.player.batteries },
+    shield:  { label: "SHIELD",  short: "SHIELD", col: "#a855f7", cnt: () => game.player.shields },
+  };
+  function usePackItem(kind) {
+    const p = game.player;
+    if (kind==="medkit" && p.medkits>0) { p.medkits--; p.hp=Math.min(p.maxHp,p.hp+60); SFX.pickup(); showToast("+60 HP (MEDKIT)", 1.0); }
+    else if (kind==="ammo" && p.ammoPacks>0) { p.ammoPacks--; grantAmmoDrop(1.2); SFX.reload(); showToast("+RESERVE AMMO ALL GUNS!", 1.2); }
+    else if (kind==="battery" && p.batteries>0) { p.batteries--; p.tokens=Math.min(p.maxTokens,p.tokens+260); SFX.pickup(); showToast("+260 TOKENS!", 1.0); }
+    else if (kind==="shield" && p.shields>0) { p.shields--; p.shieldTimer=6; SFX.ring(); showToast("SHIELD ACTIVE (6s)", 1.2); }
+    else { showToast(`NO ${kind.toUpperCase()} LEFT!`, 0.9); return false; }
+    saveProgress(); renderWeaponBar(); return true;
+  }
+
   function renderWeaponBar() {
     const bar = document.getElementById("weaponBar"); bar.innerHTML = "";
-    game.loadout.forEach((wId, si) => {
-      const st = getWeaponStats(wId);
+    const p = game.player;
+    // Slots [1]–[4]: Knife + 3 Guns
+    for (let si = 0; si < 4; si++) {
+      const wId = game.loadout[si], st = getWeaponStats(wId);
       const d = document.createElement("div");
-      d.className = "w-slot" + (game.player.slotIdx===si?" active":"") + (game.player.droppedInSlot[si]?" dropped":"");
-      d.innerHTML = `<div class="w-key">[${si+1}] ${st.mod.elem}</div><div class="w-name">${st.w.short}</div><div class="w-meta">${st.effDmg}DMG • ${st.cost}T</div>`;
+      d.className = "w-slot" + (p.slotIdx===si?" active":"") + (p.droppedInSlot[si]?" dropped":"");
+      const metaStr = st.w.melee ? "∞ MELEE" : `${p.mag[wId]}/${p.reserve[wId]}`;
+      d.innerHTML = `<div class="w-key">[${si+1}] ${st.mod.elem}</div><div class="w-name">${st.w.short}</div><div class="w-meta">${metaStr}</div>`;
       bar.appendChild(d);
-    });
+    }
+    // Slots [5]–[6]: Empty for loot / assigned consumables!
+    for (let pi = 0; pi < 2; pi++) {
+      const kind = game.packSlots[pi];
+      const d = document.createElement("div");
+      if (!kind) {
+        d.className = "w-slot empty";
+        d.innerHTML = `<div class="w-key">[${5+pi}]</div><div class="w-name" style="color:var(--muted)">EMPTY</div><div class="w-meta">[E] Pack</div>`;
+      } else {
+        const pm = PACK_META[kind];
+        d.className = "w-slot";
+        d.innerHTML = `<div class="w-key" style="color:${pm.col}">[${5+pi}] PACK</div><div class="w-name">${pm.short}</div><div class="w-meta">×${pm.cnt()}</div>`;
+      }
+      bar.appendChild(d);
+    }
+  }
+
+  function startDarioFocus() {
+    game.mode = "dialogue"; game.metDario = true; game.darioSlide = 0; game.darioCamBlend = 0;
+    unlockPointer();
+    document.getElementById("interactPrompt").classList.add("hidden");
+    document.getElementById("darioFocusControls").classList.remove("hidden");
+    document.getElementById("darioProg").textContent = `1 / ${DARIO_OFFICE_LINES.length}`;
+    addSpeechBubble(42.0, 3.65, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[0], "dario", 999);
+    saveProgress();
+  }
+  function closeDarioFocus() {
+    game.bubbles = game.bubbles.filter(b => b.kind !== "dario");
+    document.getElementById("darioFocusControls").classList.add("hidden");
+    game.mode = "hq_hub"; lockPointer();
   }
 
   function openInventory() {
-    if (game.mode!=="playing" && game.mode!=="sky") return;
+    if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="hq_hub") return;
     game.prevMode=game.mode; game.mode="inv"; game.player.scoped=false;
     document.getElementById("scopeOverlay").classList.add("hidden"); unlockPointer();
     const wDiv=document.getElementById("invWeapons"); wDiv.innerHTML="";
-    game.loadout.forEach((wId, si) => {
-      const st = getWeaponStats(wId), eq = game.player.slotIdx===si, drop = game.player.droppedInSlot[si];
+    for (let si=0; si<4; si++) {
+      const wId = game.loadout[si], st = getWeaponStats(wId), eq = game.player.slotIdx===si, drop = game.player.droppedInSlot[si];
+      const ammoStr = st.w.melee ? "∞ MELEE" : `${game.player.mag[wId]} / ${game.player.reserve[wId]} ammo`;
       const r=document.createElement("div"); r.className="inv-row"+(eq?" eq":"");
-      r.innerHTML=`<div><div style="font-weight:800;color:${drop?'#64748b':st.w.color}">[${si+1}] ${st.w.name} (${st.mod.elem})${drop?' (Dropped)':''}</div><div style="font-size:11px;color:var(--muted)">Barrel Lv${st.mod.barrel} · Core Lv${st.mod.core} · ${st.effDmg} DMG vs current sector</div></div>`;
+      r.innerHTML=`<div><div style="font-weight:800;color:${drop?'#64748b':st.w.color}">[${si+1}] ${st.w.name} (${st.mod.elem})${drop?' (Dropped)':''}</div><div style="font-size:11px;color:var(--muted)">Lv${st.mod.barrel}/${st.mod.core} · ${st.effDmg} DMG · ${ammoStr}</div></div>`;
       if (!drop) { const b=document.createElement("button"); b.className="btn btn-sm "+(eq?"btn-primary":"btn-secondary"); b.textContent=eq?"ACTIVE":"EQUIP"; b.addEventListener("click",()=>{game.player.slotIdx=si;renderWeaponBar();openInventory();}); r.appendChild(b); }
       wDiv.appendChild(r);
-    });
+    }
+    for (let pi=0; pi<2; pi++) {
+      const kind = game.packSlots[pi];
+      const r=document.createElement("div"); r.className="inv-row";
+      if (!kind) {
+        r.innerHTML=`<div><div style="font-weight:800;color:var(--muted)">[${5+pi}] Empty Slot</div><div style="font-size:10.5px;color:var(--muted)">Assign any item from the right panel →</div></div>`;
+      } else {
+        const pm = PACK_META[kind];
+        r.innerHTML=`<div><div style="font-weight:800;color:${pm.col}">[${5+pi}] ${pm.label} (×${pm.cnt()})</div><div style="font-size:10.5px;color:var(--muted)">Press [${5+pi}] during battle to use!</div></div>`;
+        const b=document.createElement("button"); b.className="btn btn-sm btn-secondary"; b.textContent="CLEAR"; b.addEventListener("click",()=>{game.packSlots[pi]=null;renderWeaponBar();openInventory();}); r.appendChild(b);
+      }
+      wDiv.appendChild(r);
+    }
     document.getElementById("invMedCnt").textContent=String(game.player.medkits);
+    document.getElementById("invAmmoCnt").textContent=String(game.player.ammoPacks);
     document.getElementById("invBatCnt").textContent=String(game.player.batteries);
     document.getElementById("invShdCnt").textContent=String(game.player.shields);
     const tr=document.getElementById("invTrophies"); tr.innerHTML="";
@@ -2401,7 +2893,7 @@
     const b2=document.createElement("button"); b2.className="btn btn-secondary"; b2.textContent="← HQ Armory"; b2.addEventListener("click",()=>openArmory());
     bs.appendChild(b1); bs.appendChild(b2); document.getElementById("endModal").classList.remove("hidden");
   }
-  function hideModals() { for(const id of ["titleScreen","briefingScreen","armoryModal","invModal","endModal"]) document.getElementById(id).classList.add("hidden"); }
+  function hideModals() { for(const id of ["titleScreen","briefingScreen","armoryModal","invModal","endModal","darioFocusControls"]) document.getElementById(id).classList.add("hidden"); }
   function togglePause() {
     if(game.mode==="playing"||game.mode==="sky"||game.mode==="skydive"||game.mode==="hq_hub"){game.prevMode=game.mode;game.mode="paused";unlockPointer();document.getElementById("endTag").textContent="PAUSED";document.getElementById("endTitle").textContent="ON HOLD";document.getElementById("endBody").textContent="Return to HQ Armory anytime to swap your 3-gun loadout & upgrade mods.";document.getElementById("endStats").textContent=`₵ ${game.credits} • SCORE ${game.score} • HP ${Math.ceil(game.player.hp)}`;const bs=document.getElementById("endButtons");bs.innerHTML="";const br=document.createElement("button");br.className="btn btn-primary";br.textContent="▶ Resume";br.addEventListener("click",()=>{document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode;lockPointer();});const bh=document.createElement("button");bh.className="btn btn-gold";bh.textContent="⚙ HQ Armory";bh.addEventListener("click",()=>openArmory());bs.appendChild(br);bs.appendChild(bh);document.getElementById("endModal").classList.remove("hidden");}
     else if(game.mode==="paused"){document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode||"playing";lockPointer();}
@@ -2467,34 +2959,47 @@
   window.addEventListener("keydown", e => {
     game.keys[e.code]=true;
     if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code) || ((e.ctrlKey || e.metaKey) && ["KeyW","KeyA","KeyS","KeyD","KeyR","KeyQ"].includes(e.code))) e.preventDefault();
-    if(e.code==="Digit1"||e.code==="Digit2"||e.code==="Digit3"){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
+    if(["Digit1","Digit2","Digit3","Digit4"].includes(e.code)){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.reloading=false;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
+    else if(e.code==="Digit5"||e.code==="Digit6"){const pi=Number(e.code.slice(5))-5;const kind=game.packSlots[pi];if(kind)usePackItem(kind);else showToast(`SLOT [${5+pi}] EMPTY — ASSIGN IN [E] INV`,1.2);}
     else if(e.code==="KeyF") toggleScope();
     else if(e.code==="KeyE"){
-      if(game.mode==="inv")closeInventory();
+      if(game.mode==="dialogue") closeDarioFocus();
+      else if(game.mode==="inv") closeInventory();
       else if(game.mode==="hq_hub"&&game.nearInteract){
         if(game.nearInteract.kind==="plane") startSkyTransit("deploy", game.selectedSector);
         else if(game.nearInteract.kind==="elev_up"){game.player.x=-14;game.player.y=12;game.player.z=-58;game.player.vy=0;game.player.onGround=true;showToast("▲ HANGAR 01 — GULFSTREAM AIRBASE & TOWER",1.8);}
         else if(game.nearInteract.kind==="elev_dn"){game.player.x=-12;game.player.y=0;game.player.z=16;game.player.vy=0;game.player.onGround=true;showToast("▼ SUB-LEVEL 4B — UNDERGROUND AGENCY",1.8);}
+        else if(game.nearInteract.kind==="joe_bed"){
+          game.joeAwakeTimer = 5.2; SFX.pickup();
+          const q = JOE_BED_QUOTES[game.joeQuoteIdx % JOE_BED_QUOTES.length]; game.joeQuoteIdx++;
+          addSpeechBubble(46.2, 3.6, 44.0, "JOE BIDEN", q, "joe", 5.0);
+        }
         else if(game.nearInteract.kind==="armory") openArmory();
-        else if(!game.metDario){game.metDario=true;startBriefing();}
-        else openArmory();
-      } else if(game.mode==="playing"&&game.nearInteract){
+        else if(game.nearInteract.kind==="dario") startDarioFocus();
+      } else if(game.mode==="hq_hub") openInventory();
+      else if(game.mode==="playing"&&game.nearInteract){
         if(game.nearInteract.kind==="heli"){
           SFX.fanfare(); enterHqHub();
-          showToast("★ HERO OF C.L.A.U.D.E.! ALL 6 IN THE JAIL ROOM!", 4.2);
-          showComms("DARIO: \"You stole Jensen's helicopter AND put the entire Mutant Sinister 6 behind laser bars! Legend status achieved!\"", 8.5);
+          showToast("★ CH-53E STOLEN! HERO OF C.L.A.U.D.E.!", 4.2);
+          showComms("DARIO: \"You stole Jensen's CH-53E Super Stallion AND locked up the Sinister 6! Check Hangar 01!\"", 8.5);
         } else if(game.nearInteract.kind==="pete_door"){
           if(game.peteQuest.hasKey){
-            game.peteQuest.unlocked=true; SFX.fanfare(); game.credits+=260; game.trophies.add("PALM BEACH PETE");
+            game.peteQuest.unlocked=true; SFX.fanfare(); game.credits+=260; game.trophies.add("PALM BEACH PETE"); saveProgress();
             showToast("OH NO! \"HI, I'M PALM BEACH PETE!\"", 3.4);
-            showComms("PALM BEACH PETE: \"Oh no! Hi, my name is Palm Beach Pete — I'm just a chill dude from Florida playing tennis!\"", 5.8);
-          } else showToast("🔒 FIND THE GOLDEN KEY IN THE EAST WING!", 1.8);
+            addSpeechBubble(game.peteQuest.roomX, 3.5, game.peteQuest.roomZ, "PALM BEACH PETE", "Oh no! Hi, my name is Palm Beach Pete — I'm just a chill dude from Florida!", "default", 5.8);
+          } else showToast("🔒 FIND THE GOLDEN KEY NEAR THE ENTRANCE!", 1.8);
         } else if(game.nearInteract.kind==="pulley"){for(const ob of game.zone3Nodes)hitObjective(ob);}
         else hitObjective(game.nearInteract);
-      } else if(game.mode==="playing"||game.mode==="sky")openInventory();
+      } else if(game.mode==="playing"||game.mode==="sky") openInventory();
     }
     else if(e.code==="KeyQ") dropActiveWeapon();
-    else if(e.code==="KeyR"){if(game.mode==="playing"||game.mode==="sky"){game.player.tokens=Math.min(game.player.maxTokens,game.player.tokens+35);showToast("TOKEN CACHE FLUSHED (+35)",0.8);}}
+    else if(e.code==="KeyR"){
+      if(game.mode==="playing"||game.mode==="sky"){
+        const wId=game.player.slotIdx;
+        if(!WEAPON_DEFS[wId]?.melee && game.player.mag[wId]<WEAPON_DEFS[wId].magSize && game.player.reserve[wId]>0) startReload(wId);
+        else {game.player.tokens=Math.min(game.player.maxTokens,game.player.tokens+35);showToast("TOKEN CACHE FLUSHED (+35)",0.8);}
+      }
+    }
     else if(e.code==="KeyM"){const m=SFX.toggleMute();document.getElementById("btnToggleMuteTitle").textContent=m?"🔇":"🔊";showToast(m?"AUDIO MUTED":"AUDIO ON",0.9);}
     else if(e.code==="KeyP") togglePause();
   });
@@ -2539,14 +3044,35 @@
   document.getElementById("btnDeploy").addEventListener("click", ()=>{SFX.init();startSkyTransit("deploy", game.selectedSector);lockPointer();});
   document.getElementById("btnPlaySky").addEventListener("click", ()=>{SFX.init();startSkyTransit("armory");lockPointer();});
   document.getElementById("btnToggleMuteTitle").addEventListener("click", e=>{SFX.init();const m=SFX.toggleMute();e.currentTarget.textContent=m?"🔇":"🔊";document.getElementById("btnToggleMuteStart").textContent=m?"🔇":"🔊";});
-  document.getElementById("btnBuyMed").addEventListener("click", ()=>{if(game.credits>=90){game.credits-=90;game.player.medkits++;SFX.upgrade();renderArmory();}});
-  document.getElementById("btnBuyBat").addEventListener("click", ()=>{if(game.credits>=80){game.credits-=80;game.player.batteries++;SFX.upgrade();renderArmory();}});
+  document.getElementById("btnBuyMed").addEventListener("click", ()=>{if(game.credits>=90){game.credits-=90;game.player.medkits++;SFX.upgrade();saveProgress();renderArmory();}});
+  document.getElementById("btnBuyAmmo").addEventListener("click", ()=>{if(game.credits>=60){game.credits-=60;grantAmmoDrop(1.2);game.player.ammoPacks++;SFX.upgrade();saveProgress();renderArmory();}});
+  document.getElementById("btnBuyBat").addEventListener("click", ()=>{if(game.credits>=80){game.credits-=80;game.player.batteries++;SFX.upgrade();saveProgress();renderArmory();}});
+  document.getElementById("btnResetSave").addEventListener("click", ()=>{if(confirm("Reset all saved bosses, trophies & upgrades?"))resetProgress();});
   document.getElementById("btnCloseInv").addEventListener("click", closeInventory);
-  document.getElementById("btnUseMed").addEventListener("click", ()=>{if(game.player.medkits>0){game.player.medkits--;game.player.hp=Math.min(game.player.maxHp,game.player.hp+60);SFX.pickup();openInventory();}});
-  document.getElementById("btnUseBat").addEventListener("click", ()=>{if(game.player.batteries>0){game.player.batteries--;game.player.tokens=Math.min(game.player.maxTokens,game.player.tokens+260);SFX.pickup();openInventory();}});
-  document.getElementById("btnUseShield").addEventListener("click", ()=>{if(game.player.shields>0){game.player.shields--;game.player.shieldTimer=6;SFX.ring();openInventory();}});
+  document.getElementById("btnUseMed").addEventListener("click", ()=>{usePackItem("medkit");openInventory();});
+  document.getElementById("btnUseAmmo").addEventListener("click", ()=>{usePackItem("ammo");openInventory();});
+  document.getElementById("btnUseBat").addEventListener("click", ()=>{usePackItem("battery");openInventory();});
+  document.getElementById("btnUseShield").addEventListener("click", ()=>{usePackItem("shield");openInventory();});
+  for (const [id, pi, kind] of [
+    ["btnSlotMed5",0,"medkit"],["btnSlotMed6",1,"medkit"],
+    ["btnSlotAmmo5",0,"ammo"],["btnSlotAmmo6",1,"ammo"],
+    ["btnSlotBat5",0,"battery"],["btnSlotBat6",1,"battery"],
+    ["btnSlotShd5",0,"shield"],["btnSlotShd6",1,"shield"],
+  ]) {
+    document.getElementById(id).addEventListener("click", ()=>{game.packSlots[pi]=kind;SFX.hit();saveProgress();renderWeaponBar();openInventory();});
+  }
+  document.getElementById("btnDarioNext").addEventListener("click", ()=>{
+    game.darioSlide = (game.darioSlide + 1) % DARIO_OFFICE_LINES.length;
+    document.getElementById("darioProg").textContent = `${game.darioSlide+1} / ${DARIO_OFFICE_LINES.length}`;
+    addSpeechBubble(42.0, 3.65, -25.4, "CEO DARIO AMODEI", DARIO_OFFICE_LINES[game.darioSlide], "dario", 999);
+    SFX.hit();
+  });
+  document.getElementById("btnDarioArmory").addEventListener("click", ()=>{closeDarioFocus();openArmory();});
+  document.getElementById("btnDarioClose").addEventListener("click", closeDarioFocus);
 
   loadModels();
+  const hadSave = loadProgress();
+  if (hadSave) showToast(`💾 LOADED SAVE (${game.completed.size}/6 BOSSES CAPTURED)`, 2.5);
   showTitleScreen();
   let lastT = performance.now();
   function loop(now) { const dt=Math.min(0.05,(now-lastT)*0.001); lastT=now; update(dt); render(); requestAnimationFrame(loop); }
