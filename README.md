@@ -1,4 +1,4 @@
-# C.L.A.U.D.E. vs. The Mutant Sinister 6 (3D FPS — V4.0)
+# C.L.A.U.D.E. vs. The Mutant Sinister 6 (3D FPS — V5.0)
 
 ![The Billionaire Syndicate Cover Poster](./poster.jpg)
 
@@ -10,7 +10,15 @@ You are Agent Zero for **C.L.A.U.D.E.** (*Central Liaison Agency for Unconventio
 
 ---
 
-## What's New in V4.0
+## What's New in V5.0
+- **Walkable 3D C.L.A.U.D.E. HQ & Sinister 6 Containment Jail (`🏢 HQ & Jail`):** Walk inside the 3D hangar featuring **6 high-tech laser-barred jail cells** (every defeated Titan — including `MEGA-ZUCK` / `DEAD TWITTER BIRD` — is literally locked up inside!), **3D Director Dario** behind the holo-desk (`[E]` Gunsmith/Armory), **Sleepy Joe Biden's lounge** (with his ice cream once rescued!), and the **Runway Stealth Jet**.
+- **Connected Plane Mini-Game Loop:** Board the **C.L.A.U.D.E. Stealth Jet (`[E]`)** → **Take Off** → survive the **AI Air Intercept Battle** while collecting boost rings → **Auto-Land** right at your target sector's outer zone to explore & infiltrate! *(Also includes a `⚡ Skip Plane` fast-deploy option in the Armory.)*
+- **Sector 6 Taiwan Skydive & Helicopter Escape:**
+  - Can't land a jet in Taiwan! Jump out of the plane and **skydive through 3 golden hoops**, steering right into a **giant glowing emerald pile of RTX-6090 GPUs** to cushion your landing!
+  - After defeating **Mr. Affairs (Jensen)** on the **Floor 101 Rooftop Penthouse**, **steal Jensen's emerald helicopter (`[E]`)** to fly back to C.L.A.U.D.E. HQ as a hero!
+- **Even Bigger Explorable Maps:** Expanded up to **`108 × 264`** units across all 6 strongholds.
+
+## V4.0 Highlights
 - **Soft-Force Damage Matrix (Mods × Enemy Types × Factions):** No gun is ever locked or banned — every weapon still hurts every enemy (20% chip floor), **but** damage drops sharply if your Barrel/Core mods lag behind Syndicate alert level (`OLD MOD`), if your ammo mismatches the enemy's **Type** (`[ROBOT]`, `[CYBER]`, `[VEHICLE]`, `[BIO]`, `[SWARM]`, `[TITAN]`), or if the boss's **Faction** resists it. Swap ammo & mod up to trigger **STRONG!** and **SUPER!** hits!
 - **Massive 4-Zone Landmark Expeditions (`96×252`, 3 Blast Doors):**
   - **AI Data Center:** Security Lobby → Liquid Cooling Hall → H100 Super-Cluster → RAM Vault

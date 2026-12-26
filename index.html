@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V4.0</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V5.0</title>
   <style>
     :root {
       --bg: #060a10;
@@ -222,7 +222,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V4.0 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V5.0 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
@@ -283,6 +283,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btnNextSlide" class="btn btn-primary">Next Dossier ▸</button>
           <button id="btnSkipToHq" class="btn btn-gold">Open HQ Armory</button>
+          <button id="btnWalkHqTitle" class="btn btn-secondary">🏢 Walk HQ &amp; Jail</button>
           <button id="btnPlaySky" class="btn btn-secondary">✈ Sky Test</button>
         </div>
         <button id="btnToggleMuteTitle" class="btn btn-secondary" style="padding:8px 12px;">🔊</button>
@@ -303,8 +304,10 @@
             <div style="font-size:10px; color:var(--muted);">BOUNTY CREDITS</div>
             <div id="hqCredits" style="font-size:20px; font-weight:900; color:var(--gold);">₵ 300</div>
           </div>
-          <button id="btnBackBriefing" class="btn btn-secondary">← Lore Briefing</button>
-          <button id="btnDeploy" class="btn btn-primary">▶ Deploy to Sector</button>
+          <button id="btnBackBriefing" class="btn btn-secondary">← Lore</button>
+          <button id="btnWalkHq" class="btn btn-secondary">🏢 HQ &amp; Jail</button>
+          <button id="btnQuickDeploy" class="btn btn-secondary">⚡ Skip Plane</button>
+          <button id="btnDeploy" class="btn btn-primary">✈ Take Off to Sector</button>
         </div>
       </div>
 

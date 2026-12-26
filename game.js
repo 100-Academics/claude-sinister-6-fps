@@ -178,7 +178,7 @@
       bossKey: "ram_altman", bossName: "RAM ALTMAN", faction: "TECH / AI", weakTo: "EMP", resist: "CRYO",
       bossHp: 1850, bossColor: "#10b981", bossScale: 2.40,
       sky: [0.04,0.08,0.12], fog: [0.05,0.10,0.14], fogDensity: 0.0058, ambient: [0.36,0.48,0.46],
-      halfW: 46, halfL: 115, door1Z: 58, door2Z: 2, door3Z: -56,
+      halfW: 52, halfL: 122, door1Z: 60, door2Z: 2, door3Z: -58,
       floorType: "datacenter", wallColor: "#151f2b", accentColor: "#10b981",
       zones: [
         { name: "ZONE 1 • Security Lobby",     zMin: 58,  zMax: 115, comms: "Welcome to RAM Altman's Data Center. His legal team called it a 'nonprofit.' His electric bill called it a small nation." },
@@ -193,7 +193,7 @@
       bossKey: "don_trump", bossName: "DON TRUMP", faction: "HEAVY / SYNDICATE", weakTo: "AP", resist: "EMP",
       bossHp: 2250, bossColor: "#f59e0b", bossScale: 2.30,
       sky: [0.22,0.17,0.25], fog: [0.24,0.20,0.24], fogDensity: 0.0052, ambient: [0.50,0.46,0.42],
-      halfW: 46, halfL: 120, door1Z: 60, door2Z: 0, door3Z: -60,
+      halfW: 52, halfL: 126, door1Z: 62, door2Z: 0, door3Z: -62,
       floorType: "whitehouse", wallColor: "#e2e6eb", accentColor: "#9f1239",
       sideQuestBiden: true,
       zones: [
@@ -210,7 +210,7 @@
       onPhase2Swap: "zuck_mega_mech",
       bossHp: 2650, bossColor: "#22d3ee", bossScale: 2.30,
       sky: [0.03,0.07,0.18], fog: [0.04,0.10,0.22], fogDensity: 0.0056, ambient: [0.34,0.46,0.58],
-      halfW: 48, halfL: 120, door1Z: 60, door2Z: 0, door3Z: -60,
+      halfW: 54, halfL: 126, door1Z: 62, door2Z: 0, door3Z: -62,
       floorType: "cyber", wallColor: "#14223a", accentColor: "#22d3ee",
       zones: [
         { name: "ZONE 1 • VR Arrival Plaza",         zMin: 60,  zMax: 120, comms: "Welcome to the $50-billion Metaverse lobby. Notice nobody has legs. Breach Gate #1 before your avatar gets updated." },
@@ -225,7 +225,7 @@
       bossKey: "elon_dogefather", bossName: "DOGEFATHER", faction: "SPACE / THERMAL", weakTo: "CRYO", resist: "EMP",
       bossHp: 3000, bossColor: "#eab944", bossScale: 2.38,
       sky: [0.02,0.03,0.09], fog: [0.03,0.05,0.12], fogDensity: 0.0046, ambient: [0.40,0.42,0.50],
-      halfW: 48, halfL: 122, door1Z: 62, door2Z: 2, door3Z: -60,
+      halfW: 54, halfL: 128, door1Z: 64, door2Z: 2, door3Z: -62,
       floorType: "spacex", wallColor: "#2a3342", accentColor: "#fbbf24",
       zones: [
         { name: "ZONE 1 • Launchpad Perimeter",      zMin: 62,  zMax: 122, comms: "Entering SpaceX Orbital Bay. Everything in here has been legally renamed to the single letter 𝕏 — even the fire extinguishers." },
@@ -241,7 +241,7 @@
       bossKey: "lex_bezos", bossName: "LEX BEZOS", faction: "ARMORED / PRIME", weakTo: "AP", resist: "CRYO",
       bossHp: 3400, bossColor: "#39ff14", bossScale: 2.34,
       sky: [0.11,0.13,0.18], fog: [0.12,0.14,0.18], fogDensity: 0.0054, ambient: [0.44,0.42,0.38],
-      halfW: 48, halfL: 122, door1Z: 62, door2Z: 2, door3Z: -60,
+      halfW: 54, halfL: 130, door1Z: 64, door2Z: 2, door3Z: -62,
       floorType: "warehouse", wallColor: "#3a414e", accentColor: "#f59e0b",
       zones: [
         { name: "ZONE 1 • Loading Docks & Trucks",   zMin: 62,  zMax: 122, comms: "Touchdown at Amazon Mega-Fulfillment #409. Prime delivery vans are patrolling the docks with aggressive horn energy." },
@@ -256,7 +256,7 @@
       bossKey: "jensen_affairs", bossName: "MR. AFFAIRS", faction: "THERMAL / COVERT", weakTo: "CRYO", resist: "AP",
       bossHp: 3950, bossColor: "#f43f5e", bossScale: 2.34,
       sky: [0.16,0.09,0.24], fog: [0.14,0.10,0.22], fogDensity: 0.0044, ambient: [0.48,0.42,0.50],
-      halfW: 48, halfL: 126, door1Z: 64, door2Z: 2, door3Z: -62,
+      halfW: 54, halfL: 132, door1Z: 66, door2Z: 2, door3Z: -64,
       floorType: "taiwan", wallColor: "#1b2230", accentColor: "#76e63c",
       stealthTaiwan: true,
       zones: [
@@ -493,8 +493,10 @@
     currentZoneIdx: -1, commsTimer: 0, zoneBannerTimer: 0,
     spottedAlert: false, stealthBroken: false, spyBackupTimer: 0,
     biden: null, boss: null, deathStatue: null, victoryTimer: 0, victoryAllDone: false,
+    heliEscape: null,
+    skydive: { alt: 130, x: 0, z: 0, hoops: [], hoopsHit: 0 },
     shockwaves: [], goons: [], props: [], projectiles: [], particles: [], pickups: [], beams: [], dmgPops: [], ambientFlyers: [],
-    sky: { t: 0, duration: 12.5, rings: [], ringCount: 0, drones: [], nextMode: "armory", clouds: [], px: 0, py: 0 },
+    sky: { t: 0, duration: 11.0, rings: [], ringCount: 0, drones: [], nextMode: "armory", destLevel: 0, clouds: [], px: 0, py: 0 },
     hitMarkerT: 0, dmgVig: 0, flashT: 0, shakeT: 0, toastT: 0, spawnTimer: 0, time: 0,
     keys: {}, mouseDown: false, draggingLook: false, lastMouse: [0,0], pointerLocked: false,
     fpsAcc: 0, fpsCnt: 0, fpsVal: 60, nearInteract: null,
@@ -736,6 +738,7 @@
     game.pickups = []; game.beams = []; game.dmgPops = []; game.shockwaves = [];
     game.ambientFlyers = []; game.zone1Nodes = []; game.zone2Nodes = []; game.zone3Nodes = [];
     game.biden = null; game.deathStatue = null; game.victoryTimer = 0; game.victoryAllDone = false;
+    game.heliEscape = null;
     game.door1Open = false; game.door2Open = false; game.door3Open = false;
     game.spottedAlert = false; game.stealthBroken = false; game.spyBackupTimer = 0;
     game.currentZoneIdx = -1; game.spawnTimer = 2.6;
@@ -915,6 +918,11 @@
       for (const [sx,sz,sh,sc] of [[-62,-90,26,"#172434"],[-56,-116,38,"#1b2e3d"],[58,-86,28,"#1c2036"],[62,-120,42,"#182d38"],[0,-148,30,"#1f2438"]]) {
         game.props.push({ x:sx, y:sh*0.5-18, z:sz, w:12, h:sh, d:12, col:sc, em:"#38bdf8", emStr:0.20, solid:false });
       }
+      // Giant emerald pile of RTX-6090 GPUs at the landing zone (where you skydive into!)
+      for (let gpi=0; gpi<15; gpi++) {
+        const ox = rand(-5.8, 5.8), oz = 118 + rand(-4.5, 4.5), oy = (gpi < 6 ? 0.45 : (gpi < 11 ? 1.05 : 1.65));
+        game.props.push({ x:ox, y:oy, z:oz, w:2.6, h:0.55, d:1.25, col:"#1c222b", met:0.85, em:"#76e63c", emStr:0.40, solid:false });
+      }
       for (const [mx,mz,mr,mh] of [[44,-162,48,34],[0,-178,58,28],[-88,-164,48,32]]) game.props.push({ x:mx, y:mh*0.2-8, z:mz, w:mr, h:mh, d:mr*0.7, col:"#221a30", solid:false, kind:"sphere" });
     }
 
@@ -968,9 +976,30 @@
     game.goons.push({ type, etype: st.etype, label: st.label, x, y: st.fly, z, hp: st.hp, maxHp: st.hp, spd: st.spd, fly: st.fly, col: st.col, dmg: st.dmg, r: st.r, atkCd: rand(1.1,2.4), flash: 0, phase: rand(0,6.28), variant: Math.floor(Math.random()*3) });
   }
 
-  function startSkyTransit(nextMode) {
+  // -------------------------------------------------------------------------
+  // Walkable 3D C.L.A.U.D.E. HQ Hangar, Sinister 6 Jail Room & Stealth Plane!
+  // -------------------------------------------------------------------------
+  function enterHqHub() {
+    hideModals(); game.mode = "hq_hub"; game.player.scoped = false;
+    game.player.x = 0; game.player.y = 0; game.player.z = 22; game.player.vy = 0; game.player.yaw = 0; game.player.pitch = 0;
+    game.player.onGround = true; game.player.hp = game.player.maxHp; game.player.tokens = game.player.maxTokens;
+    document.getElementById("hud").classList.remove("hidden");
+    document.getElementById("crosshairWrap").classList.remove("hidden");
+    document.getElementById("scopeOverlay").classList.add("hidden");
+    document.getElementById("skyHud").classList.add("hidden");
+    document.getElementById("bossBarWrap").classList.add("hidden");
+    document.getElementById("interactPrompt").classList.add("hidden");
+    document.getElementById("lvlTitle").textContent = "C.L.A.U.D.E. HQ & JAIL";
+    document.getElementById("zoneText").textContent = `CONTAINMENT WING (${game.completed.size}/6 LOCKED UP)`;
+    document.getElementById("commsBox").style.opacity = "0";
+    renderWeaponBar();
+    showToast("C.L.A.U.D.E. HQ — CHECK JAIL CELLS OR BOARD PLANE!", 2.8);
+    showComms("DARIO: \"Welcome to HQ! Left wing holds the Sinister 6 Containment Jail. Talk to me [E] for the Gunsmith, or board the Stealth Jet [E] on the runway to take off!\"", 7.0);
+  }
+
+  function startSkyTransit(nextMode, destLevel = game.selectedSector) {
     game.mode = "sky"; game.player.scoped = false;
-    game.sky = { t: 0, duration: 11.5, nextMode, rings: [], ringCount: 0, drones: [], clouds: [], px: 0, py: 0 };
+    game.sky = { t: 0, duration: 11.0, nextMode, destLevel, rings: [], ringCount: 0, drones: [], clouds: [], px: 0, py: 0 };
     game.projectiles = []; game.particles = [];
     for (let i=0;i<8;i++) game.sky.rings.push({ x: rand(-10,10), y: rand(-4,5), z: -36 - i*28, hit: false });
     for (let i=0;i<11;i++) game.sky.drones.push({ x: rand(-12,12), y: rand(-4,5), z: -26 - i*20, hp: 50, flash: 0, atkCd: rand(1.4,2.6) });
@@ -983,8 +1012,28 @@
     document.getElementById("interactPrompt").classList.add("hidden");
     document.getElementById("bossBarWrap").classList.add("hidden");
     document.getElementById("skyHud").classList.remove("hidden");
-    document.getElementById("lvlTitle").textContent = "THE SKY • RETURN TO HQ";
-    showToast("✈ SKY TRANSIT — COLLECT RINGS & CREDITS!", 2.2);
+    document.getElementById("lvlTitle").textContent = nextMode === "deploy" ? `AIRSPACE → ${LEVELS[destLevel].title.toUpperCase()}` : "THE SKY • RETURN TO HQ";
+    showToast("✈ TAKEOFF! DODGE AI & COLLECT BOOST RINGS!", 2.4);
+  }
+
+  // Sector 6 Special: SKYDIVE through 3 golden hoops onto a giant pile of RTX GPUs!
+  function startSkydiveTaiwan() {
+    game.mode = "skydive"; game.player.scoped = false;
+    game.skydive = {
+      alt: 130, x: 0, z: 0, hoopsHit: 0,
+      hoops: [
+        { x: -3.5, y: 92, z: 2.0, r: 6.2, hit: false },
+        { x:  4.2, y: 58, z: -2.0, r: 5.8, hit: false },
+        { x: -1.5, y: 26, z: 1.0, r: 5.5, hit: false },
+      ],
+    };
+    hideModals();
+    document.getElementById("hud").classList.remove("hidden");
+    document.getElementById("crosshairWrap").classList.add("hidden");
+    document.getElementById("skyHud").classList.remove("hidden");
+    document.getElementById("lvlTitle").textContent = "SKYDIVE → TAIWAN";
+    showToast("🪂 SKYDIVE! HIT 3 HOOPS & LAND ON THE GPU PILE!", 3.2);
+    showComms("DARIO: \"Can't land a jet in Taipei — JUMP!! Steer [WASD] through the 3 golden hoops and aim straight for the pile of RTX GPUs to soften your landing!\"", 6.5);
   }
 
   // Objectives (3 Sequential Blast Doors + Checkpoint Heals!)
@@ -1118,8 +1167,14 @@
       } else showToast(`★ ${b.name} NEUTRALIZED! (+₵380 BOUNTY)`, 2.8);
       game.boss=null; game.goons=[]; game.projectiles=[]; game.shockwaves=[];
       document.getElementById("bossBarWrap").classList.add("hidden");
-      game.victoryAllDone = game.completed.size >= LEVELS.length;
-      game.victoryTimer = b.onDeathSwap ? 4.0 : 2.4;
+      if (game.levelIdx === 5) {
+        game.heliEscape = { active: true, x: 0, y: 0, z: -108 };
+        showToast("★ STEAL JENSEN'S HELICOPTER ON THE ROOFTOP! [E]", 4.2);
+        showComms("DARIO: \"MR. AFFAIRS IS DOWN! Grab Jensen's emerald helicopter behind the pad [E] and fly back to C.L.A.U.D.E. HQ as a hero!\"", 8.0);
+      } else {
+        game.victoryAllDone = game.completed.size >= LEVELS.length;
+        game.victoryTimer = b.onDeathSwap ? 4.0 : 2.6;
+      }
     }
   }
   function hurtPlayer(rawDmg) {
@@ -1173,6 +1228,8 @@
       p.tokens=Math.min(p.maxTokens,p.tokens+dt*16); p.fireCd=Math.max(0,p.fireCd-dt); p.recoil=Math.max(0,p.recoil-dt*5); p.muzzle=Math.max(0,p.muzzle-dt); p.shieldTimer=Math.max(0,p.shieldTimer-dt);
     }
     if (game.mode==="sky") { updateSky(dt); return; }
+    if (game.mode==="skydive") { updateSkydive(dt); return; }
+    if (game.mode==="hq_hub") { updateHqHub(dt); return; }
     if (game.mode!=="playing") return;
 
     if (game.keys.ArrowLeft) p.yaw+=2.2*dt; if (game.keys.ArrowRight) p.yaw-=2.2*dt;
@@ -1191,12 +1248,18 @@
 
     game.nearInteract = null;
     const lv = LEVELS[game.levelIdx];
+    if (game.heliEscape && game.heliEscape.active && Math.hypot(p.x-game.heliEscape.x, p.z-game.heliEscape.z)<6.2) {
+      game.nearInteract = { kind:"heli" };
+    }
     const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
     for (const ob of activeNodes) if (!ob.done && ob.y<3.5 && Math.hypot(ob.x-p.x,ob.z-p.z)<5.0) { game.nearInteract=ob; break; }
     if (!game.nearInteract && game.biden && !game.biden.saved && game.door2Open && Math.hypot(p.x, p.z - (game.biden.z + 10)) < 5.0) game.nearInteract={kind:"pulley"};
     const prEl=document.getElementById("interactPrompt");
-    if (game.nearInteract) { prEl.textContent=game.nearInteract.kind==="pulley"?"[E] FREE JOE BIDEN (LOWER CAGE)":"[E] HACK SECURITY NODE"; prEl.classList.remove("hidden"); }
-    else prEl.classList.add("hidden");
+    if (game.nearInteract) {
+      prEl.textContent = game.nearInteract.kind==="heli" ? "[E] STEAL JENSEN'S HELICOPTER → RETURN AS HERO!" :
+                         (game.nearInteract.kind==="pulley" ? "[E] FREE JOE BIDEN (LOWER CAGE)" : "[E] HACK SECURITY NODE");
+      prEl.classList.remove("hidden");
+    } else prEl.classList.add("hidden");
 
     // Trigger Zone Landmark Banner + Dario Radio Comms as player explores!
     if (lv.zones) {
@@ -1292,9 +1355,65 @@
     for(const dr of sk.drones){dr.flash=Math.max(0,dr.flash-dt);dr.z+=15*dt;if(dr.hp>0){dr.atkCd-=dt;if(dr.atkCd<=0&&dr.z<-6&&dr.z>-65){dr.atkCd=1.8;const dx=p.x-dr.x,dy=p.y-dr.y,dz=p.z-dr.z,l=Math.hypot(dx,dy,dz)||1;game.projectiles.push({fromPlayer:false,x:dr.x,y:dr.y,z:dr.z,vx:dx/l*26,vy:dy/l*26,vz:dz/l*26,dmg:9,col:"#f43f5e",r:0.35,life:3});}}}
     sk.drones=sk.drones.filter(d=>d.hp>0&&d.z<10); updateProjectilesAndFx(dt,60,80);
     if(sk.t>=sk.duration){
-      const next = LEVELS.findIndex(l=>!game.completed.has(l.id));
-      openArmory(next>=0?next:0);
-      showToast("ARRIVED AT C.L.A.U.D.E. HQ — MOD YOUR GUNS!", 2.5);
+      if (sk.nextMode === "deploy") {
+        if (sk.destLevel === 5) startSkydiveTaiwan();
+        else { buildLevel(sk.destLevel); showToast(`✈ AUTO-LANDED — EXPLORE ${LEVELS[sk.destLevel].title.toUpperCase()}!`, 2.8); }
+      } else {
+        enterHqHub();
+        showToast("ARRIVED AT C.L.A.U.D.E. HQ & CONTAINMENT JAIL!", 2.5);
+      }
+    }
+  }
+
+  function updateHqHub(dt) {
+    const p = game.player;
+    if (game.keys.ArrowLeft) p.yaw += 2.2*dt; if (game.keys.ArrowRight) p.yaw -= 2.2*dt;
+    if (game.keys.ArrowUp) p.pitch = clamp(p.pitch+1.5*dt, -0.9, 0.9); if (game.keys.ArrowDown) p.pitch = clamp(p.pitch-1.5*dt, -0.9, 0.9);
+    const sprinting = !!(game.keys.ControlLeft || game.keys.ControlRight);
+    const spd = sprinting ? 19.0 : 12.2;
+    let mx=0, mz=0; const fx=-Math.sin(p.yaw), fz=-Math.cos(p.yaw), rx=Math.cos(p.yaw), rz=-Math.sin(p.yaw);
+    if (game.keys.KeyW){mx+=fx;mz+=fz;} if (game.keys.KeyS){mx-=fx;mz-=fz;} if (game.keys.KeyD){mx+=rx;mz+=rz;} if (game.keys.KeyA){mx-=rx;mz-=rz;}
+    const ml = Math.hypot(mx,mz); if (ml>0){p.x+=mx/ml*spd*dt; p.z+=mz/ml*spd*dt; p.bobT+=dt*10;}
+    p.x = clamp(p.x, -26, 26); p.z = clamp(p.z, -34, 30); p.y = 0; p.eyeH = 1.72;
+    game.nearInteract = null;
+    if (Math.hypot(p.x, p.z - 4) < 5.0) game.nearInteract = { kind:"dario" };
+    else if (Math.hypot(p.x, p.z - (-23)) < 6.8) game.nearInteract = { kind:"plane" };
+    const prEl = document.getElementById("interactPrompt");
+    if (game.nearInteract) {
+      prEl.textContent = game.nearInteract.kind==="plane"
+        ? `[E] BOARD STEALTH JET → TAKE OFF TO ${LEVELS[game.selectedSector].title.toUpperCase()}!`
+        : "[E] TALK TO DARIO • OPEN HQ GUNSMITH & ARMORY";
+      prEl.classList.remove("hidden");
+    } else prEl.classList.add("hidden");
+  }
+
+  function updateSkydive(dt) {
+    const sd = game.skydive;
+    sd.alt -= 14.5 * dt;
+    const spd = 16.0;
+    if (game.keys.KeyA || game.keys.ArrowLeft)  sd.x -= spd*dt;
+    if (game.keys.KeyD || game.keys.ArrowRight) sd.x += spd*dt;
+    if (game.keys.KeyW || game.keys.ArrowUp)    sd.z -= spd*dt;
+    if (game.keys.KeyS || game.keys.ArrowDown)  sd.z += spd*dt;
+    sd.x = clamp(sd.x, -14, 14); sd.z = clamp(sd.z, -14, 14);
+    for (const h of sd.hoops) {
+      if (!h.hit && Math.abs(sd.alt - h.y) < 3.6 && Math.hypot(sd.x - h.x, sd.z - h.z) < h.r) {
+        h.hit = true; sd.hoopsHit++; SFX.ring(); game.credits += 75; game.score += 200;
+        showToast(`◎ HOOP ${sd.hoopsHit}/3! (+₵75)`, 1.2);
+      }
+    }
+    if (sd.alt <= 0) {
+      const onGpuPile = Math.hypot(sd.x, sd.z) < 6.8;
+      buildLevel(5);
+      if (sd.hoopsHit === 3) { game.credits += 200; showToast("★ ACE SKYDIVER (3/3 HOOPS, +₵200)!", 2.8); }
+      if (onGpuPile) {
+        SFX.pickup();
+        showComms("DARIO: \"SOFT LANDING straight into a pile of RTX-6090 GPUs! Nice jump, Agent — now sneak past the spies!\"", 6.8);
+      } else {
+        game.player.hp = Math.max(40, game.player.hp - 15);
+        SFX.hurt();
+        showToast("OUCH! MISSED THE GPU PILE (-15 HP)", 2.2);
+      }
     }
   }
 
@@ -1526,6 +1645,79 @@
     const sh=game.shakeT>0?Math.sin(game.time*48)*game.shakeT*0.18:0;
     const fov=p.scoped?0.32:(!p.crouching&&(game.keys.ControlLeft||game.keys.ControlRight)&&game.mode==="playing"?1.12:1.02);
 
+    if (game.mode === "hq_hub") {
+      gl.clearColor(0.05,0.09,0.16,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const cam=[p.x, p.y+p.eyeH+Math.sin(p.bobT)*0.04, p.z], d=getAimDir();
+      curVP=M4.mul(M4.persp(1.02,w/h,0.2,180),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
+      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.46,0.48,0.56); gl.uniform3f(L.uFog,0.05,0.09,0.16); gl.uniform1f(L.uFogD,0.012);
+      drawPrim(PRIM.box,M4.trs(0,-0.5,0,0,0,0,58,1,78),"#fff",{tex:FLOOR_TEX.datacenter,uvS:10});
+      // Outer Hangar walls & runway center stripes
+      for(const [wx,wz,sx,sz] of [[0,-38,58,1.2],[0,38,58,1.2],[-28,0,1.2,78],[28,0,1.2,78]]) drawPrim(PRIM.box,M4.trs(wx,4.2,wz,0,0,0,sx,8.4,sz),"#132030",{rough:0.7});
+      for(let rz=-32; rz<14; rz+=6) drawPrim(PRIM.box,M4.trs(0,0.03,rz,0,0,0,1.2,0.06,3.2),"#38bdf8",{em:"#38bdf8",emStr:0.8});
+
+      // LEFT WING: SINISTER 6 CONTAINMENT JAIL (6 High-Tech Laser-Barred Cells!)
+      for (let i=0; i<6; i++) {
+        const cx = -21, cz = 18 - i * 8.2, lvCell = LEVELS[i], caught = game.completed.has(i);
+        drawPrim(PRIM.box, M4.trs(cx, 0.08, cz, 0,0,0, 7.2, 0.16, 6.2), caught?"#0c2a22":"#22101a", { em:caught?"#10b981":"#f43f5e", emStr:0.25 });
+        drawPrim(PRIM.box, M4.trs(cx-3.4, 2.6, cz, 0,0,0, 0.5, 5.2, 6.2), "#1e293b", { met:0.7 });
+        drawPrim(PRIM.box, M4.trs(cx, 5.1, cz, 0,0,0, 7.2, 0.4, 6.2), "#1e293b", { met:0.7 });
+        // Laser containment bars facing the walkway!
+        for (const bz of [-2.4,-1.2,0,1.2,2.4]) {
+          drawPrim(PRIM.cyl, M4.trs(cx+3.4, 2.55, cz+bz, 0,0,0, 0.10, 5.0, 0.10), caught?"#22d3ee":"#f43f5e", { em:caught?"#22d3ee":"#f43f5e", emStr:1.25 });
+        }
+        if (caught) {
+          const mk = (i===3 && MODELS.elon_dead_bird) ? "elon_dead_bird" : lvCell.bossKey;
+          drawCustomModel(mk, cx, 0.16, cz, Math.PI/2, 1.35, 0, 0);
+        }
+      }
+
+      // RIGHT WING: Cozy Joe Biden Nap Lounge (once rescued!)
+      if (game.trophies.has("JOE BIDEN SAVED") && MODELS.joe_biden_pj) {
+        drawPrim(PRIM.box, M4.trs(19, 0.25, 4, 0,0,0, 5.5, 0.5, 5.5), "#1e3a5f", { em:"#38bdf8", emStr:0.2 });
+        drawCustomModel("joe_biden_pj", 19, 0.85, 4, -0.6, 1.25, 0, 0, -1.46);
+      }
+
+      // CENTER: 3D Director Dario Amodei & Holo-Desk
+      drawPrim(PRIM.box, M4.trs(0, 0.6, 5.4, 0,0,0, 3.6, 1.2, 1.4), "#162436", { met:0.75 });
+      drawPrim(PRIM.box, M4.trs(0, 1.25, 5.4, 0,0,0, 3.2, 0.08, 1.1), "#38bdf8", { em:"#38bdf8", emStr:0.9 });
+      drawCustomModel("dario_amodei", 0, 0, 3.2, Math.atan2(p.x, p.z-3.2), 1.35, 0, 0);
+
+      // FAR END: C.L.A.U.D.E. STEALTH JET on Runway!
+      const jz = -24;
+      drawPrim(PRIM.box, M4.trs(0, 2.2, jz, 0,0,0, 2.8, 1.5, 9.6), "#1c2636", { met:0.9 });
+      drawPrim(PRIM.box, M4.trs(0, 2.0, jz+1.0, 0,0,0, 13.5, 0.35, 3.8), "#263348", { met:0.88 });
+      drawPrim(PRIM.box, M4.trs(0, 2.9, jz-1.2, 0,0,0, 1.6, 0.9, 3.4), "#38bdf8", { em:"#38bdf8", emStr:0.85 });
+      drawPrim(PRIM.torus, M4.trs(0, 2.2, jz+4.9, 0,0,game.time*5, 0.9, 0.9, 0.9), "#22d3ee", { em:"#22d3ee", emStr:1.4 });
+      drawPrim(PRIM.box, M4.trs(-6.7, 2.1, jz+1.0, 0,0,0, 0.45, 0.45, 0.45), "#f43f5e", { em:"#f43f5e", emStr:1.5 });
+      drawPrim(PRIM.box, M4.trs(6.7,  2.1, jz+1.0, 0,0,0, 0.45, 0.45, 0.45), "#34d399", { em:"#34d399", emStr:1.5 });
+      updateHUD();
+      return;
+    }
+
+    if (game.mode === "skydive") {
+      const sd = game.skydive;
+      gl.clearColor(0.08,0.12,0.24,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const cam = [sd.x, sd.alt + 4, sd.z + 10];
+      curVP = M4.mul(M4.persp(1.12, w/h, 0.2, 260), M4.lookAt(cam, [sd.x, Math.max(0, sd.alt - 24), sd.z], [0,1,0]));
+      gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.52,0.56,0.68); gl.uniform3f(L.uFog,0.12,0.16,0.30); gl.uniform1f(L.uFogD,0.0055);
+      // City ground far below
+      drawPrim(PRIM.box, M4.trs(0,-0.5,0,0,0,0,90,1,90),"#fff",{tex:FLOOR_TEX.taiwan,uvS:10});
+      // Giant glowing emerald PILE OF RTX-6090 GPUs at target landing spot (0,0,0)!
+      drawPrim(PRIM.torus, M4.trs(0, 0.3, 0, Math.PI/2, 0, game.time*2.2, 6.8, 6.8, 1.5), "#76e63c", { em:"#76e63c", emStr:1.25 });
+      for (let i=0; i<16; i++) {
+        const a = (i/16)*Math.PI*2, r = (i<8?2.6:4.6);
+        drawPrim(PRIM.box, M4.trs(Math.cos(a)*r, (i<8?1.4:0.6), Math.sin(a)*r, 0, a, 0.15, 2.8, 0.7, 1.4), "#1c222b", { em:"#76e63c", emStr:0.55 });
+      }
+      // 3 Golden Hoops to fly through!
+      for (const h of sd.hoops) if (!h.hit) {
+        drawPrim(PRIM.torus, M4.trs(h.x, h.y, h.z, Math.PI/2, 0, game.time*2.5, h.r, h.r, 1.4), "#fbbf24", { em:"#fbbf24", emStr:1.5 });
+      }
+      // Passing streaks/clouds
+      for (let i=0; i<12; i++) drawPrim(PRIM.sphere, M4.trs(Math.sin(i*2.1)*22, ((sd.alt+i*11)%130), Math.cos(i*1.7)*22, 0,0,0, 7,1.4,4), "#dbeafe", { rough:0.9 });
+      updateHUD();
+      return;
+    }
+
     if (isSky) {
       const cam=[p.x,p.y+sh,p.z]; curVP=M4.mul(M4.persp(fov,w/h,0.2,240),M4.lookAt(cam,[p.x,p.y,-40],[0,1,0]));
       gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.56,0.62,0.72); gl.uniform3f(L.uFog,...fog); gl.uniform1f(L.uFogD,0.007);
@@ -1552,6 +1744,17 @@
       if(game.biden) drawBidenChandelier();
       if(game.boss){const b=game.boss;if(b.enraged)drawPrim(PRIM.torus,M4.trs(b.x,0.25,b.z,Math.PI/2,0,game.time*3,2.9,2.9,2.9),b.color,{em:b.color,emStr:1.3});drawCustomModel(b.key,b.x,0,b.z,b.yaw,b.scale,b.flash>0?0.75:0,Math.sin(game.time*2.5)*0.05);}
       if(game.deathStatue) drawCustomModel(game.deathStatue.key,game.deathStatue.x,0,game.deathStatue.z,game.deathStatue.yaw,game.deathStatue.scale,0,0);
+      // Jensen's Helicopter on Sector 6 Floor 101 Rooftop Penthouse!
+      if (game.heliEscape && game.heliEscape.active) {
+        const hx=game.heliEscape.x, hz=game.heliEscape.z;
+        drawPrim(PRIM.torus, M4.trs(hx, 0.16, hz, Math.PI/2, 0, 0, 6.2, 6.2, 1.0), "#76e63c", { em:"#76e63c", emStr:1.1 });
+        drawPrim(PRIM.box, M4.trs(hx, 2.1, hz, 0, 0, 0, 3.2, 2.2, 6.6), "#131c18", { met:0.9 });
+        drawPrim(PRIM.box, M4.trs(hx, 2.3, hz+2.2, 0, 0, 0, 2.8, 1.2, 2.4), "#76e63c", { em:"#76e63c", emStr:0.85 });
+        drawPrim(PRIM.box, M4.trs(hx, 2.2, hz-5.6, 0, 0, 0, 0.75, 0.85, 6.0), "#131c18", { met:0.88 });
+        drawPrim(PRIM.cyl, M4.trs(hx, 3.6, hz, 0, 0, 0, 0.45, 0.8, 0.45), "#334155", { met:0.9 });
+        drawPrim(PRIM.box, M4.trs(hx, 4.05, hz, 0, game.time*18, 0, 12.2, 0.18, 0.55), "#76e63c", { em:"#76e63c", emStr:1.0 });
+        drawPrim(PRIM.box, M4.trs(hx, 4.05, hz, 0, game.time*18+Math.PI/2, 0, 12.2, 0.18, 0.55), "#1c222b", { met:0.9 });
+      }
       for(const sw of game.shockwaves) drawPrim(PRIM.torus,M4.trs(sw.x,0.32,sw.z,Math.PI/2,0,0,sw.r,sw.r,2.6),sw.col,{em:sw.col,emStr:1.2});
       for(const g of game.goons) {
         drawGoon(g);
@@ -1592,17 +1795,22 @@
   }
 
   function updateHUD() {
-    if (game.mode!=="playing" && game.mode!=="sky") return;
+    if (game.mode!=="playing" && game.mode!=="sky" && game.mode!=="skydive" && game.mode!=="hq_hub") return;
     const p=game.player, lv=LEVELS[game.levelIdx];
-    const zLabel = game.mode==="sky" ? "AIRSPACE • JETPACK CORRIDOR" : (lv.zones && game.currentZoneIdx>=0 ? lv.zones[game.currentZoneIdx].name : "ZONE 1");
+    const zLabel = game.mode==="hq_hub" ? `CONTAINMENT JAIL (${game.completed.size}/6 CAPTURED)` :
+                   (game.mode==="skydive" ? `ALTITUDE ${Math.max(0,Math.round(game.skydive.alt))}m • HOOPS ${game.skydive.hoopsHit}/3` :
+                   (game.mode==="sky" ? "AIRSPACE • TAKEOFF & INTERCEPT" : (lv.zones && game.currentZoneIdx>=0 ? lv.zones[game.currentZoneIdx].name : "ZONE 1")));
     document.getElementById("zoneText").textContent = zLabel;
     const activeNodes = !game.door1Open ? game.zone1Nodes : (!game.door2Open ? game.zone2Nodes : (!game.door3Open ? game.zone3Nodes : []));
     const nextNode = activeNodes.find(n=>!n.done);
     const distStr = nextNode ? ` → ${Math.round(Math.hypot(nextNode.x-p.x,nextNode.z-p.z))}m` : (game.boss && game.door3Open ? ` → ${Math.round(Math.hypot(game.boss.x-p.x,game.boss.z-p.z))}m` : "");
-    const objStr = game.mode==="sky" ? "Return to HQ Armory!" :
+    const objStr = game.mode==="hq_hub" ? "Walk to Jet [E] or Inspect Jail Cells" :
+      (game.mode==="skydive" ? "Steer [WASD] through 3 hoops → GPU Pile!" :
+      (game.mode==="sky" ? (game.sky.nextMode==="deploy" ? `Flying to ${LEVELS[game.sky.destLevel].title}…` : "Return to HQ & Jail!") :
+      (game.heliEscape && game.heliEscape.active ? "STEAL JENSEN'S HELICOPTER [E]!" :
       (!game.door1Open ? `Breach Door #1 (${game.zone1Nodes.filter(n=>n.done).length}/2)${distStr}` :
        (!game.door2Open ? `Breach Door #2 (${game.zone2Nodes.filter(n=>n.done).length}/2)${distStr}` :
-       (!game.door3Open ? `${lv.sideQuestBiden?'Free Joe Biden':'Breach Door #3'} (${game.zone3Nodes.filter(n=>n.done).length}/3)${distStr}` : `Defeat ${lv.bossName}!${distStr}`)));
+       (!game.door3Open ? `${lv.sideQuestBiden?'Free Joe Biden':'Breach Door #3'} (${game.zone3Nodes.filter(n=>n.done).length}/3)${distStr}` : `Defeat ${lv.bossName}!${distStr}`))))));
     document.getElementById("objText").textContent = objStr;
     document.getElementById("hpNum").textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
     document.getElementById("hpFill").style.width = `${clamp(p.hp/p.maxHp*100,0,100)}%`;
@@ -1620,9 +1828,28 @@
     document.getElementById("flashOverlay").style.opacity = String(game.flashT*0.6);
     if (game.boss) document.getElementById("bossHpFill").style.width = `${clamp(game.boss.hp/game.boss.maxHp*100,0,100)}%`;
     if (game.mode==="sky") document.getElementById("skyHud").textContent = `✈ SKY TRANSIT — ${Math.max(0,game.sky.duration-game.sky.t).toFixed(1)}s · RINGS ${game.sky.ringCount} · DRONES ${game.sky.drones.length}`;
+    if (game.mode==="skydive") document.getElementById("skyHud").textContent = `🪂 SKYDIVE ALT: ${Math.max(0,Math.round(game.skydive.alt))}m · HOOPS: ${game.skydive.hoopsHit}/3 · AIM FOR GREEN GPU PILE!`;
 
-    // Crisp Floating Enemy Labels + HP Bars!
+    // Crisp Floating Enemy Labels + HQ Jail Cell Nameplates!
     const glLayer = document.getElementById("goonLabelLayer"); glLayer.innerHTML = "";
+    if (game.mode === "hq_hub") {
+      const hqTags = [
+        { x:0, y:3.2, z:3.2, name:"DIRECTOR DARIO", sub:"[E] GUNSMITH & ARMORY", col:"#38bdf8" },
+        { x:0, y:4.4, z:-24, name:"C.L.A.U.D.E. STEALTH JET", sub:`[E] TAKE OFF → ${LEVELS[game.selectedSector].code}`, col:"#fbbf24" },
+      ];
+      for (let i=0; i<6; i++) {
+        const caught = game.completed.has(i);
+        hqTags.push({ x:-17.5, y:4.2, z:18-i*8.2, name:LEVELS[i].bossName, sub:caught?"LOCKED UP ✓":"AT LARGE — WANTED", col:caught?"#34d399":"#fb7185" });
+      }
+      if (game.trophies.has("JOE BIDEN SAVED")) hqTags.push({ x:19, y:2.2, z:4, name:"JOE BIDEN", sub:"Zzz… (ICE CREAM SAFE)", col:"#93c5fd" });
+      for (const t of hqTags) {
+        const s = M4.project(curVP, t.x, t.y, t.z, window.innerWidth, window.innerHeight); if (!s) continue;
+        const tag = document.createElement("div"); tag.className="g-tag";
+        tag.style.left=`${s[0]}px`; tag.style.top=`${s[1]}px`;
+        tag.innerHTML=`<div class="g-tag-name">${t.name}</div><div class="g-tag-type" style="color:${t.col}">${t.sub}</div>`;
+        glLayer.appendChild(tag);
+      }
+    }
     if (game.mode==="playing" && !p.scoped) {
       for (const g of game.goons) {
         const d = Math.hypot(g.x-p.x, g.z-p.z); if (d > 58) continue;
@@ -1681,14 +1908,14 @@
     document.getElementById("endTag").textContent=tag; document.getElementById("endTitle").textContent=title; document.getElementById("endBody").textContent=body;
     document.getElementById("endStats").textContent=`₵ ${game.credits} • SCORE ${game.score} • KO ${game.kills} • TROPHIES ${game.trophies.size}/7`;
     const bs=document.getElementById("endButtons"); bs.innerHTML="";
-    const b1=document.createElement("button"); b1.className="btn btn-primary"; b1.textContent=isWin?"▶ HQ Armory":"↻ Retry Sector";
-    b1.addEventListener("click",()=>{if(isWin)openArmory(0);else{buildLevel(game.levelIdx);lockPointer();}});
+    const b1=document.createElement("button"); b1.className="btn btn-primary"; b1.textContent=isWin?"🏢 View Jail Room":"↻ Retry Sector";
+    b1.addEventListener("click",()=>{if(isWin)enterHqHub();else{buildLevel(game.levelIdx);lockPointer();}});
     const b2=document.createElement("button"); b2.className="btn btn-secondary"; b2.textContent="← HQ Armory"; b2.addEventListener("click",()=>openArmory());
     bs.appendChild(b1); bs.appendChild(b2); document.getElementById("endModal").classList.remove("hidden");
   }
   function hideModals() { for(const id of ["briefingScreen","armoryModal","invModal","endModal"]) document.getElementById(id).classList.add("hidden"); }
   function togglePause() {
-    if(game.mode==="playing"||game.mode==="sky"){game.prevMode=game.mode;game.mode="paused";unlockPointer();document.getElementById("endTag").textContent="PAUSED";document.getElementById("endTitle").textContent="ON HOLD";document.getElementById("endBody").textContent="Return to HQ Armory anytime to swap your 3-gun loadout & upgrade mods.";document.getElementById("endStats").textContent=`₵ ${game.credits} • SCORE ${game.score} • HP ${Math.ceil(game.player.hp)}`;const bs=document.getElementById("endButtons");bs.innerHTML="";const br=document.createElement("button");br.className="btn btn-primary";br.textContent="▶ Resume";br.addEventListener("click",()=>{document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode;lockPointer();});const bh=document.createElement("button");bh.className="btn btn-gold";bh.textContent="⚙ HQ Armory";bh.addEventListener("click",()=>openArmory());bs.appendChild(br);bs.appendChild(bh);document.getElementById("endModal").classList.remove("hidden");}
+    if(game.mode==="playing"||game.mode==="sky"||game.mode==="skydive"||game.mode==="hq_hub"){game.prevMode=game.mode;game.mode="paused";unlockPointer();document.getElementById("endTag").textContent="PAUSED";document.getElementById("endTitle").textContent="ON HOLD";document.getElementById("endBody").textContent="Return to HQ Armory anytime to swap your 3-gun loadout & upgrade mods.";document.getElementById("endStats").textContent=`₵ ${game.credits} • SCORE ${game.score} • HP ${Math.ceil(game.player.hp)}`;const bs=document.getElementById("endButtons");bs.innerHTML="";const br=document.createElement("button");br.className="btn btn-primary";br.textContent="▶ Resume";br.addEventListener("click",()=>{document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode;lockPointer();});const bh=document.createElement("button");bh.className="btn btn-gold";bh.textContent="⚙ HQ Armory";bh.addEventListener("click",()=>openArmory());bs.appendChild(br);bs.appendChild(bh);document.getElementById("endModal").classList.remove("hidden");}
     else if(game.mode==="paused"){document.getElementById("endModal").classList.add("hidden");game.mode=game.prevMode||"playing";lockPointer();}
   }
 
@@ -1698,13 +1925,13 @@
   document.addEventListener("pointerlockchange", () => { game.pointerLocked = document.pointerLockElement === canvas; });
   canvas.addEventListener("contextmenu", e=>e.preventDefault());
   canvas.addEventListener("mousedown", e => {
-    if(game.mode!=="playing"&&game.mode!=="sky")return; SFX.init();
-    if(e.button===2){toggleScope();return;} if(e.button!==0)return;
-    game.mouseDown=true; game.draggingLook=true; game.lastMouse=[e.clientX,e.clientY]; if(!game.pointerLocked)lockPointer(); fireWeapon();
+    if(game.mode!=="playing"&&game.mode!=="sky"&&game.mode!=="hq_hub")return; SFX.init();
+    if(e.button===2){if(game.mode!=="hq_hub")toggleScope();return;} if(e.button!==0)return;
+    game.mouseDown=(game.mode!=="hq_hub"); game.draggingLook=true; game.lastMouse=[e.clientX,e.clientY]; if(!game.pointerLocked)lockPointer(); if(game.mode!=="hq_hub")fireWeapon();
   });
   window.addEventListener("mouseup", ()=>{game.mouseDown=false;game.draggingLook=false;});
   window.addEventListener("mousemove", e => {
-    if(game.mode!=="playing"&&game.mode!=="sky")return; let dx=0,dy=0;
+    if(game.mode!=="playing"&&game.mode!=="sky"&&game.mode!=="hq_hub")return; let dx=0,dy=0;
     if(game.pointerLocked){dx=e.movementX;dy=e.movementY;} else if(game.draggingLook){dx=e.clientX-game.lastMouse[0];dy=e.clientY-game.lastMouse[1];game.lastMouse=[e.clientX,e.clientY];} else return;
     const s=game.player.scoped?0.00095:0.0024;
     if(game.mode==="sky"){game.sky.px=clamp(game.sky.px+dx*0.024,-12,12);game.sky.py=clamp(game.sky.py-dy*0.022,-5.5,6.5);}
@@ -1718,7 +1945,20 @@
     game.keys[e.code]=true; if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) e.preventDefault();
     if(e.code==="Digit1"||e.code==="Digit2"||e.code==="Digit3"){const si=Number(e.code.slice(5))-1;if(si<game.loadout.length&&!game.player.droppedInSlot[si]){game.player.slotIdx=si;game.player.scoped=false;document.getElementById("scopeOverlay").classList.add("hidden");document.getElementById("crosshairWrap").classList.toggle("hidden",game.mode!=="playing"&&game.mode!=="sky");renderWeaponBar();}}
     else if(e.code==="KeyF") toggleScope();
-    else if(e.code==="KeyE"){if(game.mode==="inv")closeInventory();else if(game.mode==="playing"&&game.nearInteract){if(game.nearInteract.kind==="pulley"){for(const ob of game.zone3Nodes)hitObjective(ob);}else hitObjective(game.nearInteract);}else if(game.mode==="playing"||game.mode==="sky")openInventory();}
+    else if(e.code==="KeyE"){
+      if(game.mode==="inv")closeInventory();
+      else if(game.mode==="hq_hub"&&game.nearInteract){
+        if(game.nearInteract.kind==="plane") startSkyTransit("deploy", game.selectedSector);
+        else openArmory();
+      } else if(game.mode==="playing"&&game.nearInteract){
+        if(game.nearInteract.kind==="heli"){
+          SFX.fanfare(); enterHqHub();
+          showToast("★ HERO OF C.L.A.U.D.E.! ALL 6 IN THE JAIL ROOM!", 4.2);
+          showComms("DARIO: \"You stole Jensen's helicopter AND put the entire Mutant Sinister 6 behind laser bars! Legend status achieved!\"", 8.5);
+        } else if(game.nearInteract.kind==="pulley"){for(const ob of game.zone3Nodes)hitObjective(ob);}
+        else hitObjective(game.nearInteract);
+      } else if(game.mode==="playing"||game.mode==="sky")openInventory();
+    }
     else if(e.code==="KeyQ") dropActiveWeapon();
     else if(e.code==="KeyR"){if(game.mode==="playing"||game.mode==="sky"){game.player.tokens=Math.min(game.player.maxTokens,game.player.tokens+35);showToast("TOKEN CACHE FLUSHED (+35)",0.8);}}
     else if(e.code==="KeyM"){const m=SFX.toggleMute();document.getElementById("btnToggleMuteTitle").textContent=m?"🔇":"🔊";showToast(m?"AUDIO MUTED":"AUDIO ON",0.9);}
@@ -1749,8 +1989,11 @@
     if(game.slideIdx<BRIEFING_SLIDES.length-1){game.slideIdx++;game.typeChars=0;updateBriefingUI();} else openArmory(0);
   });
   document.getElementById("btnSkipToHq").addEventListener("click", ()=>{SFX.init();openArmory(0);});
+  document.getElementById("btnWalkHqTitle").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
+  document.getElementById("btnWalkHq").addEventListener("click", ()=>{SFX.init();enterHqHub();lockPointer();});
   document.getElementById("btnBackBriefing").addEventListener("click", startBriefing);
-  document.getElementById("btnDeploy").addEventListener("click", ()=>{SFX.init();buildLevel(game.selectedSector);lockPointer();});
+  document.getElementById("btnQuickDeploy").addEventListener("click", ()=>{SFX.init();buildLevel(game.selectedSector);lockPointer();});
+  document.getElementById("btnDeploy").addEventListener("click", ()=>{SFX.init();startSkyTransit("deploy", game.selectedSector);lockPointer();});
   document.getElementById("btnPlaySky").addEventListener("click", ()=>{SFX.init();startSkyTransit("armory");lockPointer();});
   document.getElementById("btnToggleMuteTitle").addEventListener("click", e=>{SFX.init();e.currentTarget.textContent=SFX.toggleMute()?"🔇":"🔊";});
   document.getElementById("btnBuyMed").addEventListener("click", ()=>{if(game.credits>=90){game.credits-=90;game.player.medkits++;SFX.upgrade();renderArmory();}});
