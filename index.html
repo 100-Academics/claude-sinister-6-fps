@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Language" content="en" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V7.1</title>
+  <title>C.L.A.U.D.E. vs. The Mutant Sinister 6 — V8.0</title>
   <style>
     :root {
       --bg: #060a10;
@@ -220,7 +220,7 @@
     .btn-primary { background: linear-gradient(90deg, #0ea5e9, #10b981); color: #041016; }
     .btn-secondary { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.22); color: var(--text); }
     .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #1a1202; }
-    .btn-sm { padding: 5px 9px; font-size: 10px; border-radius: 6px; }
+    .btn-sm { padding: 5px 9px; font-size: 10px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
 
     /* Modals */
     .modal-screen { position: fixed; inset: 0; z-index: 22; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 35%, rgba(16,28,48,0.88), rgba(4,7,13,0.96)); backdrop-filter: blur(8px); padding: 16px; overflow-y: auto; }
@@ -299,7 +299,7 @@
   <!-- ACTIVE HUD -->
   <div id="hud" class="hidden">
     <div id="topLeft" class="hud-panel">
-      <div class="agency-tag">C.L.A.U.D.E. • V7.1 OPS</div>
+      <div class="agency-tag">C.L.A.U.D.E. • V8.0 OPS</div>
       <div id="lvlTitle">SECTOR 1: AI DATA CENTER</div>
       <div id="zoneText" style="font-size:11px; color:var(--cyan); font-weight:700; margin-top:2px;">Zone 1: Arrival Lobby</div>
       <div id="objText">Zone 1: Breach Blast Door #1</div>
@@ -337,7 +337,7 @@
     </div>
 
     <div id="controlsHint" class="hud-panel">
-      <b>WASD</b> Move · <b>Mouse/Arrows</b> Look · <b>SPACE</b> Jump · <b>Left Shift</b> Sneak · <b>Ctrl</b> Sprint · <b>LMB</b> Attack · <b>RMB/F</b> Scope · <b>1</b> Knife · <b>2–4</b> Guns · <b>5–6</b> Pack · <b>R</b> Reload · <b>E</b> Inv/Talk · <b>Q</b> Drop
+      <b>WASD</b> Move · <b>SPACE</b> Jump · <b>Left Shift</b> Sneak · <b>Ctrl</b> Sprint · <b>LMB</b> Attack · <b>RMB/F</b> Scope · <b>1</b> Knife · <b>2–4</b> Guns · <b>5–6</b> Pack · <b>R</b> Reload · <b>E</b> Interact · <b>I</b> Inv · <b>Esc</b> Menu
     </div>
 
     <div id="weaponBar"></div>
@@ -413,10 +413,7 @@
             <div id="hqCredits" style="font-size:20px; font-weight:900; color:var(--gold);">₵ 300</div>
           </div>
           <button id="btnResetSave" class="btn btn-secondary btn-sm" title="Reset auto-saved campaign progress">↺ Reset</button>
-          <button id="btnBackBriefing" class="btn btn-secondary">← Lore</button>
-          <button id="btnWalkHq" class="btn btn-secondary">🏢 HQ &amp; Jail</button>
-          <button id="btnQuickDeploy" class="btn btn-secondary">⚡ Skip Plane</button>
-          <button id="btnDeploy" class="btn btn-primary">✈ Take Off to Sector</button>
+          <button id="btnCloseArmory" class="btn btn-primary">Done [Esc]</button>
         </div>
       </div>
 
@@ -432,24 +429,21 @@
             <span style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase;">Arsenal (Slot 1 Knife • Slots 2–4 Guns)</span>
             <span id="loadoutCount" style="font-size:11px; font-weight:800; color:var(--cyan); font-family:ui-monospace, monospace;">AUTO-SAVE ✓</span>
           </div>
-          <div style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
-            Soft-Force Scaling: every gun still works on every enemy, <b>but</b> unmodded guns &amp; mismatched ammo deal noticeably less damage against late factions &amp; enemy armor types. Mod or swap ammo to melt them!
+          <div style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.45;">
+            Mix your ammo mods (<b>EMP</b> / <b>AP</b> / <b>CRYO</b>) across your 3 guns — every stronghold mixes multiple enemy types!
+            <br/><span style="color:#7dd3fc;"><b>Tokens</b> = rechargeable energy charge powering your modded weapons. Run out and you get Rate Limited!</span>
           </div>
           <div id="armoryWeapons"></div>
         </div>
         <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase;">Select Next Target Stronghold</div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase;">Select Flight Target (Walk to Hangar 01!)</div>
           <div id="targetBriefCard" class="w-card" style="margin-top:8px; border-color:var(--gold);"></div>
           <div class="mission-grid" id="missionGrid"></div>
 
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin:14px 0 6px; text-transform:uppercase;">Field Supplies</div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin:14px 0 6px; text-transform:uppercase;">Field Supplies (Pick up FREE ammo in battle!)</div>
           <div class="inv-row">
             <div><div style="font-weight:800; font-size:12px;">Buy Medkit (+60 HP)</div><div style="font-size:10px; color:var(--muted)">Owned: <span id="hqMedCnt">3</span></div></div>
             <button id="btnBuyMed" class="btn btn-gold btn-sm">₵ 90</button>
-          </div>
-          <div class="inv-row">
-            <div><div style="font-weight:800; font-size:12px;">Buy Ammo Crate (+All Guns)</div><div style="font-size:10px; color:var(--muted)">Or pick up FREE ammo in battle!</div></div>
-            <button id="btnBuyAmmo" class="btn btn-secondary btn-sm">₵ 60</button>
           </div>
           <div class="inv-row">
             <div><div style="font-weight:800; font-size:12px;">Buy Token Battery (+260T)</div><div style="font-size:10px; color:var(--muted)">Owned: <span id="hqBatCnt">2</span></div></div>
@@ -463,28 +457,28 @@
     </div>
   </div>
 
-  <!-- 3. IN-MISSION INVENTORY (E) -->
+  <!-- 3. IN-MISSION INVENTORY (I / Esc) -->
   <div id="invModal" class="modal-screen hidden">
-    <div class="hud-panel menu-card" style="max-width:780px">
+    <div class="hud-panel menu-card" style="max-width:820px">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <div class="agency-tag">C.L.A.U.D.E. FIELD KIT</div>
-          <h2 style="margin:2px 0 0; font-size:22px;">6-Slot Loadout &amp; Battle Pack</h2>
+          <div class="agency-tag">C.L.A.U.D.E. FIELD KIT • PRESS [I] OR [ESC]</div>
+          <h2 style="margin:2px 0 0; font-size:22px;">Your Backpack &amp; Quick Slots</h2>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Your weapons &amp; healing gear live here. Assign items to <b>[5]</b> or <b>[6]</b> to use them mid-fight without pausing! <b>Tokens</b> = rechargeable weapon energy.</div>
         </div>
-        <button id="btnCloseInv" class="btn btn-primary">Resume [E]</button>
+        <button id="btnCloseInv" class="btn btn-primary">Resume [I / Esc]</button>
       </div>
       <div class="inv-grid">
         <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Hotbar Slots (1 Knife · 2–4 Guns · 5–6 Pack)</div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Hotbar Slots (1 Knife · 2–4 Guns · 5–6 Quick Use)</div>
           <div id="invWeapons"></div>
         </div>
         <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Consumables &amp; Ammo (Use or Assign to Slot 5/6)</div>
-          <div class="inv-row"><div><div style="font-weight:800">Medkit</div><div style="font-size:11px; color:var(--muted)">+60 HP</div></div><div style="display:flex;gap:4px;"><button id="btnSlotMed5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotMed6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseMed" class="btn btn-gold btn-sm">Use (<span id="invMedCnt">3</span>)</button></div></div>
-          <div class="inv-row"><div><div style="font-weight:800">Ammo Pack</div><div style="font-size:11px; color:var(--muted)">+Reserve All Guns</div></div><div style="display:flex;gap:4px;"><button id="btnSlotAmmo5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotAmmo6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseAmmo" class="btn btn-primary btn-sm">Use (<span id="invAmmoCnt">2</span>)</button></div></div>
-          <div class="inv-row"><div><div style="font-weight:800">Token Battery</div><div style="font-size:11px; color:var(--muted)">+260 Tokens</div></div><div style="display:flex;gap:4px;"><button id="btnSlotBat5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotBat6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseBat" class="btn btn-primary btn-sm">Use (<span id="invBatCnt">2</span>)</button></div></div>
-          <div class="inv-row"><div><div style="font-weight:800">Firewall Shield</div><div style="font-size:11px; color:var(--muted)">6s 55% DR</div></div><div style="display:flex;gap:4px;"><button id="btnSlotShd5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotShd6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseShield" class="btn btn-secondary btn-sm">Use (<span id="invShdCnt">2</span>)</button></div></div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin:12px 0 6px; text-transform:uppercase;">Trophies</div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Supplies (Use or Bind to Key [5]/[6])</div>
+          <div class="inv-row"><div><div style="font-weight:800">Medkit</div><div style="font-size:11px; color:var(--muted)">Heals +60 HP</div></div><div style="display:flex;gap:5px;align-items:center;flex-shrink:0;"><button id="btnSlotMed5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotMed6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseMed" class="btn btn-gold btn-sm">Use (<span id="invMedCnt">3</span>)</button></div></div>
+          <div class="inv-row"><div><div style="font-weight:800">Token Battery</div><div style="font-size:11px; color:var(--muted)">+260 Weapon Energy</div></div><div style="display:flex;gap:5px;align-items:center;flex-shrink:0;"><button id="btnSlotBat5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotBat6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseBat" class="btn btn-primary btn-sm">Use (<span id="invBatCnt">2</span>)</button></div></div>
+          <div class="inv-row"><div><div style="font-weight:800">Firewall Shield</div><div style="font-size:11px; color:var(--muted)">55% less dmg (6s)</div></div><div style="display:flex;gap:5px;align-items:center;flex-shrink:0;"><button id="btnSlotShd5" class="btn btn-secondary btn-sm">[5]</button><button id="btnSlotShd6" class="btn btn-secondary btn-sm">[6]</button><button id="btnUseShield" class="btn btn-secondary btn-sm">Use (<span id="invShdCnt">2</span>)</button></div></div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; color:var(--muted); margin:12px 0 6px; text-transform:uppercase;">Captured Sinister 6</div>
           <div id="invTrophies"></div>
         </div>
       </div>
