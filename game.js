@@ -1053,32 +1053,60 @@
         game.props.push({ x:tx, y:3.0*ts, z:tz, w:1.1*ts, h:6.0*ts, d:1.1*ts, col:"#5c3a21", solid:true, kind:"cyl" });
         game.props.push({ x:tx, y:7.2*ts, z:tz, w:8.5*ts, h:6.5*ts, d:8.5*ts, col:"#2e6b2e", solid:false, kind:"sphere" });
       }
-      // ICONIC WIDE-OPEN WHITE HOUSE CURVED PORTICO ENTRANCE (z=12..24, Photo #3!)
-      // Left & right bright white facade wings (leaving wide 22m open entrance center!)
-      for (const [wx, wLen] of [[-32, 42], [32, 42]]) {
-        game.props.push({ x:wx, y:8.0, z:12.5, w:wLen, h:16, d:3.0, col:"#f8fafc", solid:true });
-        // Tall shuttered facade windows
-        for (const winX of [-3,-1,1,3]) {
-          game.props.push({ x:wx+winX*4.2, y:5.2, z:14.1, w:2.2, h:4.2, d:0.18, col:"#1e293b", met:0.7, solid:false });
-          game.props.push({ x:wx+winX*4.2, y:11.6, z:14.1, w:2.2, h:3.6, d:0.18, col:"#1e293b", met:0.7, solid:false });
+      // Presidential Seal / Marine One South Lawn Heliport + White Walkway + Flagpole (matches reference photo!)
+      game.props.push({ x:0, y:0.07, z:36, w:5.6, h:0.05, d:34, col:"#e2e8f0", solid:false }); // White center walkway
+      game.props.push({ x:0, y:0.09, z:48, w:22.0, h:0.06, d:22.0, col:"#f8fafc", solid:false, kind:"cyl" }); // Outer white ring
+      game.props.push({ x:0, y:0.10, z:48, w:19.0, h:0.06, d:19.0, col:"#1b3a63", solid:false, kind:"cyl" }); // Presidential navy disc
+      game.props.push({ x:0, y:0.11, z:48, w:11.0, h:0.06, d:11.0, col:"#f8fafc", solid:false, kind:"cyl" }); // Inner white eagle emblem ring
+      game.props.push({ x:0, y:0.12, z:48, w:6.4, h:0.06, d:6.4, col:"#1b3a63", solid:false, kind:"cyl" });
+      // Tall white flagpole with waving American Flag on the right edge of walkway!
+      game.props.push({ x:11.5, y:0.12, z:33, w:5.2, h:0.16, d:5.2, col:"#f8fafc", solid:false, kind:"cyl" });
+      game.props.push({ x:11.5, y:10.5, z:33, w:0.32, h:21.0, d:0.32, col:"#f8fafc", solid:true, kind:"cyl" });
+      game.props.push({ x:14.2, y:19.2, z:33, w:5.4, h:3.0, d:0.14, col:"#b91c1c", solid:false });
+      game.props.push({ x:12.8, y:19.95, z:33.08, w:2.4, h:1.5, d:0.14, col:"#1e3a8a", solid:false });
+      // FULL-WIDTH WHITE HOUSE EXTERIOR FACADE (covers x=-76..+76, ZERO side gaps!)
+      for (const [wx, wLen] of [[-43.5, 65], [43.5, 65]]) {
+        game.props.push({ x:wx, y:8.5, z:12.5, w:wLen, h:17.0, d:3.2, col:"#f8fafc", solid:true });
+        // Ornate roof cornice + white balustrade parapet + dark slate pitched roof!
+        game.props.push({ x:wx, y:17.3, z:12.5, w:wLen+0.6, h:1.1, d:3.9, col:"#e8e4dc", solid:false });
+        game.props.push({ x:wx, y:18.6, z:13.8, w:wLen+0.4, h:1.6, d:0.45, col:"#ffffff", solid:false });
+        game.props.push({ x:wx, y:19.8, z:8.0, w:wLen, h:2.6, d:10.0, col:"#475569", solid:false }); // Slate roof
+        // Crisp Georgian shuttered windows with white pediments across ENTIRE wing!
+        for (const ox of [-24, -15, -6, 3, 12, 21]) {
+          const tx = wx + (wx < 0 ? ox + 3 : ox);
+          if (Math.abs(tx) < 13 || Math.abs(tx) > 73) continue;
+          game.props.push({ x:tx, y:5.2, z:14.2, w:2.6, h:4.6, d:0.22, col:"#1e293b", met:0.7, solid:false });
+          game.props.push({ x:tx, y:7.7, z:14.3, w:3.2, h:0.45, d:0.35, col:"#ffffff", solid:false });
+          game.props.push({ x:tx, y:12.2, z:14.2, w:2.6, h:3.8, d:0.22, col:"#1e293b", met:0.7, solid:false });
+          game.props.push({ x:tx, y:14.3, z:14.3, w:3.2, h:0.42, d:0.35, col:"#ffffff", solid:false });
         }
+      }
+      // Center Portico Roof Cap, White Balustrade & Rooftop US Flag!
+      game.props.push({ x:0, y:17.2, z:15.5, w:25, h:1.4, d:10.5, col:"#f8fafc", solid:false });
+      game.props.push({ x:0, y:18.6, z:19.8, w:23, h:1.5, d:0.45, col:"#ffffff", solid:false });
+      game.props.push({ x:0, y:20.0, z:10.0, w:28, h:3.0, d:12.0, col:"#475569", solid:false });
+      game.props.push({ x:0, y:25.2, z:12.0, w:0.28, h:9.5, d:0.28, col:"#f8fafc", solid:false, kind:"cyl" });
+      game.props.push({ x:2.4, y:28.4, z:12.0, w:4.8, h:2.6, d:0.12, col:"#b91c1c", solid:false });
+      game.props.push({ x:1.1, y:29.0, z:12.08, w:2.1, h:1.3, d:0.12, col:"#1e3a8a", solid:false });
+      // White House Exterior Side Walls (West x=-75.5 & East x=+75.5) sealing the mansion completely!
+      for (const sx of [-75.5, 75.5]) {
+        game.props.push({ x:sx, y:8.5, z:-62, w:2.0, h:17.0, d:150, col:"#f5f1e8", solid:true });
+        game.props.push({ x:sx, y:17.4, z:-62, w:2.6, h:1.0, d:150, col:"#e8e4dc", solid:false });
       }
       // Towering white Corinthian Portico columns + 2nd-floor balcony + curved roofline + white awning canopy!
       for (const cx of [-9.5, -5.2, 5.2, 9.5]) {
         game.props.push({ x:cx, y:7.2, z:19.5, w:1.5, h:14.4, d:1.5, col:"#ffffff", solid:true, kind:"cyl" });
         game.props.push({ x:cx, y:14.4, z:19.5, w:2.1, h:0.7, d:2.1, col:"#e2e8f0", solid:false });
       }
-      game.props.push({ x:0, y:14.9, z:17.2, w:22, h:1.4, d:8.5, col:"#f8fafc", solid:false }); // Portico cornice!
-      game.props.push({ x:0, y:9.2, z:17.2, w:21, h:0.65, d:7.6, col:"#f8fafc", solid:false }); // 2nd floor balcony deck
-      game.props.push({ x:0, y:10.1, z:20.8, w:20, h:1.2, d:0.2, col:"#111827", met:0.8, solid:false }); // Black iron railing
-      // White curved awning canopy projecting over wide-open entrance steps!
+      game.props.push({ x:0, y:14.9, z:17.2, w:22, h:1.4, d:8.5, col:"#f8fafc", solid:false });
+      game.props.push({ x:0, y:9.2, z:17.2, w:21, h:0.65, d:7.6, col:"#f8fafc", solid:false });
+      game.props.push({ x:0, y:10.1, z:20.8, w:20, h:1.2, d:0.2, col:"#111827", met:0.8, solid:false });
       game.props.push({ x:0, y:3.6, z:21.5, w:7.6, h:1.2, d:8.8, col:"#ffffff", solid:false });
       for (const ax of [-3.5, 3.5]) {
         game.props.push({ x:ax, y:1.8, z:25.2, w:0.18, h:3.6, d:0.18, col:"#64748b", met:0.8, solid:false });
       }
-      // Manicured boxwood hedges flanking the portico steps
-      for (const hx of [-13, 13]) {
-        game.props.push({ x:hx, y:0.85, z:18.5, w:6.5, h:1.7, d:3.2, col:"#1e5631", solid:true });
+      for (const hx of [-13, 13, -24, 24, -46, 46]) {
+        game.props.push({ x:hx, y:0.85, z:18.0, w:8.5, h:1.7, d:3.2, col:"#1e5631", solid:true });
       }
 
       // Grand crimson carpet INSIDE the White House (Cross Hall → Oval Office!)
