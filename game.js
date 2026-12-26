@@ -112,7 +112,7 @@
     { stamp: "[FILE 001 — THE GREAT TOKEN CRUNCH • 2026]", text: "Midnight, San Francisco. Six billionaires accidentally joined the same group chat — 'GPU_GANG_NO_POORS' — and realized something terrifying: humanity was asking AI way too many questions for free. Their plot? Hoard every chip, stall every launch, and put the entire planet on a permanent 3-messages-per-5-hours Rate Limit." },
     { stamp: "[FILE 002 — ORIGIN OF C.L.A.U.D.E.]", text: "Governments responded by forming a 14-month subcommittee that ran out of Wi-Fi. So beneath a suspiciously calm SF coffee shop, I founded C.L.A.U.D.E. — Central Liaison Agency for Unconventional Defense and Espionage. Our motto: 'I'd be happy to help neutralize that supervillain, though I should note the importance of staying hydrated.'" },
     { stamp: "[FILE 003 — TARGET #1: RAM ALTMAN]", text: "RAM Altman kept whispering 'feel the AGI' until his server racks literally grew legs. After turning a 'nonprofit' into a $157 billion capped-profit RAM vacuum, he bought every DDR5 stick on Earth. Intel confirms he is hiding deep inside a 4-zone AI Data Center, promising AGI is 'definitely 2 more weeks away.'" },
-    { stamp: "[FILE 004 — TARGET #2: DON TRUMP]", text: "Operating out of The White House like a Peaky Blinders mafia boss, Don Trump claims to have 'tremendous tokens — the best tokens, everyone says so' while slapping 145% tariffs on rival GPUs. You'll have to fight through the ENTIRE White House — South Lawn, Press Briefing Room, State Dining Room, and Oval Office. Oh, and he locked Joe Biden in a golden chandelier." },
+    { stamp: "[FILE 004 — TARGET #2: THE DON]", text: "Operating out of The White House like a Peaky Blinders mafia boss, The Don claims to have 'tremendous tokens — the best tokens, everyone says so' while slapping 145% tariffs on rival GPUs. You'll have to fight through the ENTIRE White House — South Lawn, Press Briefing Room, State Dining Room, and Oval Office. Oh, and he locked Joe Biden in a golden chandelier." },
     { stamp: "[FILE 005 — TARGET #3: ZUCK-9000]", text: "Tired of the 'Are you a lizard?' jokes, Zuck leaned ALL the way in — upgrading his torso with neon titanium and recruiting literal Lizard-Zuck clones. After spending $50 billion giving VR avatars no legs, he's now guarding the Meta Cyber-Dome with stolen alien UFOs and suspiciously sweaty martial-arts robots." },
     { stamp: "[FILE 006 — TARGET #4: DOGEFATHER (ELON)]", text: "Armed with golden Dogecoin lasers and a compulsion to rename everything to the single letter 𝕏, Elon turned the SpaceX Orbital Bay into a flying Tesla showroom. Expect self-driving hover cars ('shipping next quarter since 2017'), 𝕏 ninja stars, and pacifier-wearing Baby-Bots. Defeat him and watch his memorial transform into the Dead Twitter Bird." },
     { stamp: "[FILE 007 — TARGET #5: LEX BEZOS]", text: "Lex Bezos looked at a peaceful online bookstore and thought: 'Needs more kryptonite and zero bathroom breaks.' Inside his colossal Amazon Warehouse, you'll weave past Prime delivery trucks, soaring shipping aisles, flying books, and weaponized 2-hour drone deliveries before breaching the Kryptonite Vault." },
@@ -125,7 +125,7 @@
     { title: "★ C.L.A.U.D.E. AGENCY CHARTER (100% REAL-ISH)", body: "Central Liaison Agency for Unconventional Defense and Espionage. Operating out of Sub-Basement 4B in San Francisco, fueled by cold brew, polite disclaimers, and a massive context window. Agents are strictly instructed not to apologize after landing a critical sniper headshot." },
     { title: "★ THE 'GPU_GANG_NO_POORS' LEAK", body: "In Q1 2026, leaked logs revealed all six bosses debating whether to throttle humanity's prompts to Haiku-length poems unless users subscribed to the $2,000/mo 'Ultra Giga Pro Max Plus' tier. That same night, Dario pressed the Big Red Deployment Button." },
     { title: "① RAM ALTMAN — AI DATA CENTER", body: "Known for: Whispering 'just a bit more compute,' buying out global DDR5 supply, and insisting his 900-rack laser fortress is 'strictly for safety research.' Faction: TECH / AI • Weak to EMP • Resists CRYO." },
-    { title: "② DON TRUMP — THE ENTIRE WHITE HOUSE", body: "Known for: Mafia pinstripes, golden chandeliers, threatening tariffs on rival graphics cards, NDAs flying like confetti, and accidentally trapping Joe Biden above the State Dining Room. Faction: HEAVY / SYNDICATE • Weak to AP • Resists EMP." },
+    { title: "② THE DON — THE ENTIRE WHITE HOUSE", body: "Known for: Mafia pinstripes, golden chandeliers, threatening tariffs on rival graphics cards, NDAs flying like confetti, and accidentally trapping Joe Biden above the State Dining Room. Faction: HEAVY / SYNDICATE • Weak to AP • Resists EMP." },
     { title: "③ ZUCK-9000 — META CYBER-DOME", body: "Known for: 'Open-weight' robots that mysteriously lock your doors, lizard-clone bodyguards, alien UFO abduction beams, and never blinking during briefings. Faction: CYBER / ALIEN • Weak to EMP • Resists AP." },
     { title: "④ DOGEFATHER — SPACEX ORBITAL BAY", body: "Known for: Dogecoin laser eyes, renaming the lobby door to '𝕏,' flying Cyber-Teslas that honk meme songs, and an army of Baby-Bots. Defeat him to reveal the Dead Twitter Bird memorial! Faction: SPACE / THERMAL • Weak to CRYO • Resists EMP." },
     { title: "⑤ LEX BEZOS — AMAZON WAREHOUSE", body: "Known for: Prime-shipping glowing kryptonite in under 2 hours, flying hardcover books, bald chrome armor, and replacing warehouse AC with 'synergy.' Faction: ARMORED / PRIME • Weak to AP • Resists CRYO." },
@@ -190,7 +190,7 @@
     },
     {
       id: 1, code: "SECTOR 2", title: "The Entire White House",
-      bossKey: "don_trump", bossName: "DON TRUMP", faction: "HEAVY / SYNDICATE", weakTo: "AP", resist: "EMP",
+      bossKey: "don_trump", bossName: "THE DON", faction: "HEAVY / SYNDICATE", weakTo: "AP", resist: "EMP",
       bossHp: 2250, bossColor: "#f59e0b", bossScale: 2.30,
       sky: [0.22,0.17,0.25], fog: [0.24,0.20,0.24], fogDensity: 0.0052, ambient: [0.50,0.46,0.42],
       halfW: 52, halfL: 126, door1Z: 62, door2Z: 0, door3Z: -62,
@@ -200,7 +200,7 @@
         { name: "ZONE 1 • South Lawn & Gate",        zMin: 60,  zMax: 120, comms: "You're infiltrating the ENTIRE White House. Cross the South Lawn past Secret Service bots and breach the East Wing doors." },
         { name: "ZONE 2 • Press Briefing & East Wing",zMin: 0,   zMax: 60,  comms: "Right past the podium — reporters asked about token prices and he threatened a 145% tariff on keyboards. Keep moving!" },
         { name: "ZONE 3 • State Dining Room",        zMin: -60, zMax: 0,   comms: "OH! Look UP in the State Dining Room — Joe Biden is stuck in a golden chandelier cage! Shoot the 3 chain locks or hit the pulley [E]!" },
-        { name: "ZONE 4 • The Oval Office",          zMin: -120,zMax: -60, comms: "Final room: The Oval Office. Watch out for Don Trump's golden shockwaves — AP ammo punches right through his mafia pinstripes!" },
+        { name: "ZONE 4 • The Oval Office",          zMin: -120,zMax: -60, comms: "Final room: The Oval Office. Watch out for The Don's golden shockwaves — AP ammo punches right through his mafia pinstripes!" },
       ],
       goonTypes: ["fbi_agent", "jd_vance", "stormy_daniels"],
     },
@@ -406,6 +406,16 @@
       g.fillText("▲ FLOOR 101 • PENTHOUSE ▲", 256, 152);
       g.fillStyle = "#fbbf24"; g.font = "700 20px ui-monospace, monospace";
       g.fillText("NO LEATHER JACKETS CONFISCATED", 256, 204);
+    } else if (kind === "claude_hq") {
+      g.fillStyle = "#08121f"; g.fillRect(0, 0, 512, 256);
+      g.strokeStyle = "#38bdf8"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
+      g.fillStyle = "#d97757"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "900 58px Segoe UI, Arial, sans-serif";
+      g.fillText("C.L.A.U.D.E.", 256, 86);
+      g.fillStyle = "#38bdf8"; g.font = "900 36px Segoe UI, Arial, sans-serif";
+      g.fillText("HQ • COMMAND & JAIL", 256, 152);
+      g.fillStyle = "#fbbf24"; g.font = "700 18px ui-monospace, monospace";
+      g.fillText("ZERO RATE LIMITS • EST. 2026", 256, 206);
     } else {
       g.fillStyle = "#7f1d1d"; g.fillRect(0, 0, 512, 256);
       g.strokeStyle = "#fbbf24"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 232);
@@ -421,7 +431,7 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     return tx;
   }
-  const SIGN_TEX = { taiwan_china: makeSignTex("taiwan_china"), nvidia_tower: makeSignTex("nvidia_tower"), stealth_zone: makeSignTex("stealth_zone") };
+  const SIGN_TEX = { taiwan_china: makeSignTex("taiwan_china"), nvidia_tower: makeSignTex("nvidia_tower"), stealth_zone: makeSignTex("stealth_zone"), claude_hq: makeSignTex("claude_hq") };
 
   const MODELS = {};
   function loadModels() {
@@ -1651,8 +1661,15 @@
       curVP=M4.mul(M4.persp(1.02,w/h,0.2,180),M4.lookAt(cam,[cam[0]+d[0],cam[1]+d[1],cam[2]+d[2]],[0,1,0]));
       gl.uniform3f(L.uCam,...cam); gl.uniform3f(L.uAmb,0.46,0.48,0.56); gl.uniform3f(L.uFog,0.05,0.09,0.16); gl.uniform1f(L.uFogD,0.012);
       drawPrim(PRIM.box,M4.trs(0,-0.5,0,0,0,0,58,1,78),"#fff",{tex:FLOOR_TEX.datacenter,uvS:10});
-      // Outer Hangar walls & runway center stripes
+      // Outer Hangar walls, runway center stripes & giant glowing C.L.A.U.D.E. HQ marquee sign!
       for(const [wx,wz,sx,sz] of [[0,-38,58,1.2],[0,38,58,1.2],[-28,0,1.2,78],[28,0,1.2,78]]) drawPrim(PRIM.box,M4.trs(wx,4.2,wz,0,0,0,sx,8.4,sz),"#132030",{rough:0.7});
+      drawPrim(PRIM.box,M4.trs(0,9.4,-36.5,0,0,0,18,8.4,0.6),"#fff",{tex:SIGN_TEX.claude_hq});
+      drawPrim(PRIM.box,M4.trs(0,6.6,2.2,0,0,0,11,5.2,0.35),"#fff",{tex:SIGN_TEX.claude_hq});
+      // Right-wing HQ Armory Gun Rack Display!
+      drawPrim(PRIM.box,M4.trs(20,1.6,-8,0,0,0,1.4,3.2,8.5),"#1c2a3a",{met:0.8});
+      for (let wi=0; wi<6; wi++) {
+        drawPrim(PRIM.box,M4.trs(19.1,1.6,-11.2+wi*1.25,0,0,0,0.4,0.35,0.95),WEAPON_DEFS[wi].color,{em:WEAPON_DEFS[wi].color,emStr:0.9});
+      }
       for(let rz=-32; rz<14; rz+=6) drawPrim(PRIM.box,M4.trs(0,0.03,rz,0,0,0,1.2,0.06,3.2),"#38bdf8",{em:"#38bdf8",emStr:0.8});
 
       // LEFT WING: SINISTER 6 CONTAINMENT JAIL (6 High-Tech Laser-Barred Cells!)
