@@ -1285,14 +1285,18 @@
       if (MODELS.stormy_daniels) drawCustomModel("stormy_daniels", g.x, g.y, g.z, yaw, 1.15, f, Math.abs(Math.sin(g.phase*2.4))*0.06);
       else { drawBiped(g, yaw, f, "#e11d48", "#f1c7ad", { hair:"#f3d16b", ponytail:true, pants:"#1f2937", tw:0.68 }); }
     } else if (g.type==="glam_woman") {
-      const dr=["#be123c","#6d28d9","#0f766e"][g.variant], hr=["#1f1816","#6b3e26","#d6ad52"][g.variant];
-      drawBiped(g, yaw, f, dr, "#ecc5ae", { hair:hr, ponytail:true, tw:0.62, pants:dr });
-      drawPrim(PRIM.sphere, M4.trs(g.x+cx*0.62, g.y+1.48, g.z-sx*0.62, 0, 0, 0, 0.24, 0.24, 0.24), "#f43f5e", { em:"#f43f5e", flash:f });
+      const mKey = (g.variant % 2 === 0) ? "vip_white_blazer" : "vip_navy_blouse";
+      if (MODELS[mKey]) drawCustomModel(mKey, g.x, g.y, g.z, yaw, 1.18, f, Math.abs(Math.sin(g.phase*2.4))*0.06);
+      else {
+        const dr=["#be123c","#6d28d9","#0f766e"][g.variant], hr=["#1f1816","#6b3e26","#d6ad52"][g.variant];
+        drawBiped(g, yaw, f, dr, "#ecc5ae", { hair:hr, ponytail:true, tw:0.62, pants:dr });
+      }
     } else if (g.type==="secret_spy") {
-      drawBiped(g, yaw, f, "#334155", "#e9c4a8", { visor:"#0a0e14", pants:"#1e293b", tie:"#10b981" });
-      drawPrim(PRIM.cyl, M4.trs(g.x, g.y+2.34, g.z, 0, yaw, 0, 0.94, 0.09, 0.94), "#111827", { flash:f });
-      drawPrim(PRIM.cyl, M4.trs(g.x, g.y+2.48, g.z, 0, yaw, 0, 0.52, 0.28, 0.52), "#111827", { flash:f });
-      drawPrim(PRIM.box, M4.trs(g.x-cx*0.72, g.y+0.92, g.z+sx*0.72, 0, yaw, 0, 0.16, 0.42, 0.56), "#10b981", { em:"#10b981", emStr:0.45, flash:f });
+      if (MODELS.shadow_spy) drawCustomModel("shadow_spy", g.x, g.y, g.z, yaw, 1.24, f, Math.abs(Math.sin(g.phase*2.2))*0.06);
+      else {
+        drawBiped(g, yaw, f, "#334155", "#e9c4a8", { visor:"#0a0e14", pants:"#1e293b", tie:"#10b981" });
+        drawPrim(PRIM.cyl, M4.trs(g.x, g.y+2.34, g.z, 0, yaw, 0, 0.94, 0.09, 0.94), "#111827", { flash:f });
+      }
     } else if (g.type==="baby_bot") {
       drawPrim(PRIM.sphere, M4.trs(g.x, 0.54, g.z, 0, yaw, 0, 0.88, 0.86, 0.88), "#f8fafc", { flash:f }); // diaper!
       drawPrim(PRIM.box, M4.trs(g.x+sx*0.34, 0.72, g.z+cx*0.34, 0, yaw, 0, 0.48, 0.34, 0.16), g.variant%2?"#60a5fa":"#f472b6", { flash:f }); // bib
